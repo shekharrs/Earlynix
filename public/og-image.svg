@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#1B1F3B"/>
+  <!-- Decorative subtle grid -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#252B4E" stroke-width="0.8" opacity="0.3"/>
+    </pattern>
+    <radialGradient id="glow" cx="60%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#F47A20" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1B1F3B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  
+  <!-- Badge -->
+  <rect x="100" y="140" width="370" height="40" rx="20" fill="#252B4E" stroke="#373D68" stroke-width="1"/>
+  <text x="120" y="165" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#F47A20">
+    ⚡ Built for developers | India first | 0–3 YOE
+  </text>
+  
+  <!-- Title -->
+  <text x="100" y="250" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-0.03em">
+    Your next opportunity might not
+  </text>
+  <text x="100" y="315" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-0.03em">
+    be on a job board yet.
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="100" y="385" font-family="Inter, sans-serif" font-weight="400" font-size="24" fill="#A0A5B5">
+    Discover growing startups, explore relevant job openings, and identify
+  </text>
+  <text x="100" y="420" font-family="Inter, sans-serif" font-weight="400" font-size="24" fill="#A0A5B5">
+    early hiring signals before the crowd. Join the first 50 founding members.
+  </text>
+  
+  <!-- Logo bottom -->
+  <text x="100" y="540" font-family="Inter, sans-serif" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="-0.04em">
+    earlynix<tspan fill="#F47A20">.</tspan>
+  </text>
+</svg>
