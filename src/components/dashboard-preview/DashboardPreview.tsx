@@ -55,14 +55,14 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center space-x-1 bg-brand-ivory p-1 rounded-lg border border-brand-border text-xs">
+        <div className="flex items-center space-x-1 bg-[#F8F7F3] p-1 rounded-lg border border-[#E7E7E2] text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('all')}
             className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'all'
                 ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
+                : 'text-[#73788A] hover:text-[#171923] hover:bg-white'
             }`}
           >
             All Stream (14)
@@ -73,7 +73,7 @@ export const DashboardPreview: React.FC = () => {
             className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'jobs'
                 ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
+                : 'text-[#73788A] hover:text-[#171923] hover:bg-white'
             }`}
           >
             Confirmed Jobs (6)
@@ -84,7 +84,7 @@ export const DashboardPreview: React.FC = () => {
             className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'signals'
                 ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
+                : 'text-[#73788A] hover:text-[#171923] hover:bg-white'
             }`}
           >
             Early Signals (8)
