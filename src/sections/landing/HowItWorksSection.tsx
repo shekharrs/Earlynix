@@ -1,56 +1,137 @@
 import React from 'react';
+import { Container } from '@/components/ui/Container';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Compass, Briefcase, Send, CheckSquare2, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const HowItWorksSection: React.FC = () => {
   const steps = [
     {
-      number: '1',
+      step: '01',
+      icon: Compass,
       title: 'Discover companies',
       description:
-        'Explore startups relevant to your skills, experience, and interests across Indian tech hubs.',
+        'Explore startups relevant to your skills, experience, and interests. Uncover emerging teams and funding rounds across Indian tech ecosystems before they get overwhelmed with applicants.',
+      pill: 'Curated Startup Intelligence',
+      uiSnippet: (
+        <div className="flex flex-wrap gap-1.5 pt-2 text-[11px] font-mono">
+          <span className="px-2 py-0.5 rounded bg-brand-ivory border border-brand-border text-brand-midnight">
+            Bengaluru / Remote
+          </span>
+          <span className="px-2 py-0.5 rounded bg-brand-ivory border border-brand-border text-brand-midnight">
+            Seed &amp; Series A
+          </span>
+          <span className="px-2 py-0.5 rounded bg-brand-ivory border border-brand-border text-brand-midnight">
+            Headcount +30%
+          </span>
+        </div>
+      ),
     },
     {
-      number: '2',
+      step: '02',
+      icon: Briefcase,
       title: 'Find opportunities',
       description:
-        'Browse verified job listings alongside evidence-backed potential hiring signals before public postings.',
+        'Browse verified published jobs alongside evidence-backed potential hiring signals — like leadership hiring, tech stack migrations, and team expansion.',
+      pill: 'Dual Opportunity Stream',
+      uiSnippet: (
+        <div className="flex items-center gap-2 pt-2 text-xs">
+          <span className="px-2 py-1 rounded bg-emerald-50 text-brand-success border border-emerald-200 font-semibold text-[11px] flex items-center gap-1">
+            <CheckCircle2 className="h-3 w-3" /> Confirmed Jobs
+          </span>
+          <span className="px-2 py-1 rounded bg-brand-tangerine-light text-brand-tangerine border border-brand-tangerine/30 font-semibold text-[11px]">
+            ⚡ Early Signals
+          </span>
+        </div>
+      ),
     },
     {
-      number: '3',
+      step: '03',
+      icon: Send,
       title: 'Reach the right people',
       description:
-        'Identify relevant engineering leads and founders with context-rich talking points.',
+        'Identify relevant professional contacts (founders, engineering managers, team leads) and prepare thoughtful, tailored outreach messages that stand out.',
+      pill: 'Contextual Outreach Generator',
+      uiSnippet: (
+        <div className="rounded-lg bg-brand-ivory p-2 border border-brand-border text-[11px] text-brand-text-muted mt-2">
+          &quot;Identified Engineering Lead: ex-Swiggy. Pre-filled context on Next.js repo.&quot;
+        </div>
+      ),
     },
     {
-      number: '4',
+      step: '04',
+      icon: CheckSquare2,
       title: 'Track your progress',
       description:
-        'Keep your discoveries, outreach, and applications organized in one simple workflow.',
+        'Keep your company discoveries, outreach threads, follow-ups, and applications organized in one unified workflow copilot.',
+      pill: 'Unified Search Copilot',
+      uiSnippet: (
+        <div className="flex items-center gap-1.5 pt-2 text-[11px] text-brand-midnight font-medium">
+          <span className="px-2 py-0.5 rounded bg-white border border-brand-border">Discovered</span>
+          <span className="text-gray-400">&rarr;</span>
+          <span className="px-2 py-0.5 rounded bg-white border border-brand-border">Contacted</span>
+          <span className="text-gray-400">&rarr;</span>
+          <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-brand-success">Interview</span>
+        </div>
+      ),
     },
   ];
 
   return (
-    <section id="how-it-works" className="py-16 sm:py-24 text-left border-t border-mist-faint/30">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <h2 className="text-mist max-w-[700px]">
-          A smarter way to discover your next opportunity.
-        </h2>
+    <section id="how-it-works" className="py-20 sm:py-28 bg-brand-ivory relative">
+      <Container size="xl">
+        <SectionHeading
+          badge="Product Workflow"
+          title="A smarter way to discover your next opportunity."
+          description="Earlynix replaces spray-and-pray job applications with targeted discovery, actionable signals, and meaningful connections."
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12 pt-2">
-          {steps.map((step) => (
-            <div key={step.number} className="space-y-2">
-              <span className="text-[14px] font-mono text-tangerine block">
-                {step.number}
-              </span>
-              <h3 className="text-mist text-[20px] font-semibold">
-                {step.title}
-              </h3>
-              <p className="text-[17px] text-[rgba(232,233,247,0.78)] leading-relaxed max-w-[50ch]">
-                {step.description}
-              </p>
-            </div>
-          ))}
+        {/* 2x2 Grid with Varied Depth */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.step}
+                className="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-subtle hover:shadow-card hover:border-brand-deep/20 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-xs font-bold text-brand-tangerine uppercase tracking-wider bg-brand-tangerine-light px-2.5 py-1 rounded border border-brand-tangerine/20">
+                      Step {item.step}
+                    </span>
+                    <div className="h-10 w-10 rounded-xl bg-brand-ivory text-brand-midnight flex items-center justify-center border border-brand-border">
+                      <Icon className="h-5 w-5 text-brand-midnight" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold font-heading text-brand-midnight mb-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-brand-text-muted leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-brand-border-light">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-brand-text-muted block mb-1">
+                    {item.pill}
+                  </span>
+                  {item.uiSnippet}
+                </div>
+              </div>
+            );
+          })}
         </div>
-      </div>
+
+        {/* Reassurance strip */}
+        <div className="mt-12 max-w-xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 text-xs text-brand-text-muted bg-white px-4 py-2 rounded-full border border-brand-border shadow-subtle">
+            <ShieldCheck className="h-4 w-4 text-brand-tangerine shrink-0" />
+            <span>Structured for early-career developers in India with 0–3 years experience</span>
+          </div>
+        </div>
+      </Container>
     </section>
   );
 };

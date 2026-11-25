@@ -1,111 +1,82 @@
-import React, { useState } from 'react';
-import { useScrollTo } from '@/hooks/useScrollTo';
-
-interface FaqItem {
-  question: string;
-  answer: React.ReactNode;
-}
+import React from 'react';
+import { Container } from '@/components/ui/Container';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Accordion, AccordionItemData } from '@/components/ui/Accordion';
 
 export const FAQSection: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { scrollTo } = useScrollTo();
-
-  const toggle = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
-  const faqs: FaqItem[] = [
+  const faqItems: AccordionItemData[] = [
     {
+      id: 'what-is-earlynix',
       question: 'What is Earlynix?',
       answer: (
-        <p className="text-[16px] text-[rgba(232,233,247,0.78)] leading-relaxed">
-          Earlynix is a job-search copilot for early-career software developers (0-3 years) in India. It helps you discover high-growth startups, detect early hiring signals, identify engineering contacts, and organize your job search.
+        <p>
+          Earlynix is a job-search copilot and opportunity discovery platform built for early-career software developers (0–3 years experience). It helps developers discover high-potential startups, explore verified job listings, detect early hiring signals, identify relevant professional contacts, and craft personalized outreach.
         </p>
       ),
     },
     {
-      question: 'Who can join?',
+      id: 'who-can-join',
+      question: 'Who can join the Earlynix waitlist?',
       answer: (
-        <p className="text-[16px] text-[rgba(232,233,247,0.78)] leading-relaxed">
-          The founding waitlist is open to developers with 0 to 3 years of experience, recent computer science graduates, and students looking for entry-level software engineering roles in India.
+        <p>
+          The waitlist is primarily designed for developers with 0–3 years of professional experience, recent computer science graduates, and students looking for entry-level engineering roles. Initial supported roles include Frontend Developer, Backend Developer, Full Stack Developer, React Developer, Node.js Developer, Angular Developer, and Python Developer.
         </p>
       ),
     },
     {
-      question: 'Is it free?',
+      id: 'is-earlynix-free',
+      question: 'Is Earlynix free?',
       answer: (
-        <p className="text-[16px] text-[rgba(232,233,247,0.78)] leading-relaxed">
-          Yes. Beta access is completely free for our first 50 founding members throughout the entire beta period.
+        <p>
+          Yes, early access is completely free for our first 50 founding members throughout the entire beta period. Founding members help test the platform and provide early feedback. Transparent details regarding future premium features or public launch pricing will be communicated well in advance.
         </p>
       ),
     },
     {
+      id: 'hiring-signal-vs-job',
       question: 'What is the difference between a published job and a hiring signal?',
       answer: (
-        <p className="text-[16px] text-[rgba(232,233,247,0.78)] leading-relaxed">
-          A published job is an active public listing with hundreds of applicants; a hiring signal is verifiable evidence of startup momentum before a role becomes obvious.{' '}
-          <button
-            type="button"
-            onClick={() => scrollTo('#job-vs-signal')}
-            className="text-tangerine underline underline-offset-4 hover:text-white transition-colors cursor-pointer"
-          >
-            Read our full comparison above.
-          </button>
+        <div className="space-y-2 text-left">
+          <p>
+            <strong>A published job</strong> is a confirmed, publicly advertised vacancy opened by a company.
+          </p>
+          <p>
+            <strong>A hiring signal</strong> is verifiable evidence of organizational momentum that often precedes or accompanies hiring — such as recent venture funding, engineering leadership appointments, rapid team expansion, or public code repository activity. Hiring signals are not guaranteed job openings, but actionable indicators that allow candidates to research and connect before positions become crowded.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: 'available-in-india',
+      question: 'Is Earlynix available in India?',
+      answer: (
+        <p>
+          Yes! India is Earlynix&apos;s initial target market. The company discovery engine and signal detection are focused specifically on Indian tech ecosystems including Bengaluru, NCR (Delhi/Gurgaon/Noida), Hyderabad, Pune, Mumbai, and remote-first Indian teams.
+        </p>
+      ),
+    },
+    {
+      id: 'when-launch',
+      question: 'When will Earlynix launch?',
+      answer: (
+        <p>
+          We are currently in private active development. We are onboarding the first 50 founding members in small rolling cohorts to gather direct feedback and refine our signal detection engine. Waitlist members will receive invitations and updates directly via email as cohorts open.
         </p>
       ),
     },
   ];
 
   return (
-    <section id="faq" className="py-16 sm:py-24 text-left border-t border-mist-faint/30">
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <h2 className="text-mist">Frequently asked questions.</h2>
+    <section id="faq" className="py-20 sm:py-28 bg-brand-ivory">
+      <Container size="md">
+        <SectionHeading
+          badge="Got Questions?"
+          title="Frequently asked questions"
+          description="Clear and honest answers about Earlynix, the founding waitlist, and what to expect."
+        />
 
-        <div className="space-y-3 max-w-[850px]" role="region" aria-label="Frequently Asked Questions">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-            const headerId = `faq-q-${index}`;
-            const panelId = `faq-a-${index}`;
-
-            return (
-              <div
-                key={faq.question}
-                className="rounded-[14px] border border-mist-faint bg-[rgba(232,233,247,0.03)] overflow-hidden transition-colors"
-              >
-                <button
-                  type="button"
-                  id={headerId}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => toggle(index)}
-                  className="w-full p-5 text-left flex items-center justify-between text-[18px] font-semibold text-mist hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mist"
-                >
-                  <span className="pr-4">{faq.question}</span>
-                  <span
-                    className={`shrink-0 text-mist text-[20px] transition-transform duration-200 ${
-                      isOpen ? 'rotate-45 text-tangerine' : ''
-                    }`}
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={headerId}
-                    className="px-5 pb-5 pt-1 text-left animate-fadeIn"
-                  >
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+        <Accordion items={faqItems} />
+      </Container>
     </section>
   );
 };

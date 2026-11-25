@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from 'react';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/common/Logo';
-import { CtaButton } from '@/components/ui/CtaButton';
+import { navItems } from '@/config/navigation.config';
 import { useScrollTo } from '@/hooks/useScrollTo';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenWaitlist?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollTo } = useScrollTo();
@@ -12,118 +19,122 @@ export const Navbar: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (id: string) => {
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
-    scrollTo(id);
+    scrollTo(href);
+  };
+
+  const handleWaitlistClick = () => {
+    setMobileMenuOpen(false);
+    if (onOpenWaitlist) {
+      onOpenWaitlist();
+    } else {
+      scrollTo('#waitlist');
+    }
   };
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
-        isScrolled
-          ? 'bg-[rgba(10,17,40,0.85)] backdrop-blur-md border-b border-mist-faint/40'
-          : 'bg-transparent border-b border-transparent'
-      }`}
+      className={`sticky top-0 z-40 w-full transition-all duration-200 ${isScrolled
+        ? 'bg-white/95 backdrop-blur-md border-b border-brand-border shadow-subtle'
+        : 'bg-brand-ivory/80 backdrop-blur-sm border-b border-transparent'
+        }`}
     >
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Left: Wordmark */}
-          <Logo />
-
-          {/* Desktop Links & CTA */}
-          <div className="hidden md:flex items-center space-x-8">
-            <nav className="flex items-center space-x-7" aria-label="Main navigation">
-              <button
-                type="button"
-                onClick={() => handleNavClick('#how-it-works')}
-                className="text-[16px] text-mist hover:text-white transition-colors cursor-pointer"
-              >
-                How it works
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('#why-earlynix')}
-                className="text-[16px] text-mist hover:text-white transition-colors cursor-pointer"
-              >
-                Why Earlynix
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNavClick('#faq')}
-                className="text-[16px] text-mist hover:text-white transition-colors cursor-pointer"
-              >
-                FAQ
-              </button>
-            </nav>
-
-            <CtaButton
-              onClick={() => handleNavClick('#final-cta')}
-              fullWidthOnMobile={false}
-              className="text-[15px] min-h-[46px] px-6"
-            >
-              Join the waitlist
-            </CtaButton>
+      <Container size="xl">
+        <div className="flex h-16 sm:h-20 items-center justify-between">
+          {/* Logo */}
+          <div className="flex items-center">
+            <Logo size="md" />
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => handleNavClick(item.href)}
+                className="text-sm font-medium text-brand-text-muted hover:text-brand-midnight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine rounded px-1.5 py-1"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Right Action: Visible Waitlist CTA */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={handleWaitlistClick}
+              className="shadow-sm font-semibold group"
+            >
+              <span>Join Waitlist</span>
+              <ArrowRight className="h-3.5 w-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
+            </Button>
+          </div>
+
+          {/* Mobile menu trigger */}
           <div className="flex md:hidden items-center">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mist rounded-lg"
-              aria-label="Toggle menu"
+              className="p-2 rounded-lg text-brand-midnight hover:bg-brand-border-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine"
               aria-expanded={mobileMenuOpen}
+              aria-label="Toggle mobile menu"
             >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                {mobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+        {/* Mobile menu panel */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 px-2 space-y-3 bg-midnight border-b border-mist-faint rounded-b-xl animate-fadeIn">
-            <button
-              type="button"
-              onClick={() => handleNavClick('#how-it-works')}
-              className="block w-full text-left py-2 text-[17px] text-mist"
-            >
-              How it works
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('#why-earlynix')}
-              className="block w-full text-left py-2 text-[17px] text-mist"
-            >
-              Why Earlynix
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('#faq')}
-              className="block w-full text-left py-2 text-[17px] text-mist"
-            >
-              FAQ
-            </button>
-            <div className="pt-2">
-              <CtaButton
-                onClick={() => handleNavClick('#final-cta')}
-                fullWidthOnMobile={true}
+          <div className="md:hidden border-t border-brand-border bg-white py-4 px-3 space-y-2 rounded-b-xl shadow-card animate-fadeIn">
+            <div className="flex flex-col space-y-1">
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavClick(item.href)}
+                  className="text-left px-4 py-2.5 text-base font-medium text-brand-midnight hover:bg-brand-ivory rounded-lg transition-colors"
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="pt-2 px-2">
+              <Button
+                variant="primary"
+                size="md"
+                onClick={handleWaitlistClick}
+                className="w-full justify-center font-semibold"
               >
-                Join the waitlist
-              </CtaButton>
+                Join Waitlist
+              </Button>
             </div>
           </div>
         )}
-      </div>
+      </Container>
     </header>
   );
 };

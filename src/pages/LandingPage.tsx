@@ -1,37 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEO } from '@/components/common/SEO';
 import { HeroSection } from '@/sections/landing/HeroSection';
-import { TimingGapSection } from '@/sections/landing/TimingGapSection';
+import { ProblemSection } from '@/sections/landing/ProblemSection';
 import { HowItWorksSection } from '@/sections/landing/HowItWorksSection';
-import { JobVsSignalSection } from '@/sections/landing/JobVsSignalSection';
+import { ComparisonSection } from '@/sections/landing/ComparisonSection';
+import { FoundingMembersSection } from '@/sections/landing/FoundingMembersSection';
 import { FAQSection } from '@/sections/landing/FAQSection';
 import { FinalCTASection } from '@/sections/landing/FinalCTASection';
+import { WaitlistModal } from '@/features/waitlist/components/WaitlistModal';
 
 export const LandingPage: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openWaitlistModal = () => setIsModalOpen(true);
+  const closeWaitlistModal = () => setIsModalOpen(false);
+
   return (
-    <PageLayout>
-      <SEO
-        title="Earlynix — Your next opportunity might not be on a job board yet"
-        description="Earlynix helps developers with 0-3 years of experience discover growing startups, verified openings and early hiring signals before the crowd."
-      />
-      {/* Hero with Timeline */}
-      <HeroSection />
-
-      {/* 1. The timing gap */}
-      <TimingGapSection />
-
-      {/* 2. How it works */}
+    <PageLayout onOpenWaitlist={openWaitlistModal}>
+      <SEO />
+      <HeroSection onJoinClick={openWaitlistModal} />
+      <ProblemSection />
       <HowItWorksSection />
-
-      {/* 3. Published job vs hiring signal */}
-      <JobVsSignalSection />
-
-      {/* 4. FAQ */}
+      <ComparisonSection />
+      <FoundingMembersSection />
       <FAQSection />
+      <FinalCTASection onJoinClick={openWaitlistModal} />
 
-      {/* 5. Final CTA */}
-      <FinalCTASection />
+      {/* Global Waitlist Quick Modal */}
+      <WaitlistModal isOpen={isModalOpen} onClose={closeWaitlistModal} />
     </PageLayout>
   );
 };
