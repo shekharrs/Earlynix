@@ -3,20 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --brand-midnight: #171B35;
-    --brand-deep: #222744;
-    --brand-tangerine: #F47A38;
-    --brand-ivory: #F8F7F3;
-    --brand-surface: #FFFFFF;
-    --brand-text: #171923;
-    --brand-text-muted: #73788A;
-    --brand-border: #E7E7E2;
-    --brand-border-light: #EFEFEA;
-    --brand-success: #23865B;
-    --brand-error: #D64545;
-  }
-
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -25,25 +11,20 @@
   }
 
   body {
-    background-color: var(--brand-ivory);
-    color: var(--brand-text);
+    background-color: #FAFAF9;
+    color: #111827;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Manrope', 'Inter', -apple-system, sans-serif;
-    letter-spacing: -0.025em;
   }
 
   /* Accessible Focus styles */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-tangerine);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #F47A20;
   }
 
   /* Text selection */
   ::selection {
-    background-color: #F47A38;
+    background-color: #F47A20;
     color: #FFFFFF;
   }
 
@@ -63,31 +44,5 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-
-  /* Explicit core color fallbacks */
-  .bg-brand-midnight {
-    background-color: #171B35;
-  }
-  .bg-brand-deep {
-    background-color: #222744;
-  }
-  .bg-brand-tangerine {
-    background-color: #F47A38;
-  }
-  .text-brand-midnight {
-    color: #171B35;
-  }
-  .text-brand-deep {
-    color: #222744;
-  }
-  .text-brand-tangerine {
-    color: #F47A38;
-  }
-  .text-brand-forest {
-    color: #466653;
-  }
-  .bg-brand-forest {
-    background-color: #466653;
   }
 }

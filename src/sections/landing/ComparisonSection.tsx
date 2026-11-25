@@ -1,96 +1,143 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Check, X, ShieldAlert, Sparkles } from 'lucide-react';
+import { X, Check, ArrowRight } from 'lucide-react';
+import { useScrollTo } from '@/hooks/useScrollTo';
 
 export const ComparisonSection: React.FC = () => {
-  const comparisonData = [
-    {
-      feature: 'Opportunity Scope',
-      traditional: 'Primarily focus on published public vacancies',
-      earlynix: 'Combines verified public vacancies with observable pre-vacancy hiring signals',
-    },
-    {
-      feature: 'Company Research',
-      traditional: 'Difficult to discover smaller, high-growth startups and seed-stage teams',
-      earlynix: 'Surfaces growing startups based on funding, headcount velocity, and tech stacks',
-    },
-    {
-      feature: 'Professional Contacts',
-      traditional: 'Requires candidates to find hiring managers and founders independently',
-      earlynix: 'Directly connects company research with relevant engineering leaders and founders',
-    },
-    {
-      feature: 'Candidate Outreach',
-      traditional: 'Offers no context for personalization, leading to generic spam',
-      earlynix: 'Prepares tailored outreach referencing verified technology shifts and team momentum',
-    },
-    {
-      feature: 'Search Management',
-      traditional: 'Fragmented across job boards, scattered spreadsheets, and email inboxes',
-      earlynix: 'Keeps company discoveries, outreach threads, and applications organized in one copilot',
-    },
-  ];
+  const { scrollTo } = useScrollTo();
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-brand-border">
-      <Container size="xl">
-        <SectionHeading
-          badge="Differentiation"
-          title="Go beyond traditional job discovery."
-          description="A clear, honest comparison of how Earlynix changes the way early-career developers discover, research, and reach startups."
-        />
+    <section className="py-20 sm:py-28 bg-[#FAFAF9] border-t border-gray-200">
+      <Container size="lg">
+        {/* Editorial Heading */}
+        <div className="max-w-2xl mx-auto text-center space-y-4 mb-16">
+          <h2 className="text-3xl sm:text-5xl font-serif font-normal text-gray-900 tracking-tight text-balance">
+            Why not auto-apply tools or ChatGPT?
+          </h2>
+          <p className="text-base sm:text-lg text-gray-600 font-sans leading-relaxed text-balance">
+            Spamming 500 job posts or copy-pasting generic ChatGPT templates doesn&apos;t work anymore. Here&apos;s how Earlynix takes a fundamentally different path.
+          </p>
+        </div>
 
-        {/* Comparison Table */}
-        <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-subtle overflow-hidden">
-          {/* Header Row */}
-          <div className="grid grid-cols-12 bg-brand-ivory border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight">
-            <div className="col-span-4 sm:col-span-4">Capability</div>
-            <div className="col-span-4 sm:col-span-4 text-brand-text-muted">
-              Traditional Job Boards
-            </div>
-            <div className="col-span-4 sm:col-span-4 text-brand-tangerine flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Earlynix Copilot</span>
+        {/* 3 Side-by-Side Comparison Columns (Backdoor Style) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto items-stretch">
+          {/* Card 1: Job boards and auto-apply */}
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7 shadow-subtle flex flex-col justify-between text-left font-sans">
+            <div>
+              {/* Icons */}
+              <div className="flex items-center gap-2 mb-4 text-xs font-bold text-gray-400">
+                <span className="h-6 w-6 rounded bg-[#0A66C2] text-white flex items-center justify-center font-mono text-[10px]">
+                  in
+                </span>
+                <span className="h-6 w-6 rounded bg-black text-white flex items-center justify-center font-mono text-[10px]">
+                  w:
+                </span>
+                <span className="text-gray-400 text-xs font-mono ml-1">ATS</span>
+              </div>
+
+              <h3 className="text-base font-bold text-gray-900 mb-4">
+                Job boards &amp; auto-apply
+              </h3>
+
+              <ul className="space-y-3.5 text-xs text-gray-600">
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>Only shows jobs that are already publicly posted</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>The exact same cookie-cutter resume sent everywhere</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>You land in an automated queue with 450+ candidates</span>
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Body Rows */}
-          <div className="divide-y divide-brand-border-light">
-            {comparisonData.map((item, idx) => (
-              <div
-                key={item.feature}
-                className={`grid grid-cols-12 p-4 sm:p-5 text-xs sm:text-sm items-center transition-colors ${
-                  idx % 2 === 0 ? 'bg-white' : 'bg-brand-ivory/30'
-                }`}
-              >
-                {/* Feature Name */}
-                <div className="col-span-4 sm:col-span-4 font-bold font-heading text-brand-midnight pr-2">
-                  {item.feature}
-                </div>
-
-                {/* Traditional Platforms */}
-                <div className="col-span-4 sm:col-span-4 text-brand-text-muted pr-2 flex items-start gap-1.5 sm:gap-2">
-                  <X className="h-4 w-4 text-brand-error shrink-0 mt-0.5" />
-                  <span className="leading-snug">{item.traditional}</span>
-                </div>
-
-                {/* Earlynix */}
-                <div className="col-span-4 sm:col-span-4 font-medium text-brand-midnight flex items-start gap-1.5 sm:gap-2">
-                  <Check className="h-4 w-4 text-brand-success shrink-0 mt-0.5 font-bold" />
-                  <span className="leading-snug">{item.earlynix}</span>
-                </div>
+          {/* Card 2: Generic ChatGPT */}
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 sm:p-7 shadow-subtle flex flex-col justify-between text-left font-sans">
+            <div>
+              {/* Icon */}
+              <div className="flex items-center gap-2 mb-4">
+                <span className="h-6 w-6 rounded bg-gray-900 text-white flex items-center justify-center text-xs font-bold">
+                  ⚡
+                </span>
+                <span className="text-gray-400 text-xs font-mono">ChatGPT / Prompt</span>
               </div>
-            ))}
+
+              <h3 className="text-base font-bold text-gray-900 mb-4">
+                Generic ChatGPT
+              </h3>
+
+              <ul className="space-y-3.5 text-xs text-gray-600">
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>Emails sound like automated AI slop that founders ignore</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>You have to research startups and find hiring contacts manually</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <X className="h-4 w-4 text-red-500 shrink-0 mt-0.5" />
+                  <span>No visibility into hiring signals or tech team growth</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Card 3: Earlynix Copilot (Highlighted) */}
+          <div className="rounded-2xl border-2 border-gray-900 bg-white p-6 sm:p-7 shadow-card flex flex-col justify-between text-left font-sans relative">
+            <span className="absolute -top-3 right-6 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-[10px] font-bold uppercase tracking-wider">
+              Earlynix
+            </span>
+
+            <div>
+              {/* Icon */}
+              <div className="flex items-center gap-2 mb-4">
+                <span className="h-6 w-6 rounded bg-[#F47A20] text-white flex items-center justify-center text-xs font-bold">
+                  ★
+                </span>
+                <span className="text-gray-900 font-bold text-xs">Earlynix Copilot</span>
+              </div>
+
+              <h3 className="text-base font-bold text-gray-900 mb-4">
+                Early Opportunity Intelligence
+              </h3>
+
+              <ul className="space-y-3.5 text-xs text-gray-900 font-medium">
+                <li className="flex items-start gap-2">
+                  <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
+                  <span>Uncovers pre-vacancy hiring signals before the public rush</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
+                  <span>Identifies engineering leaders and verified tech stacks</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5 stroke-[3]" />
+                  <span>Prepares thoughtful, context-rich notes that earn replies</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Ethical Positioning Policy Note */}
-        <div className="mt-8 max-w-3xl mx-auto rounded-xl bg-brand-ivory border border-brand-border p-4 flex items-start gap-3 text-xs text-brand-text-muted">
-          <ShieldAlert className="h-4 w-4 text-brand-midnight shrink-0 mt-0.5" />
-          <p>
-            <strong>Transparent Discovery Policy:</strong> Earlynix does not claim exclusive access to &quot;hidden jobs&quot; or guaranteed hiring opportunities. A published vacancy is a confirmed listing; a hiring signal represents indicative data (e.g. funding, repo activity, or team growth), allowing you to research and connect proactively before an opportunity becomes saturated.
-          </p>
+        {/* CTA Button below (Backdoor Style Pill) */}
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => scrollTo('#founding-50')}
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#111827] text-white font-sans text-sm font-semibold hover:bg-black transition-all shadow-pill active:scale-95 group"
+          >
+            <span className="flex items-center justify-center h-4 w-4 rounded bg-[#0A66C2] text-white text-[9px] font-bold">
+              in
+            </span>
+            <span>Find my startup matches</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </button>
         </div>
       </Container>
     </section>

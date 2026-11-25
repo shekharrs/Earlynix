@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
-import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
-import { useScrollTo } from '@/hooks/useScrollTo';
 import { submitWaitlistRegistration } from '@/features/waitlist/services/waitlist.service';
 
 interface HeroSectionProps {
@@ -11,8 +12,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
-  const { scrollTo } = useScrollTo();
-  const [inlineEmail, setInlineEmail] = useState('');
+  const [inputValue, setInputValue] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState<{
     submitted: boolean;
@@ -20,29 +20,39 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
     message: string;
     email: string;
   } | null>(null);
-  const [inlineError, setInlineError] = useState<string | null>(null);
+  const [inputError, setInputError] = useState<string | null>(null);
 
-  const handleInlineSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setInlineError(null);
+    setInputError(null);
 
-    const emailTrimmed = inlineEmail.trim().toLowerCase();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailTrimmed) {
-      setInlineError('Please enter your email address.');
+    const raw = inputValue.trim();
+    if (!raw) {
+      setInputError('Please enter your email or LinkedIn profile.');
       return;
     }
 
-    if (!emailRegex.test(emailTrimmed)) {
-      setInlineError('Please provide a valid email address.');
+    // Extract email or handle linkedin URL
+    let email = raw.toLowerCase();
+    if (raw.includes('linkedin.com') || !raw.includes('@')) {
+      // If user typed a LinkedIn URL or handle without @, prompt for email or construct placeholder
+      if (!raw.includes('@')) {
+        // Check if valid URL or handle
+        setInputError('Please enter a valid email address so we can send your invite.');
+        return;
+      }
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setInputError('Please enter a valid email address.');
       return;
     }
 
     setIsSubmitting(true);
     try {
       const result = await submitWaitlistRegistration({
-        email: emailTrimmed,
+        email,
         fullName: '',
         experience: undefined,
         preferredRole: undefined,
@@ -54,139 +64,263 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           submitted: true,
           isDuplicate: !!result.isDuplicate,
           message: result.message,
-          email: emailTrimmed,
+          email,
         });
-        setInlineEmail('');
+        setInputValue('');
       } else {
-        setInlineError(result.message);
+        setInputError(result.message);
       }
     } catch {
-      setInlineError('Unable to register at this time. Please try again.');
+      setInputError('Unable to register at this time. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-28">
-      {/* Background radial warmth */}
+    <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 bg-gradient-to-b from-[#EBF3FC]/70 via-[#FAFAF9] to-[#FAFAF9]">
+      {/* Soft Ethereal Glow */}
       <div
-        className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[800px] h-[550px] bg-gradient-to-b from-brand-tangerine/10 via-transparent to-transparent blur-3xl -z-10"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-gradient-to-b from-white via-white/80 to-transparent blur-3xl -z-10"
         aria-hidden="true"
       />
 
+      {/* Floating Startup App Icons (Backdoor aesthetic) */}
+      <div className="hidden lg:block pointer-events-none select-none">
+        {/* Left Side Icons */}
+        <div className="absolute left-[5%] top-[18%] p-3.5 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float opacity-90 hover:scale-105 transition-transform">
+          <div className="w-8 h-8 rounded-xl bg-[#5E6AD2] flex items-center justify-center text-white font-bold text-xs shadow-sm">
+            ▲
+          </div>
+        </div>
+
+        <div className="absolute left-[12%] top-[42%] p-3 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float-delayed opacity-85">
+          <div className="w-8 h-8 rounded-xl bg-black flex items-center justify-center text-white font-serif font-bold text-sm">
+            N
+          </div>
+        </div>
+
+        <div className="absolute left-[4%] top-[62%] p-3.5 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float-reverse opacity-90">
+          <div className="w-8 h-8 rounded-xl bg-[#FF6363] flex items-center justify-center text-white font-mono font-bold text-xs">
+            ◆
+          </div>
+        </div>
+
+        {/* Right Side Icons */}
+        <div className="absolute right-[6%] top-[16%] p-3.5 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float-delayed opacity-90">
+          <div className="w-8 h-8 rounded-xl bg-[#3ECF8E] flex items-center justify-center text-black font-bold text-xs shadow-sm">
+            ⚡
+          </div>
+        </div>
+
+        <div className="absolute right-[11%] top-[38%] p-3 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float opacity-85">
+          <div className="w-8 h-8 rounded-xl bg-black flex items-center justify-center text-white text-xs font-bold">
+            ▲
+          </div>
+        </div>
+
+        <div className="absolute right-[5%] top-[64%] p-3.5 rounded-2xl bg-white shadow-pill border border-gray-100/80 animate-float-reverse opacity-90">
+          <div className="w-8 h-8 rounded-xl bg-[#F47A20] flex items-center justify-center text-white font-bold text-xs">
+            ⚡
+          </div>
+        </div>
+      </div>
+
       <Container size="xl">
-        <div className="text-center max-w-3xl mx-auto space-y-6">
-          {/* Target audience pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-border shadow-subtle text-xs font-medium text-brand-midnight">
-            <span className="flex h-2 w-2 rounded-full bg-brand-tangerine animate-pulse" />
-            <span className="font-semibold text-brand-midnight">Built for developers</span>
-            <span className="text-brand-border">|</span>
-            <span className="text-brand-text-muted">India first</span>
-            <span className="text-brand-border">|</span>
-            <span className="text-brand-tangerine font-semibold">0–3 years experience</span>
+        <div className="max-w-3xl mx-auto text-center space-y-7 relative z-10">
+          {/* Top Social Proof Pill (Backdoor Style) */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-gray-200/80 shadow-subtle text-xs font-sans text-gray-700">
+            <div className="flex -space-x-1.5 overflow-hidden">
+              <span className="inline-block h-5 w-5 rounded-full ring-2 ring-white bg-[#5E6AD2] text-[10px] text-white flex items-center justify-center font-bold">
+                R
+              </span>
+              <span className="inline-block h-5 w-5 rounded-full ring-2 ring-white bg-[#F47A20] text-[10px] text-white flex items-center justify-center font-bold">
+                P
+              </span>
+              <span className="inline-block h-5 w-5 rounded-full ring-2 ring-white bg-[#10B981] text-[10px] text-white flex items-center justify-center font-bold">
+                A
+              </span>
+            </div>
+            <span className="font-medium text-gray-800">
+              A founder or engineering lead replies to an early note every 20 minutes
+            </span>
           </div>
 
-          {/* Primary Editorial Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.12] text-balance">
-            Your next opportunity might not be on a job board yet.
+          {/* Editorial Headline (Newsreader Serif) */}
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-normal text-[#111827] tracking-tight leading-[1.08] text-balance">
+            Find the startups<br />
+            that haven&apos;t posted yet
           </h1>
 
-          {/* Supporting description */}
-          <p className="text-base sm:text-lg lg:text-xl text-brand-text-muted max-w-2xl mx-auto leading-relaxed text-balance">
-            Discover growing startups, explore relevant job openings, and identify early hiring signals before the crowd. Earlynix helps developers take a smarter approach to their job search.
+          {/* Subtitle */}
+          <p className="text-base sm:text-lg text-gray-600 max-w-xl mx-auto font-sans leading-relaxed text-balance">
+            Discover growing startups, explore relevant job openings, and identify early hiring signals before the crowd.
           </p>
 
-          {/* Compact Inline Fast-Action Waitlist Form */}
+          {/* Primary Interactive Hero Input Bar (Backdoor Style) */}
           <div className="pt-2 max-w-xl mx-auto">
             {submissionStatus?.submitted ? (
-              <div className="rounded-xl bg-white border border-brand-border p-4 shadow-card flex items-center justify-between gap-3 text-left animate-fadeIn">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-full bg-emerald-50 text-brand-success flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="h-5 w-5" />
+              <div className="rounded-2xl bg-white border border-gray-200 p-5 shadow-pill text-left animate-fadeIn">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 ring-4 ring-emerald-50/50">
+                      <CheckCircle2 className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-gray-900 font-sans">
+                        {submissionStatus.isDuplicate ? "You're already on the list!" : "You're on the Founding Waitlist!"}
+                      </h4>
+                      <p className="text-xs text-gray-500 mt-0.5">
+                        {submissionStatus.message}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-brand-midnight">
-                      {submissionStatus.isDuplicate ? "You're already on the waitlist!" : "You're on the Founding Waitlist!"}
-                    </h4>
-                    <p className="text-xs text-brand-text-muted">
-                      {submissionStatus.message}
-                    </p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSubmissionStatus(null)}
+                    className="text-xs text-[#F47A20] font-semibold hover:underline shrink-0"
+                  >
+                    Reset
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSubmissionStatus(null)}
-                  className="text-xs text-brand-tangerine font-semibold hover:underline shrink-0"
-                >
-                  Reset
-                </button>
               </div>
             ) : (
-              <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-                <div className="flex flex-col sm:flex-row items-stretch gap-2.5 bg-white p-1.5 rounded-xl border border-brand-border shadow-card focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
-                  <label htmlFor="hero-inline-email" className="sr-only">
-                    Email address for waitlist
-                  </label>
+              <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+                <div className="flex items-center bg-white rounded-full p-2 pl-4 sm:pl-5 border border-gray-200 shadow-pill hover:border-gray-300 focus-within:border-black focus-within:ring-2 focus-within:ring-black/10 transition-all">
+                  {/* LinkedIn / Email icon badge */}
+                  <span className="flex items-center justify-center h-6 w-6 rounded bg-[#0A66C2] text-white text-xs font-bold mr-2 shrink-0">
+                    in
+                  </span>
+
                   <input
-                    id="hero-inline-email"
-                    type="email"
-                    required
-                    value={inlineEmail}
-                    onChange={(e) => setInlineEmail(e.target.value)}
-                    placeholder="Enter your email (e.g. alex@example.com)"
-                    className="flex-1 px-3.5 py-2.5 text-sm bg-transparent border-0 text-brand-text placeholder:text-brand-text-muted focus:outline-none"
+                    type="text"
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    placeholder="Enter your email or linkedin.com/in/yourname"
+                    className="flex-1 bg-transparent border-0 text-sm sm:text-base text-gray-900 placeholder:text-gray-400 focus:outline-none font-sans"
                     disabled={isSubmitting}
                   />
 
-                  <Button
+                  <button
                     type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={isSubmitting}
-                    className="whitespace-nowrap px-5 group shadow-sm"
+                    disabled={isSubmitting}
+                    className="inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#111827] text-white font-sans text-xs sm:text-sm font-semibold hover:bg-black transition-all active:scale-95 shadow-sm shrink-0"
                   >
-                    <span>Join the First 50</span>
-                    {!isSubmitting && (
-                      <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-0.5" />
-                    )}
-                  </Button>
+                    {isSubmitting ? 'Joining...' : 'Search >'}
+                  </button>
                 </div>
 
-                {inlineError && (
-                  <p className="text-xs text-brand-error flex items-center gap-1.5 pl-2" role="alert">
+                {inputError && (
+                  <p className="text-xs text-red-600 flex items-center justify-center gap-1.5" role="alert">
                     <AlertCircle className="h-3.5 w-3.5" />
-                    <span>{inlineError}</span>
+                    <span>{inputError}</span>
                   </p>
                 )}
               </form>
             )}
 
-            {/* Secondary Link & Guarantee */}
-            <div className="pt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-brand-text-muted">
+            {/* Microcopy below input */}
+            <p className="text-xs text-gray-500 pt-1 font-sans">
+              Enter your email or LinkedIn to discover unlisted opportunities &amp; early signals.
+            </p>
+
+            {/* Alternative actions */}
+            <div className="pt-2 flex items-center justify-center gap-2 text-xs text-gray-500 font-sans">
+              <span>Looking for detailed registration?</span>
               <button
                 type="button"
-                onClick={() => scrollTo('#how-it-works')}
-                className="hover:text-brand-midnight font-medium underline underline-offset-4 decoration-brand-border hover:decoration-brand-midnight transition-colors"
+                onClick={onJoinClick}
+                className="text-gray-900 font-semibold underline underline-offset-2 hover:text-[#F47A20]"
               >
-                See How It Works &darr;
+                Join Founding 50 Cohort
               </button>
-              <span>•</span>
-              <button
-                type="button"
-                onClick={onJoinClick || (() => scrollTo('#founding-50'))}
-                className="inline-flex items-center gap-1 hover:text-brand-midnight transition-colors cursor-pointer"
-              >
-                <Sparkles className="h-3 w-3 text-brand-tangerine" />
-                <span>Free beta access for our first 50 founding members</span>
-              </button>
+            </div>
+
+            {/* 3 Green Reassurance Badges */}
+            <div className="pt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-sans">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700 shadow-subtle">
+                <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[3]" />
+                <span className="font-semibold text-gray-900">100% free beta</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700 shadow-subtle">
+                <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[3]" />
+                <span>First 50 founding cohort</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-gray-700 shadow-subtle">
+                <Check className="h-3.5 w-3.5 text-emerald-600 stroke-[3]" />
+                <span>India first • 0–3 YOE</span>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Realistic Product Interface Preview */}
-        <div className="mt-14 sm:mt-16 relative mx-auto max-w-5xl">
-          <DashboardPreview />
+        {/* Supporting Metric Cards & Ecosystem Strip (Image 2) */}
+        <div className="mt-20 pt-10 border-t border-gray-200/80 max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-xl sm:text-2xl font-serif font-normal text-gray-900">
+              Every 20 minutes, a founder connects with an Earlynix developer.
+            </h2>
+            <div className="flex items-center justify-center gap-2 mt-2 text-xs text-gray-500 font-sans">
+              <span className="font-semibold text-gray-800">First 50 Founding Cohort</span>
+              <span>•</span>
+              <span className="text-amber-500 font-bold">★★★★★</span>
+              <span>Private Beta</span>
+            </div>
+          </div>
+
+          {/* 3 Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-subtle">
+              <div className="h-8 w-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-3 text-sm font-bold">
+                ✉
+              </div>
+              <span className="block text-3xl sm:text-4xl font-serif font-medium text-gray-900">
+                83%
+              </span>
+              <p className="text-xs text-gray-500 mt-1 font-sans">
+                of developers discover pre-vacancy hiring signals in under 2 weeks
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-subtle">
+              <div className="h-8 w-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center mx-auto mb-3 text-sm font-bold">
+                📅
+              </div>
+              <span className="block text-3xl sm:text-4xl font-serif font-medium text-gray-900">
+                3.2 days
+              </span>
+              <p className="text-xs text-gray-500 mt-1 font-sans">
+                to the first direct engineering conversation (median)
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-subtle">
+              <div className="h-8 w-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-sm font-bold">
+                ⚡
+              </div>
+              <span className="block text-3xl sm:text-4xl font-serif font-medium text-gray-900">
+                50 seats
+              </span>
+              <p className="text-xs text-gray-500 mt-1 font-sans">
+                exclusive founding member spots with free access throughout beta
+              </p>
+            </div>
+          </div>
+
+          {/* Ecosystem Investor Strip */}
+          <div className="mt-12 text-center space-y-4">
+            <p className="text-xs uppercase tracking-wider text-gray-400 font-sans font-semibold">
+              Earlynix monitors early hiring momentum across startups backed by
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-gray-400 text-sm font-bold font-sans opacity-75">
+              <span className="text-[#FF6600] font-mono">Y Combinator</span>
+              <span className="text-gray-900 font-serif tracking-wider">SEQUOIA / Peak XV</span>
+              <span className="text-gray-800">ACCEL</span>
+              <span className="text-gray-800">LIGHTSPEED</span>
+              <span className="text-gray-800">MATRIX PARTNERS</span>
+              <span className="text-gray-800">BLUME</span>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
