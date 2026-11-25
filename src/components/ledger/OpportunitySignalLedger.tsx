@@ -133,14 +133,14 @@ export const OpportunitySignalLedger: React.FC<OpportunitySignalLedgerProps> = (
         </div>
 
         {/* Classification Filter Tabs */}
-        <div className="flex items-center space-x-1 border border-brand-border p-1 rounded-btn bg-brand-paper/40 text-xs">
+        <div className="flex items-center space-x-1 border border-brand-border p-1 rounded-btn bg-brand-paper/60 text-xs">
           <button
             type="button"
             onClick={() => setFilter('all')}
             className={`px-2.5 py-1 rounded-btn font-medium transition-colors ${
               filter === 'all'
-                ? 'bg-brand-forest text-white shadow-subtle'
-                : 'text-brand-muted hover:text-brand-ink'
+                ? 'bg-[#466653] text-white shadow-subtle'
+                : 'text-brand-muted hover:text-brand-ink hover:bg-white'
             }`}
           >
             All Entries ({SAMPLE_ENTRIES.length})
@@ -150,8 +150,8 @@ export const OpportunitySignalLedger: React.FC<OpportunitySignalLedgerProps> = (
             onClick={() => setFilter('signal')}
             className={`px-2.5 py-1 rounded-btn font-medium transition-colors ${
               filter === 'signal'
-                ? 'bg-brand-forest text-white shadow-subtle'
-                : 'text-brand-muted hover:text-brand-ink'
+                ? 'bg-[#466653] text-white shadow-subtle'
+                : 'text-brand-muted hover:text-brand-ink hover:bg-white'
             }`}
           >
             Pre-Vacancy Signals
@@ -161,8 +161,8 @@ export const OpportunitySignalLedger: React.FC<OpportunitySignalLedgerProps> = (
             onClick={() => setFilter('vacancy')}
             className={`px-2.5 py-1 rounded-btn font-medium transition-colors ${
               filter === 'vacancy'
-                ? 'bg-brand-forest text-white shadow-subtle'
-                : 'text-brand-muted hover:text-brand-ink'
+                ? 'bg-[#466653] text-white shadow-subtle'
+                : 'text-brand-muted hover:text-brand-ink hover:bg-white'
             }`}
           >
             Confirmed Jobs

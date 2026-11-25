@@ -25,15 +25,15 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       )}
     >
       {badge && (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-brand-forest bg-brand-sage/50 border border-brand-forest/20 mb-3.5 font-sans">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide text-brand-tangerine bg-brand-tangerine-light border border-brand-tangerine/20 mb-3.5">
           {badge}
         </span>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-medium text-brand-ink leading-tight tracking-tight text-balance">
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-brand-midnight leading-tight tracking-tight text-balance">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-brand-muted font-sans leading-relaxed text-balance font-normal">
+        <p className="mt-4 text-base sm:text-lg text-brand-text-muted leading-relaxed text-balance">
           {description}
         </p>
       )}

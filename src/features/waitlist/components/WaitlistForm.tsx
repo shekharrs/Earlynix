@@ -115,11 +115,11 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
     <div
       className={cn(
         variant === 'card' &&
-          'bg-white rounded-card border border-brand-border p-6 sm:p-8 shadow-card text-left',
+        'bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-card text-left',
         className
       )}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left font-sans" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left" noValidate>
         {/* Honeypot field - visually hidden to trap bots */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="hp_field">Leave this field empty</label>
@@ -135,7 +135,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         {serverError && (
           <div
             role="alert"
-            className="rounded-btn bg-red-50 border border-brand-error/20 p-3.5 flex items-start gap-2.5 text-xs text-brand-error"
+            className="rounded-lg bg-red-50 border border-brand-error/20 p-3.5 flex items-start gap-2.5 text-xs text-brand-error"
           >
             <AlertCircle className="h-4 w-4 text-brand-error shrink-0 mt-0.5" />
             <span>{serverError}</span>
@@ -189,18 +189,18 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
             variant="primary"
             size="lg"
             isLoading={isSubmitting}
-            className="w-full text-base font-medium shadow-subtle group"
+            className="w-full text-base font-semibold group shadow-sm"
           >
             <span>Join the Founding Waitlist</span>
             {!isSubmitting && (
-              <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
             )}
           </Button>
         </div>
 
         {/* Privacy Note */}
-        <div className="flex items-center justify-center gap-1.5 pt-2 text-center text-xs text-brand-muted">
-          <Shield className="h-3.5 w-3.5 text-brand-forest shrink-0" />
+        <div className="flex items-center justify-center gap-1.5 pt-2 text-center text-xs text-brand-text-muted">
+          <Shield className="h-3.5 w-3.5 text-brand-text-muted shrink-0" />
           <span>
             By joining, you agree to receive beta updates. We won&apos;t sell your personal information.
           </span>

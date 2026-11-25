@@ -14,21 +14,21 @@ export const Logo: React.FC<LogoProps> = ({
   isLink = true,
 }) => {
   const sizes = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl',
+    sm: 'text-xl',
+    md: 'text-2xl',
+    lg: 'text-3xl',
   };
 
   const content = (
     <span
       className={cn(
-        'font-sans font-bold tracking-tight inline-flex items-baseline select-none text-brand-ink',
+        'font-heading font-extrabold tracking-tight inline-flex items-baseline select-none text-brand-midnight',
         sizes[size],
         className
       )}
     >
       <span>earlynix</span>
-      <span className="text-brand-forest ml-0.5">.</span>
+      <span className="text-brand-tangerine ml-0.5">.</span>
     </span>
   );
 
@@ -36,7 +36,7 @@ export const Logo: React.FC<LogoProps> = ({
     return (
       <Link
         to="/"
-        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest rounded py-1 px-0.5"
+        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine rounded py-1 px-0.5"
         aria-label="Earlynix Home"
       >
         {content}

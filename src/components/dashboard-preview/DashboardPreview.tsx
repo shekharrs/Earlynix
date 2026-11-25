@@ -18,7 +18,7 @@ export const DashboardPreview: React.FC = () => {
   return (
     <div className="w-full rounded-2xl border border-brand-border bg-white shadow-card-hover overflow-hidden text-left font-sans text-brand-text">
       {/* 1. App Chrome Bar */}
-      <div className="bg-brand-midnight text-white px-4 py-3 flex items-center justify-between border-b border-white/10 select-none">
+      <div className="bg-[#171B35] text-white px-4 py-3 flex items-center justify-between border-b border-white/10 select-none">
         <div className="flex items-center space-x-2">
           <div className="flex space-x-1.5">
             <div className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
@@ -31,11 +31,11 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         <div className="flex items-center space-x-2 text-xs">
-          <span className="flex h-2 w-2 rounded-full bg-brand-tangerine animate-pulse" />
+          <span className="flex h-2 w-2 rounded-full bg-[#F47A38] animate-pulse" />
           <span className="text-gray-300 text-[11px] font-medium hidden md:inline">
             Live Signal Feed • Updated 4m ago
           </span>
-          <span className="bg-brand-deep text-brand-tangerine text-[10px] font-semibold px-2 py-0.5 rounded border border-brand-tangerine/30">
+          <span className="bg-[#222744] text-[#F47A38] text-[10px] font-semibold px-2 py-0.5 rounded border border-[#F47A38]/30">
             Illustrative Product Interface
           </span>
         </div>
@@ -55,14 +55,14 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         {/* View Switcher Tabs */}
-        <div className="flex items-center space-x-1 bg-white p-1 rounded-lg border border-brand-border text-xs">
+        <div className="flex items-center space-x-1 bg-brand-ivory p-1 rounded-lg border border-brand-border text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1 rounded-md font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'all'
-                ? 'bg-brand-midnight text-white shadow-subtle'
-                : 'text-brand-text-muted hover:text-brand-midnight'
+                ? 'bg-[#171B35] text-white shadow-sm'
+                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
             }`}
           >
             All Stream (14)
@@ -70,10 +70,10 @@ export const DashboardPreview: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('jobs')}
-            className={`px-3 py-1 rounded-md font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'jobs'
-                ? 'bg-brand-midnight text-white shadow-subtle'
-                : 'text-brand-text-muted hover:text-brand-midnight'
+                ? 'bg-[#171B35] text-white shadow-sm'
+                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
             }`}
           >
             Confirmed Jobs (6)
@@ -81,10 +81,10 @@ export const DashboardPreview: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('signals')}
-            className={`px-3 py-1 rounded-md font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all duration-150 ${
               activeTab === 'signals'
-                ? 'bg-brand-midnight text-white shadow-subtle'
-                : 'text-brand-text-muted hover:text-brand-midnight'
+                ? 'bg-[#171B35] text-white shadow-sm'
+                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white'
             }`}
           >
             Early Signals (8)
@@ -101,8 +101,8 @@ export const DashboardPreview: React.FC = () => {
             <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 hover:border-brand-deep/30 transition-all shadow-subtle">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start space-x-3">
-                  <div className="h-10 w-10 rounded-lg bg-brand-deep text-white flex items-center justify-center font-bold text-sm shrink-0">
-                    <Building2 className="h-5 w-5 text-brand-tangerine" />
+                  <div className="h-10 w-10 rounded-lg bg-[#222744] text-white flex items-center justify-center font-bold text-sm shrink-0">
+                    <Building2 className="h-5 w-5 text-[#F47A38]" />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -158,7 +158,7 @@ export const DashboardPreview: React.FC = () => {
             <div className="rounded-xl border border-brand-tangerine/30 bg-brand-tangerine-light/30 p-4 sm:p-5 hover:border-brand-tangerine/50 transition-all shadow-subtle relative">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start space-x-3">
-                  <div className="h-10 w-10 rounded-lg bg-brand-tangerine text-white flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="h-10 w-10 rounded-lg bg-[#F47A38] text-white flex items-center justify-center font-bold text-sm shrink-0">
                     <Zap className="h-5 w-5" />
                   </div>
                   <div>
@@ -211,7 +211,7 @@ export const DashboardPreview: React.FC = () => {
             <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 hover:border-brand-deep/30 transition-all shadow-subtle">
               <div className="flex items-start justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-lg bg-brand-midnight text-white flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="h-10 w-10 rounded-lg bg-[#171B35] text-white flex items-center justify-center font-bold text-sm shrink-0">
                     <TrendingUp className="h-5 w-5 text-emerald-400" />
                   </div>
                   <div>

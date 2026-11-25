@@ -21,23 +21,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-btn transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.99] font-sans tracking-tight';
+      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.99] font-sans';
 
     const variants = {
       primary:
-        'bg-brand-forest text-white hover:bg-brand-forest-hover shadow-subtle border border-transparent font-medium',
+        'bg-brand-tangerine text-white hover:bg-brand-tangerine-hover shadow-subtle border border-transparent font-semibold',
       secondary:
-        'bg-brand-ink text-white hover:bg-black shadow-subtle border border-transparent font-medium',
+        'bg-brand-midnight text-white hover:bg-brand-deep shadow-subtle border border-transparent font-medium',
       outline:
-        'bg-white text-brand-ink border border-brand-border hover:bg-brand-paper hover:border-gray-400 shadow-subtle',
+        'bg-white text-brand-midnight border border-brand-border hover:bg-brand-ivory hover:border-gray-300 shadow-subtle',
       ghost:
-        'bg-transparent text-brand-ink hover:bg-brand-sage/30 text-brand-ink',
+        'bg-transparent text-brand-text hover:bg-brand-border-light text-brand-text',
     };
 
     const sizes = {
       sm: 'text-xs px-3.5 py-1.5 gap-1.5 h-8',
       md: 'text-sm px-4 py-2 gap-2 h-10',
-      lg: 'text-base px-6 py-2.5 gap-2.5 h-12 font-medium',
+      lg: 'text-base px-6 py-3 gap-2.5 h-12 font-semibold',
     };
 
     return (
