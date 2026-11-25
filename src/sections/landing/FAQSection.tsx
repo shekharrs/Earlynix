@@ -10,7 +10,7 @@ export const FAQSection: React.FC = () => {
       question: 'What is Earlynix?',
       answer: (
         <p>
-          Earlynix is a job-search copilot and opportunity discovery platform built for early-career software developers (0–3 years experience). It helps developers discover high-potential startups, explore verified job listings, detect early hiring signals, identify relevant professional contacts, and craft personalized outreach.
+          Earlynix is an opportunity intelligence platform and job-search copilot designed specifically for early-career software developers (0–3 years of experience). It helps developers discover high-potential startups, explore verified job listings, detect early hiring signals, identify relevant engineering contacts, and craft personalized outreach.
         </p>
       ),
     },
@@ -19,7 +19,7 @@ export const FAQSection: React.FC = () => {
       question: 'Who can join the Earlynix waitlist?',
       answer: (
         <p>
-          The waitlist is primarily designed for developers with 0–3 years of professional experience, recent computer science graduates, and students looking for entry-level engineering roles. Initial supported roles include Frontend Developer, Backend Developer, Full Stack Developer, React Developer, Node.js Developer, Angular Developer, and Python Developer.
+          The waitlist is primarily curated for developers with 0–3 years of professional experience, recent computer science graduates, and students looking for entry-level engineering roles. Initial supported roles include Frontend Developer, Backend Developer, Full Stack Developer, React Developer, Node.js Developer, Angular Developer, and Python Developer.
         </p>
       ),
     },
@@ -28,7 +28,7 @@ export const FAQSection: React.FC = () => {
       question: 'Is Earlynix free?',
       answer: (
         <p>
-          Yes, early access is completely free for our first 50 founding members throughout the entire beta period. Founding members help test the platform and provide early feedback. Transparent details regarding future premium features or public launch pricing will be communicated well in advance.
+          Yes, access is completely free for our first 50 founding members throughout the entire beta period. Founding members test the platform and provide early feedback. Transparent details regarding future premium features or public launch pricing will be communicated well in advance.
         </p>
       ),
     },
@@ -38,10 +38,10 @@ export const FAQSection: React.FC = () => {
       answer: (
         <div className="space-y-2 text-left">
           <p>
-            <strong>A published job</strong> is a confirmed, publicly advertised vacancy opened by a company.
+            <strong>A published job</strong> is a confirmed, publicly advertised vacancy formally opened by a company.
           </p>
           <p>
-            <strong>A hiring signal</strong> is verifiable evidence of organizational momentum that often precedes or accompanies hiring — such as recent venture funding, engineering leadership appointments, rapid team expansion, or public code repository activity. Hiring signals are not guaranteed job openings, but actionable indicators that allow candidates to research and connect before positions become crowded.
+            <strong>A hiring signal</strong> is verifiable evidence of organizational momentum that often precedes or accompanies hiring—such as recent venture funding, engineering leadership appointments, rapid team expansion, or public code repository activity. Hiring signals are not guaranteed job openings, but actionable indicators that allow candidates to research and connect before positions become crowded.
           </p>
         </div>
       ),
@@ -67,12 +67,12 @@ export const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-brand-ivory">
+    <section id="faq" className="py-20 sm:py-28 bg-brand-paper border-b border-brand-border">
       <Container size="md">
         <SectionHeading
-          badge="Got Questions?"
-          title="Frequently asked questions"
-          description="Clear and honest answers about Earlynix, the founding waitlist, and what to expect."
+          badge="Clarifications"
+          title="Frequently asked questions."
+          description="Clear and honest answers regarding Earlynix, the founding waitlist, and what to expect."
         />
 
         <Accordion items={faqItems} />

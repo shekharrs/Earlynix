@@ -1,42 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#1B1F3B"/>
-  <!-- Decorative subtle grid -->
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#252B4E" stroke-width="0.8" opacity="0.3"/>
-    </pattern>
-    <radialGradient id="glow" cx="60%" cy="40%" r="50%">
-      <stop offset="0%" stop-color="#F47A20" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#1B1F3B" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- Warm Paper Background -->
+  <rect width="1200" height="630" fill="#F5F3ED"/>
   
-  <!-- Badge -->
-  <rect x="100" y="140" width="370" height="40" rx="20" fill="#252B4E" stroke="#373D68" stroke-width="1"/>
-  <text x="120" y="165" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#F47A20">
-    ⚡ Built for developers | India first | 0–3 YOE
+  <!-- Subtle border grid -->
+  <rect x="40" y="40" width="1120" height="550" rx="16" fill="#FFFFFF" stroke="#E5E2D9" stroke-width="1.5"/>
+  
+  <!-- Eyebrow Badge -->
+  <rect x="100" y="110" width="240" height="36" rx="18" fill="#DCE4D2" stroke="#466653" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="120" y="133" font-family="'DM Sans', sans-serif" font-weight="600" font-size="13" fill="#466653" letter-spacing="0.08em">
+    OPPORTUNITY INTELLIGENCE
   </text>
   
-  <!-- Title -->
-  <text x="100" y="250" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-0.03em">
-    Your next opportunity might not
+  <!-- Editorial Headline in Serif -->
+  <text x="100" y="220" font-family="'Newsreader', Georgia, serif" font-weight="600" font-size="52" fill="#20241F" letter-spacing="-0.02em">
+    Find the opportunities others
   </text>
-  <text x="100" y="315" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="-0.03em">
-    be on a job board yet.
+  <text x="100" y="285" font-family="'Newsreader', Georgia, serif" font-weight="600" font-size="52" fill="#20241F" letter-spacing="-0.02em">
+    haven&apos;t noticed yet.
   </text>
   
   <!-- Subtitle -->
-  <text x="100" y="385" font-family="Inter, sans-serif" font-weight="400" font-size="24" fill="#A0A5B5">
-    Discover growing startups, explore relevant job openings, and identify
+  <text x="100" y="360" font-family="'DM Sans', sans-serif" font-weight="400" font-size="22" fill="#6D726A">
+    Discover growing startups, explore verified job openings, and identify
   </text>
-  <text x="100" y="420" font-family="Inter, sans-serif" font-weight="400" font-size="24" fill="#A0A5B5">
-    early hiring signals before the crowd. Join the first 50 founding members.
+  <text x="100" y="395" font-family="'DM Sans', sans-serif" font-weight="400" font-size="22" fill="#6D726A">
+    evidence-backed hiring signals before the crowd. Built for developers in India.
   </text>
   
-  <!-- Logo bottom -->
-  <text x="100" y="540" font-family="Inter, sans-serif" font-weight="700" font-size="34" fill="#FFFFFF" letter-spacing="-0.04em">
-    earlynix<tspan fill="#F47A20">.</tspan>
+  <!-- Logo Bottom Left -->
+  <text x="100" y="520" font-family="'DM Sans', sans-serif" font-weight="700" font-size="36" fill="#20241F" letter-spacing="-0.04em">
+    earlynix<tspan fill="#466653">.</tspan>
+  </text>
+
+  <!-- Tagline Bottom Right -->
+  <text x="1060" y="520" text-anchor="end" font-family="'Newsreader', Georgia, serif" font-style="italic" font-size="22" fill="#466653">
+    See what&apos;s next. Before it&apos;s obvious.
   </text>
 </svg>

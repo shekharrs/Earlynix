@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Container } from '@/components/ui/Container';
+import { Logo } from '@/components/common/Logo';
 import { siteConfig } from '@/config/site.config';
-import { footerNavigation } from '@/config/navigation.config';
 import { useScrollTo } from '@/hooks/useScrollTo';
 import { Mail } from 'lucide-react';
 
@@ -17,95 +17,115 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-brand-midnight text-white pt-16 pb-12 border-t border-white/10">
-      <Container size="xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+    <footer className="bg-white text-brand-ink pt-16 pb-12 border-t border-brand-border">
+      <Container size="lg">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-brand-border-subtle">
           {/* Brand Info */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center">
-              <span className="font-extrabold font-heading tracking-tight text-2xl text-white">
-                earlynix<span className="text-brand-tangerine">.</span>
+          <div className="md:col-span-5 space-y-3.5 text-left">
+            <div className="flex items-center space-x-2">
+              <Logo size="md" />
+              <span className="text-xs text-brand-muted tracking-tight">
+                Opportunity Intelligence
               </span>
             </div>
-            <p className="text-sm text-gray-300 max-w-sm leading-relaxed">
-              Job-search copilot and opportunity discovery platform for early-career software developers in India. Discover growing startups and hiring signals before the crowd.
+            <p className="text-sm text-brand-muted font-sans max-w-sm leading-relaxed">
+              Earlynix helps early-career software developers in India identify growing startups, verified vacancies, and early hiring signals before they become widely visible.
             </p>
-            <div className="pt-2">
+            <div className="pt-1">
               <a
                 href={`mailto:${siteConfig.links.contactEmail}`}
-                className="inline-flex items-center text-xs text-gray-300 hover:text-brand-tangerine transition-colors group"
+                className="inline-flex items-center text-xs text-brand-muted hover:text-brand-forest transition-colors font-mono"
               >
-                <Mail className="h-3.5 w-3.5 mr-1.5 text-brand-tangerine" />
+                <Mail className="h-3.5 w-3.5 mr-1.5 text-brand-forest" />
                 <span>{siteConfig.links.contactEmail}</span>
               </a>
             </div>
           </div>
 
-          {/* Product links */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
+          {/* Navigation */}
+          <div className="md:col-span-2 space-y-3 text-left">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-ink font-sans">
               Product
             </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.product.map((item) => (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleLinkClick(item.href)}
-                    className="text-gray-300 hover:text-white transition-colors text-left"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
+            <ul className="space-y-2 text-sm text-brand-muted">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#how-it-works')}
+                  className="hover:text-brand-ink transition-colors"
+                >
+                  How It Works
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#ledger-showcase')}
+                  className="hover:text-brand-ink transition-colors"
+                >
+                  Signal Ledger
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#founding-50')}
+                  className="hover:text-brand-ink transition-colors"
+                >
+                  Founding Members
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick('#faq')}
+                  className="hover:text-brand-ink transition-colors"
+                >
+                  FAQ
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Focus Roles */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
-              Focus Roles (0–3 YOE)
+          {/* Supported Roles */}
+          <div className="md:col-span-3 space-y-3 text-left">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-ink font-sans">
+              Initial Focus (0–3 YOE)
             </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.roles.map((item) => (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleLinkClick(item.href)}
-                    className="text-gray-300 hover:text-white transition-colors text-left"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
+            <ul className="space-y-1.5 text-xs text-brand-muted font-sans">
+              <li>Frontend &amp; React Developers</li>
+              <li>Backend &amp; Node.js Developers</li>
+              <li>Full Stack Engineers</li>
+              <li>Software Development Engineers (SDE I)</li>
+              <li>Python &amp; Angular Developers</li>
             </ul>
           </div>
 
-          {/* Legal / Compliance */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
+          {/* Legal */}
+          <div className="md:col-span-2 space-y-3 text-left">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-ink font-sans">
               Legal
             </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.legal.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.href}
-                    className="text-gray-300 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="space-y-2 text-sm text-brand-muted">
+              <li>
+                <Link to="/privacy" className="hover:text-brand-ink transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-brand-ink transition-colors">
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 space-y-4 sm:space-y-0">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-muted space-y-4 sm:space-y-0">
           <p>© {currentYear} Earlynix. All rights reserved.</p>
-          <p className="text-gray-400">
-            Initial market: India | Beta release phase
+          <p>
+            Initial market: India • Private Beta Phase
           </p>
         </div>
       </Container>

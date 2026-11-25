@@ -1,6 +1,8 @@
 export interface SiteConfig {
   name: string;
+  category: string;
   tagline: string;
+  headline: string;
   positioning: string;
   description: string;
   url: string;
@@ -18,10 +20,12 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'earlynix.',
-  tagline: 'Your next opportunity might not be on a job board yet.',
-  positioning: 'Discover opportunities before they become obvious.',
+  category: 'Opportunity Intelligence',
+  tagline: "See what's next. Before it's obvious.",
+  headline: "Find the opportunities others haven't noticed yet.",
+  positioning: "See what's next. Before it's obvious.",
   description:
-    'Earlynix helps early-career developers discover growing startups, explore relevant job openings, and identify early hiring signals before the crowd.',
+    'An editorial-grade opportunity intelligence platform helping early-career developers in India discover growing startups and evidence-backed early hiring signals.',
   url: typeof window !== 'undefined' ? window.location.origin : 'https://earlynix.com',
   ogImage: '/og-image.svg',
   links: {

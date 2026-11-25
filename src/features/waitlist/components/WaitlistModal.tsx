@@ -42,36 +42,36 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-brand-midnight/70 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-brand-ink/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-popover border border-brand-border p-6 sm:p-8 z-10 my-8">
+      <div className="relative w-full max-w-lg bg-white rounded-card shadow-popover border border-brand-border p-6 sm:p-8 z-10 my-8 text-left">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-brand-text-muted hover:text-brand-midnight rounded-lg hover:bg-brand-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine"
+          className="absolute top-4 right-4 p-2 text-brand-muted hover:text-brand-ink rounded-btn hover:bg-brand-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {/* Modal Header */}
-        <div className="mb-6 text-left">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-tangerine-light text-brand-tangerine text-xs font-semibold mb-2">
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-sage/60 text-brand-forest text-xs font-sans font-semibold mb-2">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Founding 50 Beta Access</span>
           </div>
           <h2
             id="waitlist-modal-title"
-            className="text-2xl font-bold font-heading text-brand-midnight tracking-tight"
+            className="text-2xl font-display font-medium text-brand-ink tracking-tight"
           >
             Join the Earlynix Waitlist
           </h2>
-          <p className="mt-1 text-sm text-brand-text-muted">
+          <p className="mt-1 text-sm text-brand-muted font-sans">
             Be one of the first 50 founding members. Free access throughout beta.
           </p>
         </div>

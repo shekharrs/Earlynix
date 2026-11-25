@@ -3,7 +3,7 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/common/Logo';
-import { navItems } from '@/config/navigation.config';
+import { siteConfig } from '@/config/site.config';
 import { useScrollTo } from '@/hooks/useScrollTo';
 
 interface NavbarProps {
@@ -17,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 15);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -48,42 +48,53 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
     }
   };
 
+  const navLinks = [
+    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'Signal Ledger', href: '#ledger-showcase' },
+    { label: 'Why Earlynix', href: '#why-earlynix' },
+    { label: 'FAQ', href: '#faq' },
+  ];
+
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-200 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-brand-border shadow-subtle'
-          : 'bg-brand-ivory/80 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-brand-paper/95 backdrop-blur-md border-b border-brand-border shadow-subtle'
+          : 'bg-brand-paper/85 backdrop-blur-sm border-b border-brand-border/60'
       }`}
     >
-      <Container size="xl">
+      <Container size="lg">
         <div className="flex h-16 sm:h-20 items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center">
+          {/* Logo & Category Identifier */}
+          <div className="flex items-center space-x-3">
             <Logo size="md" />
+            <span className="hidden sm:inline-block h-3.5 w-px bg-brand-border" />
+            <span className="hidden sm:inline-block text-xs font-sans text-brand-muted tracking-tight">
+              {siteConfig.category}
+            </span>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8" aria-label="Main Navigation">
-            {navItems.map((item) => (
+            {navLinks.map((item) => (
               <button
                 key={item.label}
                 type="button"
                 onClick={() => handleNavClick(item.href)}
-                className="text-sm font-medium text-brand-text-muted hover:text-brand-midnight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine rounded px-1.5 py-1"
+                className="text-sm font-sans font-medium text-brand-muted hover:text-brand-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest rounded px-1.5 py-1"
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
-          {/* Right Action: Visible Waitlist CTA */}
+          {/* Right Action: Forest Button */}
           <div className="hidden md:flex items-center space-x-4">
             <Button
               variant="primary"
               size="sm"
               onClick={handleWaitlistClick}
-              className="shadow-sm font-semibold group"
+              className="shadow-subtle font-medium group"
             >
               <span>Join Waitlist</span>
               <ArrowRight className="h-3.5 w-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
@@ -95,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-brand-midnight hover:bg-brand-border-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine"
+              className="p-2 rounded-btn text-brand-ink hover:bg-brand-sage/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle mobile menu"
             >
@@ -110,14 +121,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
 
         {/* Mobile menu panel */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-brand-border bg-white py-4 px-3 space-y-2 rounded-b-xl shadow-card animate-fadeIn">
+          <div className="md:hidden border-t border-brand-border bg-brand-paper py-4 px-3 space-y-2 rounded-b-xl shadow-card animate-fadeIn">
             <div className="flex flex-col space-y-1">
-              {navItems.map((item) => (
+              {navLinks.map((item) => (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => handleNavClick(item.href)}
-                  className="text-left px-4 py-2.5 text-base font-medium text-brand-midnight hover:bg-brand-ivory rounded-lg transition-colors"
+                  className="text-left px-4 py-2.5 text-base font-sans font-medium text-brand-ink hover:bg-white rounded-btn transition-colors"
                 >
                   {item.label}
                 </button>
@@ -128,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
                 variant="primary"
                 size="md"
                 onClick={handleWaitlistClick}
-                className="w-full justify-center font-semibold"
+                className="w-full justify-center font-medium"
               >
                 Join Waitlist
               </Button>
