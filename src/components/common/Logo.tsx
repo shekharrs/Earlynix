@@ -1,34 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { cn } from '@/lib/utils';
 
 interface LogoProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
   isLink?: boolean;
 }
 
-export const Logo: React.FC<LogoProps> = ({
-  className,
-  size = 'md',
-  isLink = true,
-}) => {
-  const sizes = {
-    sm: 'text-xl',
-    md: 'text-2xl',
-    lg: 'text-3xl',
-  };
-
+export const Logo: React.FC<LogoProps> = ({ className = '', isLink = true }) => {
   const content = (
-    <span
-      className={cn(
-        'font-heading font-extrabold tracking-tight inline-flex items-baseline select-none text-brand-midnight',
-        sizes[size],
-        className
-      )}
-    >
-      <span>earlynix</span>
-      <span className="text-brand-tangerine ml-0.5">.</span>
+    <span className={`font-sans font-semibold text-2xl tracking-tight text-mist select-none ${className}`}>
+      earlynix<span className="text-tangerine">.</span>
     </span>
   );
 
@@ -36,7 +17,7 @@ export const Logo: React.FC<LogoProps> = ({
     return (
       <Link
         to="/"
-        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine rounded py-1 px-0.5"
+        className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mist focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded px-1 py-0.5"
         aria-label="Earlynix Home"
       >
         {content}

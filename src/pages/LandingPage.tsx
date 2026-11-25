@@ -1,52 +1,37 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEO } from '@/components/common/SEO';
 import { HeroSection } from '@/sections/landing/HeroSection';
-import { ProblemSection } from '@/sections/landing/ProblemSection';
-import { ComparisonSection } from '@/sections/landing/ComparisonSection';
+import { TimingGapSection } from '@/sections/landing/TimingGapSection';
 import { HowItWorksSection } from '@/sections/landing/HowItWorksSection';
-import { SlopCritiqueSection } from '@/sections/landing/SlopCritiqueSection';
-import { FoundingMembersSection } from '@/sections/landing/FoundingMembersSection';
+import { JobVsSignalSection } from '@/sections/landing/JobVsSignalSection';
 import { FAQSection } from '@/sections/landing/FAQSection';
 import { FinalCTASection } from '@/sections/landing/FinalCTASection';
-import { WaitlistModal } from '@/features/waitlist/components/WaitlistModal';
 
 export const LandingPage: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const openWaitlistModal = () => setIsModalOpen(true);
-  const closeWaitlistModal = () => setIsModalOpen(false);
-
   return (
-    <PageLayout onOpenWaitlist={openWaitlistModal}>
-      <SEO />
+    <PageLayout>
+      <SEO
+        title="Earlynix — Your next opportunity might not be on a job board yet"
+        description="Earlynix helps developers with 0-3 years of experience discover growing startups, verified openings and early hiring signals before the crowd."
+      />
+      {/* Hero with Timeline */}
+      <HeroSection />
 
-      {/* 1. Hero with Floating Startup Icons & Pill Input */}
-      <HeroSection onJoinClick={openWaitlistModal} />
+      {/* 1. The timing gap */}
+      <TimingGapSection />
 
-      {/* 2. Problem: ATS Queue (Yours, 1 of 1,284) vs Direct Founder Email */}
-      <ProblemSection />
-
-      {/* 3. 3-Way Comparison: Job Boards vs ChatGPT vs Earlynix */}
-      <ComparisonSection />
-
-      {/* 4. How It Works: 4-Step iOS Chat Flow */}
+      {/* 2. How it works */}
       <HowItWorksSection />
 
-      {/* 5. Dark Mode Section: "Humanized emails. Not AI slop." Email Critique */}
-      <SlopCritiqueSection />
+      {/* 3. Published job vs hiring signal */}
+      <JobVsSignalSection />
 
-      {/* 6. Founding 50 Members Charter & Full Waitlist Form */}
-      <FoundingMembersSection />
-
-      {/* 7. Questions, answered. (Hairline Accordion FAQ) */}
+      {/* 4. FAQ */}
       <FAQSection />
 
-      {/* 8. Pre-Footer Warm Card with Device Mockup & AI Referral Pills */}
-      <FinalCTASection onJoinClick={openWaitlistModal} />
-
-      {/* Global Accessible Waitlist Modal */}
-      <WaitlistModal isOpen={isModalOpen} onClose={closeWaitlistModal} />
+      {/* 5. Final CTA */}
+      <FinalCTASection />
     </PageLayout>
   );
 };

@@ -3,29 +3,66 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --midnight: #0A1128;
+    --dusk: #272A78;
+    --afterglow: #B4476E;
+    --tangerine: #FF9A2E;
+    --coral: #FF5A6E;
+    --ink: #170F24;
+    --mist: #E8E9F7;
+    --mist-muted: rgba(232, 233, 247, 0.72);
+    --mist-faint: rgba(232, 233, 247, 0.14);
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-y: scroll;
+    background-color: var(--midnight);
   }
 
   body {
-    background-color: #FAFAF9;
-    color: #111827;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background: linear-gradient(160deg, #0A1128 0%, #151A4A 35%, #272A78 68%, rgba(180, 71, 110, 0.28) 100%) no-repeat fixed;
+    color: var(--mist);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Headlines: Instrument Serif, fluid size clamp, tight tracking, line-height 1.02 */
+  h1, .hero-headline {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+
+  h3 {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  p {
+    max-width: 60ch;
   }
 
   /* Accessible Focus styles */
   :focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #F47A20;
-  }
-
-  /* Text selection */
-  ::selection {
-    background-color: #F47A20;
-    color: #FFFFFF;
+    box-shadow: 0 0 0 3px var(--midnight), 0 0 0 6px var(--mist);
   }
 
   /* Reduced motion support */
@@ -41,8 +78,66 @@
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* Unified CTA Button specification */
+  .earlynix-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 32px;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--tangerine), var(--coral));
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 250ms ease, box-shadow 250ms ease;
+    box-shadow: 0 8px 24px -4px rgba(255, 90, 110, 0.38), 0 2px 6px -1px rgba(255, 154, 46, 0.25);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .earlynix-cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -4px rgba(255, 90, 110, 0.52), 0 4px 10px -2px rgba(255, 154, 46, 0.32);
+  }
+
+  /* One soft light sweep across gradient on hover */
+  .earlynix-cta::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-20deg);
+    transition: left 500ms ease;
+    pointer-events: none;
+  }
+
+  .earlynix-cta:hover::after {
+    left: 140%;
+  }
+
+  .earlynix-cta:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .earlynix-cta:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--midnight), 0 0 0 6px var(--mist);
+  }
+
+  .earlynix-cta:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
   }
 }

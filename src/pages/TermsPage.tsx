@@ -1,89 +1,52 @@
 import React from 'react';
 import { PageLayout } from '@/components/layout/PageLayout';
-import { Container } from '@/components/ui/Container';
 import { SEO } from '@/components/common/SEO';
-import { siteConfig } from '@/config/site.config';
-import { FileText, Mail } from 'lucide-react';
 
 export const TermsPage: React.FC = () => {
   return (
     <PageLayout>
       <SEO
-        title="Terms of Service"
-        description="Review the terms and conditions for Earlynix waitlist and beta participation."
+        title="Terms of Service | Earlynix"
+        description="Review the terms and conditions for Earlynix waitlist participation."
       />
 
-      <div className="py-16 sm:py-24 bg-brand-ivory">
-        <Container size="md">
-          <div className="bg-white rounded-2xl border border-brand-border p-8 sm:p-12 shadow-subtle space-y-8 text-left">
-            <div className="border-b border-brand-border-light pb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-tangerine-light text-brand-tangerine text-xs font-semibold mb-3">
-                <FileText className="h-3.5 w-3.5" />
-                <span>Agreement &amp; Terms</span>
-              </div>
-              <h1 className="text-3xl font-extrabold font-heading text-brand-midnight tracking-tight">
+      <div className="py-16 sm:py-24 text-left">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[760px] space-y-8">
+            <div className="border-b border-mist-faint pb-6">
+              <h1 className="text-mist text-3xl sm:text-4xl font-normal font-serif">
                 Terms of Service
               </h1>
-              <p className="mt-2 text-sm text-brand-text-muted">
-                Effective date: November 2026 • Earlynix Waitlist &amp; Beta Program
+              <p className="mt-2 text-[15px] text-[rgba(232,233,247,0.65)] font-sans">
+                Effective date: 2026 • Earlynix Platform
               </p>
             </div>
 
-            <section className="space-y-3 text-sm text-brand-text leading-relaxed">
-              <h2 className="text-lg font-bold font-heading text-brand-midnight">1. Acceptance of Terms</h2>
+            <section className="space-y-3 text-[16px] text-[rgba(232,233,247,0.85)] leading-relaxed font-sans">
+              <h2 className="text-[20px] font-semibold text-mist font-sans">1. Nature of Service</h2>
               <p>
-                By accessing this website or joining the Earlynix waitlist, you agree to comply with and be bound by these Terms of Service. If you do not agree to these terms, please do not register for the waitlist.
+                Earlynix is an opportunity discovery copilot for early-career developers in India. Joining the waitlist reserves your place for early beta testing and does not constitute a guaranteed job offer or employment contract.
               </p>
             </section>
 
-            <section className="space-y-3 text-sm text-brand-text leading-relaxed">
-              <h2 className="text-lg font-bold font-heading text-brand-midnight">2. Nature of Service &amp; Beta Access</h2>
+            <section className="space-y-3 text-[16px] text-[rgba(232,233,247,0.85)] leading-relaxed font-sans">
+              <h2 className="text-[20px] font-semibold text-mist font-sans">2. Signals vs. Vacancies</h2>
               <p>
-                Earlynix is an opportunity discovery platform and job-search copilot currently in active development.
-              </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-brand-text-muted">
-                <li><strong>Waitlist Status:</strong> Joining the waitlist reserves your request for early beta access. It does not constitute a binding employment offer or an immediate product license.</li>
-                <li><strong>First 50 Founding Cohort:</strong> The first 50 verified registrants receive complimentary access throughout the beta testing phase. We do not claim or promise lifetime free access.</li>
-                <li><strong>Product Availability:</strong> Features, timelines, and interface components may evolve during the beta testing period based on user feedback.</li>
-              </ul>
-            </section>
-
-            <section className="space-y-3 text-sm text-brand-text leading-relaxed">
-              <h2 className="text-lg font-bold font-heading text-brand-midnight">3. Job Listings vs. Hiring Signals Disclaimer</h2>
-              <p>
-                Earlynix provides discovery tools for developers. You acknowledge that:
-              </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-brand-text-muted">
-                <li><strong>Published vacancies</strong> represent publicly announced listings at the time of aggregation. Earlynix does not guarantee vacancy validity, employer responses, or interview outcomes.</li>
-                <li><strong>Hiring signals</strong> represent analytical indicators (e.g. organizational expansion, funding, or technology shifts) and are explicitly not confirmed employment offers or guaranteed job vacancies.</li>
-                <li>Earlynix is an independent discovery platform and does not act as an employment agency or recruiter for any listed company.</li>
-              </ul>
-            </section>
-
-            <section className="space-y-3 text-sm text-brand-text leading-relaxed">
-              <h2 className="text-lg font-bold font-heading text-brand-midnight">4. User Conduct</h2>
-              <p>
-                You agree not to submit fraudulent information, use automated scrapers or bots on the registration form, or attempt to exploit the serverless waitlist endpoint.
+                Hiring signals represent verifiable indicators of startup momentum (such as funding rounds or team growth) and are not confirmed job listings. Earlynix does not guarantee hiring outcomes or interview scheduling.
               </p>
             </section>
 
-            <section className="space-y-3 text-sm text-brand-text leading-relaxed">
-              <h2 className="text-lg font-bold font-heading text-brand-midnight">5. Contact</h2>
+            <section className="space-y-3 text-[16px] text-[rgba(232,233,247,0.85)] leading-relaxed font-sans">
+              <h2 className="text-[20px] font-semibold text-mist font-sans">3. Contact</h2>
               <p>
-                Questions regarding these terms may be directed to:
+                Questions regarding these terms may be sent to{' '}
+                <a href="mailto:hello@earlynix.com" className="text-tangerine underline underline-offset-4">
+                  hello@earlynix.com
+                </a>.
               </p>
-              <div className="pt-2">
-                <a
-                  href={`mailto:${siteConfig.links.contactEmail}`}
-                  className="inline-flex items-center text-sm font-semibold text-brand-tangerine hover:underline"
-                >
-                  <Mail className="h-4 w-4 mr-1.5" />
-                  <span>{siteConfig.links.contactEmail}</span>
-                </a>
-              </div>
             </section>
           </div>
-        </Container>
+        </div>
       </div>
     </PageLayout>
   );

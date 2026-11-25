@@ -7,86 +7,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          midnight: '#171B35',
-          deep: '#222744',
-          tangerine: '#F47A20',
-          'tangerine-hover': '#E06522',
-          'tangerine-light': '#FDF2EC',
-          ivory: '#FAFAF9',
-          surface: '#FFFFFF',
-          text: '#111827',
-          'text-muted': '#6B7280',
-          border: '#E5E7EB',
-          'border-light': '#F3F4F6',
-          success: '#10B981',
-          error: '#EF4444',
-
-          // Alternate tokens
-          paper: '#FAFAF9',
-          ink: '#111827',
-          forest: '#10B981',
-          orange: '#F47A20',
-          navy: '#171B35',
-        },
+        midnight: '#0A1128',
+        dusk: '#272A78',
+        afterglow: '#B4476E',
+        tangerine: '#FF9A2E',
+        coral: '#FF5A6E',
+        ink: '#170F24',
+        mist: '#E8E9F7',
+        'mist-muted': 'rgba(232, 233, 247, 0.72)',
+        'mist-faint': 'rgba(232, 233, 247, 0.14)',
       },
       fontFamily: {
-        serif: [
-          'Newsreader',
-          'Georgia',
-          'serif',
-        ],
-        display: [
-          'Newsreader',
-          'Georgia',
-          'serif',
-        ],
-        heading: [
-          'Newsreader',
-          'Georgia',
-          'serif',
-        ],
-        sans: [
-          '"Plus Jakarta Sans"',
-          'Inter',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'sans-serif',
-        ],
-        mono: [
-          'ui-monospace',
-          'SFMono-Regular',
-          'Menlo',
-          'monospace',
-        ],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
-      boxShadow: {
-        'subtle': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02)',
-        'pill': '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-        'card': '0 4px 16px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03)',
-        'card-hover': '0 20px 30px -10px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.04)',
-        'popover': '0 25px 50px -12px rgba(0, 0, 0, 0.15)',
+      maxWidth: {
+        container: '1120px',
       },
       borderRadius: {
-        'card': '20px',
-        'pill': '9999px',
-        'btn': '12px',
+        cta: '14px',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        'float-reverse': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(10px)' },
-        },
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-        'float-delayed': 'float 8s ease-in-out 2s infinite',
-        'float-reverse': 'float-reverse 7s ease-in-out 1s infinite',
+      boxShadow: {
+        'cta-glow': '0 8px 24px -4px rgba(255, 90, 110, 0.38), 0 2px 6px -1px rgba(255, 154, 46, 0.25)',
+        'cta-hover': '0 12px 30px -4px rgba(255, 90, 110, 0.52), 0 4px 10px -2px rgba(255, 154, 46, 0.32)',
       },
     },
   },
