@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
-  Building2,
   Search,
   CheckCircle2,
   ArrowUpRight,
@@ -17,6 +16,7 @@ import {
   Play,
   Pause,
   Radio,
+  Terminal,
 } from 'lucide-react';
 
 export type OutreachTone = 'technical' | 'growth' | 'quick';
@@ -25,6 +25,7 @@ export interface OutreachVariation {
   subject: string;
   body: string;
   highlightHook: string;
+  highlightHookSecondary?: string;
   wordCount: number;
 }
 
@@ -47,14 +48,16 @@ export interface OpportunityItem {
   contact: {
     name: string;
     role: string;
+    email: string;
     pastCompany: string;
     avatarInitials: string;
+    avatarColor: string;
   };
   evidenceHeadline: string;
   evidencePoints: Array<{
-    icon: string;
-    text: string;
     source: string;
+    text: string;
+    timestamp: string;
   }>;
   outreachVariations: {
     technical: OutreachVariation;
@@ -83,44 +86,49 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     contact: {
       name: 'Rahul Sengupta',
       role: 'VP of Engineering',
+      email: 'rahul.s@paymesh.tech',
       pastCompany: 'ex-Swiggy, IIT-M',
       avatarInitials: 'RS',
+      avatarColor: 'bg-orange-500',
     },
     evidenceHeadline: 'Confirmed Public Vacancy on Company ATS',
     evidencePoints: [
       {
-        icon: 'ats',
-        text: 'Direct opening published on company Greenhouse careers portal.',
         source: 'Greenhouse ATS API #48201',
+        text: 'Direct opening published on company Greenhouse careers portal with 0–2 YOE bracket.',
+        timestamp: 'Verified 4 hours ago',
       },
       {
-        icon: 'growth',
-        text: 'Engineering headcount increased +28% following Series A close.',
-        source: 'RoC Filings & Team Directory',
+        source: 'RoC Filings & Equity Register',
+        text: 'Engineering headcount increased +28% following Series A close led by Elevation.',
+        timestamp: 'Verified 3 days ago',
       },
       {
-        icon: 'stack',
-        text: 'Production migration from CRA to Next.js 14 App Router actively underway.',
-        source: 'Public GitHub Commits & Pull Requests',
+        source: 'Public GitHub Repositories',
+        text: 'Active production migration from CRA to Next.js 14 App Router and Tailwind v3.',
+        timestamp: 'Verified yesterday',
       },
     ],
     outreachVariations: {
       technical: {
         subject: 'Frontend role at PayMesh & merchant onboarding API experience',
         body: 'Hi Rahul, I noticed PayMesh recently opened the Frontend Engineer role for your Indiranagar team following your merchant API rollout. I recently built an open-source checkout engine in React 18 and TypeScript featuring optimistic UI updates. Would love to share the repository and explore how I could contribute to your core merchant dashboard.',
-        highlightHook: 'merchant API rollout & React 18 checkout engine',
+        highlightHook: 'merchant API rollout',
+        highlightHookSecondary: 'React 18 checkout engine',
         wordCount: 65,
       },
       growth: {
         subject: 'Congrats on Series A — Scaling PayMesh Frontend Architecture',
         body: 'Hi Rahul, congratulations on the recent $8.5M Series A round. With PayMesh scaling its engineering headcount by +28%, frontend reliability and fast customer onboarding become critical. I specialize in TypeScript component systems and sub-second page performance. Would love to learn where your frontend team is focusing this quarter.',
-        highlightHook: '+28% headcount growth & Series A scaling',
+        highlightHook: '+28% headcount growth',
+        highlightHookSecondary: 'Series A scaling',
         wordCount: 58,
       },
       quick: {
-        subject: 'Quick question regarding Frontend opening at PayMesh',
+        subject: 'Quick note regarding Frontend opening at PayMesh',
         body: 'Hi Rahul, quick note — I saw the Frontend opening at PayMesh. I have 1.5 years building high-throughput React/TypeScript apps with clean state management. Are you open to reviewing a 2-minute video walkthrough of my work?',
-        highlightHook: '1.5 YOE high-throughput React apps',
+        highlightHook: '1.5 YOE high-throughput React',
+        highlightHookSecondary: 'clean state management',
         wordCount: 38,
       },
     },
@@ -144,44 +152,49 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     contact: {
       name: 'Tanya Malhotra',
       role: 'Head of Engineering',
+      email: 'tanya@kubescale.io',
       pastCompany: 'ex-Postman VP Eng',
       avatarInitials: 'TM',
+      avatarColor: 'bg-indigo-600',
     },
     evidenceHeadline: 'High-Probability Pre-Vacancy Momentum Window',
     evidencePoints: [
       {
-        icon: 'hire',
-        text: 'New Head of Engineering appointed 3 weeks ago (ex-Postman VP).',
         source: 'Executive Appointment Filing',
+        text: 'New Head of Engineering appointed 3 weeks ago (former VP of Engineering at Postman).',
+        timestamp: 'Verified 2 weeks ago',
       },
       {
-        icon: 'repo',
-        text: '31 commits this week creating a new web UI dashboard monorepo package.',
         source: 'Public GitHub Repo Activity',
+        text: '31 commits this week creating a new web UI dashboard monorepo package in TypeScript.',
+        timestamp: 'Verified 12 hours ago',
       },
       {
-        icon: 'funding',
-        text: 'Seed round led by Surge with specific allocation for engineering expansion.',
         source: 'Venture Capital Signal Wire',
+        text: 'Seed round led by Surge with specific allocation for engineering expansion.',
+        timestamp: 'Verified 1 week ago',
       },
     ],
     outreachVariations: {
       technical: {
         subject: 'KubeScale console telemetry & React / Go dashboard architecture',
         body: 'Hi Tanya, I noticed your recent appointment leading engineering at KubeScale and the rapid development on your telemetry frontend package. As a developer passionate about developer tools and streaming UI metrics, I have built real-time WebSocket state handlers in React. I would love to connect and share thoughts on your upcoming console UI.',
-        highlightHook: 'telemetry frontend package & real-time WebSocket state',
+        highlightHook: 'telemetry frontend package',
+        highlightHookSecondary: 'real-time WebSocket state handlers',
         wordCount: 61,
       },
       growth: {
         subject: 'Building KubeScale’s founding developer experience UI',
         body: 'Hi Tanya, excited to see your move to KubeScale. Scaling an infrastructure tool requires developer tooling interfaces that rival Postman in polish. If you are starting to assemble your founding frontend squad before public listings open, I would appreciate the chance to share my recent developer portal project.',
-        highlightHook: 'founding frontend squad before public job listings',
+        highlightHook: 'founding frontend squad',
+        highlightHookSecondary: 'Postman-grade polish',
         wordCount: 52,
       },
       quick: {
         subject: 'Frontend developer tools enthusiast — connecting with KubeScale',
         body: 'Hi Tanya, saw KubeScale’s exciting infrastructure telemetry roadmap. I build robust React + TypeScript interfaces for complex developer consoles. Would you be open to a 5-minute chat about your engineering priorities?',
-        highlightHook: 'robust React + TypeScript developer consoles',
+        highlightHook: 'complex developer consoles',
+        highlightHookSecondary: 'robust React + TypeScript',
         wordCount: 36,
       },
     },
@@ -205,25 +218,27 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     contact: {
       name: 'Aditya Verma',
       role: 'Co-Founder & CTO',
+      email: 'aditya.v@dataorbit.dev',
       pastCompany: 'ex-Razorpay Lead',
       avatarInitials: 'AV',
+      avatarColor: 'bg-cyan-600',
     },
     evidenceHeadline: 'Headcount Velocity: +42% Engineering Growth',
     evidencePoints: [
       {
-        icon: 'scale',
+        source: 'Talent Directory & LinkedIn Insights',
         text: 'Engineering team scaled from 14 to 28 engineers in the past 90 days.',
-        source: 'LinkedIn Talent Insights Telemetry',
+        timestamp: 'Verified 4 days ago',
       },
       {
-        icon: 'product',
-        text: 'Announced real-time ledger audit product release scheduled for Q2.',
         source: 'Company Engineering Blog',
+        text: 'Announced real-time ledger audit product release scheduled for Q2.',
+        timestamp: 'Verified 1 week ago',
       },
       {
-        icon: 'ats',
-        text: 'Backend listings active on Lever; frontend roles typically lag by 2–3 weeks.',
         source: 'Lever ATS Pattern Recognition',
+        text: 'Backend listings active on Lever; frontend roles typically lag by 2–3 weeks.',
+        timestamp: 'Verified yesterday',
       },
     ],
     outreachVariations: {
@@ -231,18 +246,21 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
         subject: 'Real-time ledger analytics & frontend visualization at DataOrbit',
         body: 'Hi Aditya, I read your engineering blog post on real-time transaction processing. At my previous project, I implemented canvas-based rendering for high-frequency charts in React and D3.js. Knowing you are ramping up for the Q2 audit console, I would love to explore how my frontend background fits DataOrbit’s needs.',
         highlightHook: 'canvas-based rendering for high-frequency charts',
+        highlightHookSecondary: 'real-time ledger analytics',
         wordCount: 56,
       },
       growth: {
         subject: 'Supporting DataOrbit’s +42% engineering expansion with fast frontend velocity',
         body: 'Hi Aditya, incredible growth at DataOrbit over the past quarter. Scaling to 28+ engineers brings big challenges in UI consistency and rapid feature delivery. I specialize in building reusable design systems and clean TypeScript foundations. Would love to introduce myself as you expand the team.',
         highlightHook: '+42% growth & design system foundations',
+        highlightHookSecondary: 'reusable design systems',
         wordCount: 50,
       },
       quick: {
         subject: 'Data visualization engineer for DataOrbit’s Q2 launch',
         body: 'Hi Aditya, saw your upcoming real-time analytics release. I build performant React + D3 visualization dashboards. Open to a brief note on how I could help accelerate your dashboard rollout?',
         highlightHook: 'performant React + D3 visualization dashboards',
+        highlightHookSecondary: 'real-time analytics rollout',
         wordCount: 33,
       },
     },
@@ -266,44 +284,49 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     contact: {
       name: 'Kavita Nair',
       role: 'Staff Engineer & Hiring Lead',
+      email: 'kavita@zendox.security',
       pastCompany: 'ex-Cisco, BITS Pilani',
       avatarInitials: 'KN',
+      avatarColor: 'bg-emerald-600',
     },
     evidenceHeadline: 'Verified Seed-Stage Vacancy (Active Interviews)',
     evidencePoints: [
       {
-        icon: 'ats',
-        text: 'Fresh public listing published directly on Lever ATS yesterday.',
         source: 'Lever Careers API Feed',
+        text: 'Fresh public listing published directly on Lever ATS yesterday for SDE I.',
+        timestamp: 'Verified 1 day ago',
       },
       {
-        icon: 'compliance',
-        text: 'SOC-2 Type II audit dashboard module currently in sprint review.',
         source: 'Changelog Publication v1.4',
+        text: 'SOC-2 Type II audit dashboard module currently in sprint review.',
+        timestamp: 'Verified 2 days ago',
       },
       {
-        icon: 'culture',
+        source: 'Employee Onboarding Guide',
         text: 'Remote-first engineering team with async communication culture.',
-        source: 'Verified Employee Onboarding Guide',
+        timestamp: 'Verified 1 week ago',
       },
     ],
     outreachVariations: {
       technical: {
         subject: 'SDE I Frontend application & secure web interface experience',
         body: 'Hi Kavita, I saw your fresh Lever opening for SDE I Frontend at Zendox. I specialize in clean TypeScript architecture, state sanitization, and responsive interfaces. Having built secure administrative dashboards, I am eager to contribute to Zendox’s compliance monitoring workflows.',
-        highlightHook: 'TypeScript architecture & secure admin dashboards',
+        highlightHook: 'TypeScript architecture & state sanitization',
+        highlightHookSecondary: 'compliance monitoring workflows',
         wordCount: 47,
       },
       growth: {
         subject: 'Joining Zendox Security as SDE I Frontend',
         body: 'Hi Kavita, seeing Zendox expand its compliance security suite is inspiring. As an engineer with 0–2 YOE who thrives in remote async environments, I take pride in shipping tested, bulletproof UI code. I would love to submit my portfolio for the SDE I vacancy.',
-        highlightHook: 'remote async environments & tested UI code',
+        highlightHook: 'remote async environments',
+        highlightHookSecondary: 'tested bulletproof UI code',
         wordCount: 47,
       },
       quick: {
         subject: 'Quick application for SDE I Frontend (Zendox)',
         body: 'Hi Kavita, I just applied to the SDE I Frontend listing on Lever. With deep React/TypeScript skills and immediate availability, I’d love to connect for a brief 5-minute chat.',
-        highlightHook: 'deep React/TypeScript skills & immediate availability',
+        highlightHook: 'deep React/TypeScript skills',
+        highlightHookSecondary: 'immediate availability',
         wordCount: 30,
       },
     },
@@ -413,6 +436,52 @@ const SIMULATION_STEPS: SimStep[] = [
   },
 ];
 
+// Helper to render authentic startup brand logo
+const CompanyLogo: React.FC<{ companyId: string }> = ({
+  companyId,
+}) => {
+  if (companyId === 'opp-1') {
+    return (
+      <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#EA5A18] to-[#FF8E43] text-white flex items-center justify-center shadow-xs shrink-0 border border-white/20">
+        <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current stroke-[2.2]" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="3" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+          <circle cx="7" cy="15" r="1.5" fill="currentColor" />
+          <path d="M12 15h5" />
+        </svg>
+      </div>
+    );
+  }
+  if (companyId === 'opp-2') {
+    return (
+      <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-xs shrink-0 border border-white/20">
+        <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current stroke-[2.2]" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+      </div>
+    );
+  }
+  if (companyId === 'opp-3') {
+    return (
+      <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-600 text-white flex items-center justify-center shadow-xs shrink-0 border border-white/20">
+        <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current stroke-[2.2]" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          <path d="M2 12h20" />
+        </svg>
+      </div>
+    );
+  }
+  return (
+    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-xs shrink-0 border border-white/20">
+      <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current stroke-[2.2]" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <circle cx="12" cy="11" r="2.5" fill="currentColor" />
+      </svg>
+    </div>
+  );
+};
+
 export const DashboardPreview: React.FC = () => {
   // Interactive State
   const [selectedId, setSelectedId] = useState<string>('opp-1');
@@ -423,6 +492,7 @@ export const DashboardPreview: React.FC = () => {
   const [sidebarTab, setSidebarTab] = useState<'copilot' | 'evidence'>('copilot');
   const [savedIds, setSavedIds] = useState<string[]>(['opp-1']);
   const [copiedDraft, setCopiedDraft] = useState(false);
+  const [copiedSubject, setCopiedSubject] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
 
   // Live Simulation / Motion Effect State
@@ -469,10 +539,9 @@ export const DashboardPreview: React.FC = () => {
         window.clearTimeout(autoResumeTimeoutRef.current);
       }
 
-      // Automatically offer to resume after 25s of inactivity
       autoResumeTimeoutRef.current = window.setTimeout(() => {
         setManualPauseNotice(false);
-      }, 8000);
+      }, 9000);
     }
   };
 
@@ -535,13 +604,21 @@ export const DashboardPreview: React.FC = () => {
     );
   };
 
-  const handleCopy = () => {
+  const handleCopyMessage = () => {
     handleUserInteraction();
     if (!selectedItem) return;
     const fullMessage = `Subject: ${activeVariation.subject}\n\n${activeVariation.body}`;
     navigator.clipboard?.writeText(fullMessage);
     setCopiedDraft(true);
     setTimeout(() => setCopiedDraft(false), 2000);
+  };
+
+  const handleCopySubject = () => {
+    handleUserInteraction();
+    if (!selectedItem) return;
+    navigator.clipboard?.writeText(activeVariation.subject);
+    setCopiedSubject(true);
+    setTimeout(() => setCopiedSubject(false), 2000);
   };
 
   const handleToneChange = (tone: OutreachTone) => {
@@ -563,7 +640,7 @@ export const DashboardPreview: React.FC = () => {
   return (
     <div className="w-full rounded-2xl border border-brand-border bg-white shadow-2xl shadow-black/8 overflow-hidden text-left font-sans text-brand-text">
       {/* =========================================================================
-          1. APPLICATION CHROME / WINDOW HEADER (MAC SAAS STYLE)
+          1. APPLICATION CHROME / WINDOW HEADER (ACTUAL SAAS STYLE)
       ========================================================================== */}
       <div className="bg-[#171B35] text-white px-4 py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
         {/* Left: Window Controls & User Profile Context */}
@@ -874,18 +951,10 @@ export const DashboardPreview: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Header Row: Company Icon, Title & Bookmark */}
+                  {/* Header Row: Authentic Startup Logo, Title & Bookmark */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start space-x-3">
-                      <div
-                        className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                          opp.type === 'vacancy'
-                            ? 'bg-[#171B35] text-white'
-                            : 'bg-gradient-to-br from-[#EA5A18] to-[#FF8E43] text-white'
-                        }`}
-                      >
-                        <Building2 className="h-4 w-4" />
-                      </div>
+                      <CompanyLogo companyId={opp.id} />
 
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -894,12 +963,12 @@ export const DashboardPreview: React.FC = () => {
                           </h4>
 
                           {opp.type === 'vacancy' ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                               <CheckCircle2 className="h-2.5 w-2.5" />
                               Confirmed Vacancy
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-[#FDF2EC] text-[#EA5A18] border border-[#F47A38]/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-[#FDF2EC] text-[#EA5A18] border border-[#F47A38]/30 whitespace-nowrap">
                               <Sparkles className="h-2.5 w-2.5" />
                               Pre-Vacancy Signal
                             </span>
@@ -954,7 +1023,7 @@ export const DashboardPreview: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Card Footer: Skills & Match Badge */}
+                  {/* Card Footer: Skills & Exact Match Badge */}
                   <div className="mt-3 pt-2.5 border-t border-brand-border/60 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1">
                       {opp.tags.map((tag) => (
@@ -968,12 +1037,13 @@ export const DashboardPreview: React.FC = () => {
                     </div>
 
                     <div className="flex items-center space-x-2 shrink-0">
-                      <span className="text-xs font-semibold text-brand-midnight">
+                      <span className="text-xs font-semibold text-brand-midnight font-mono">
                         {opp.compensation}
                       </span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        {opp.matchScore}% Match
-                      </span>
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-mono font-bold whitespace-nowrap">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        <span>{opp.matchScore}% Match</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -984,56 +1054,103 @@ export const DashboardPreview: React.FC = () => {
 
         {/* RIGHT COLUMN: AI Copilot & Deep Signal Inspector (5 cols) */}
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-4">
-          {/* Main Inspection Drawer Card */}
+          {/* Main Inspection Card */}
           <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 shadow-card text-left space-y-4">
-            {/* Drawer Tab Switcher: Copilot vs Evidence with FIXED ALIGNMENT */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 pb-3 border-b border-brand-border">
-              <div className="inline-flex items-center p-1 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleUserInteraction();
-                    setSidebarTab('copilot');
-                  }}
-                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all text-xs inline-flex items-center gap-1.5 whitespace-nowrap ${
-                    sidebarTab === 'copilot'
-                      ? 'bg-[#171B35] text-white shadow-xs'
-                      : 'text-brand-text-muted hover:text-brand-midnight'
-                  }`}
-                >
-                  <Sparkles className="h-3 w-3 text-[#F47A38] shrink-0" />
-                  <span className="whitespace-nowrap">AI Outreach Drafter</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleUserInteraction();
-                    setSidebarTab('evidence');
-                  }}
-                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all text-xs inline-flex items-center gap-1.5 whitespace-nowrap ${
-                    sidebarTab === 'evidence'
-                      ? 'bg-[#171B35] text-white shadow-xs'
-                      : 'text-brand-text-muted hover:text-brand-midnight'
-                  }`}
-                >
-                  <Layers className="h-3 w-3 shrink-0" />
-                  <span className="whitespace-nowrap">
-                    Signal Audit ({selectedItem.evidencePoints.length})
-                  </span>
-                </button>
+            {/* 1. OPPORTUNITY DETAIL HEADER: Title, Company & Beautiful Precision Match Gauge */}
+            <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-brand-border">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-brand-text-muted truncate">
+                  <span className="font-bold text-brand-midnight truncate">{selectedItem.company}</span>
+                  <span>•</span>
+                  <span className="truncate">{selectedItem.stage}</span>
+                </div>
+                <h3 className="text-sm font-bold text-brand-midnight font-heading mt-0.5 leading-snug">
+                  {selectedItem.title}
+                </h3>
               </div>
 
-              {/* Match Fit Pill - Fixed with whitespace-nowrap and shrink-0 */}
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 whitespace-nowrap">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                <span className="whitespace-nowrap">{selectedItem.matchScore}% Fit</span>
+              {/* Startup Precision Match Score Gauge with 100% Optical Centering */}
+              <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80 shrink-0 shadow-2xs">
+                {/* SVG Progress Ring */}
+                <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
+                  <svg className="w-8 h-8 transform -rotate-90" viewBox="0 0 32 32">
+                    <circle
+                      cx="16"
+                      cy="16"
+                      r="12.5"
+                      stroke="#D1FAE5"
+                      strokeWidth="2.75"
+                      fill="none"
+                    />
+                    <circle
+                      cx="16"
+                      cy="16"
+                      r="12.5"
+                      stroke="#059669"
+                      strokeWidth="2.75"
+                      strokeDasharray={78.5}
+                      strokeDashoffset={78.5 * (1 - selectedItem.matchScore / 100)}
+                      strokeLinecap="round"
+                      fill="none"
+                      className="transition-all duration-500 ease-out"
+                    />
+                  </svg>
+                  <span className="absolute inset-0 flex items-center justify-center text-[10px] font-mono font-black text-emerald-950">
+                    {selectedItem.matchScore}
+                  </span>
+                </div>
+
+                <div className="flex flex-col text-left leading-tight">
+                  <span className="text-[11px] font-bold text-emerald-950 whitespace-nowrap">
+                    {selectedItem.matchScore}% Match
+                  </span>
+                  <span className="text-[9.5px] font-mono text-emerald-700 font-semibold uppercase tracking-wider">
+                    High Fit
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* TAB CONTENT A: OUTREACH COPILOT */}
+            {/* 2. FULL-WIDTH BALANCED 2-TAB SEGMENTED CONTROL */}
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  handleUserInteraction();
+                  setSidebarTab('copilot');
+                }}
+                className={`py-2 px-3 rounded-lg font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  sidebarTab === 'copilot'
+                    ? 'bg-[#171B35] text-white shadow-xs'
+                    : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
+                <span className="whitespace-nowrap">AI Outreach Copilot</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  handleUserInteraction();
+                  setSidebarTab('evidence');
+                }}
+                className={`py-2 px-3 rounded-lg font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  sidebarTab === 'evidence'
+                    ? 'bg-[#171B35] text-white shadow-xs'
+                    : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5 shrink-0" />
+                <span className="whitespace-nowrap">
+                  Signal Audit ({selectedItem.evidencePoints.length})
+                </span>
+              </button>
+            </div>
+
+            {/* TAB CONTENT A: OUTREACH COPILOT (REAL AI WORKSTATION) */}
             {sidebarTab === 'copilot' && (
               <div className="space-y-3.5 animate-fadeIn">
-                {/* Contact Chip */}
+                {/* Target Lead Contact Card */}
                 <div className="rounded-xl bg-[#F8F7F3] p-3 border border-brand-border flex items-center justify-between">
                   <div className="flex items-center space-x-2.5">
                     <div className="h-8 w-8 rounded-full bg-[#171B35] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
@@ -1045,7 +1162,7 @@ export const DashboardPreview: React.FC = () => {
                           {selectedItem.contact.name}
                         </h5>
                         <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-semibold whitespace-nowrap">
-                          Target Lead
+                          Verified Lead
                         </span>
                       </div>
                       <p className="text-[11px] text-brand-text-muted truncate">
@@ -1116,11 +1233,24 @@ export const DashboardPreview: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Subject Line Field */}
+                {/* Subject Line Composer Field */}
                 <div>
-                  <label className="block text-[10px] font-mono uppercase tracking-wider text-brand-text-muted mb-1">
-                    Generated Subject Line
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted">
+                      Tailored Subject Line
+                    </label>
+                    <button
+                      type="button"
+                      onClick={handleCopySubject}
+                      className="text-[10px] text-brand-text-muted hover:text-brand-midnight font-mono flex items-center gap-1"
+                    >
+                      {copiedSubject ? (
+                        <span className="text-emerald-600 font-bold">✓ Copied</span>
+                      ) : (
+                        <span>Copy Subject</span>
+                      )}
+                    </button>
+                  </div>
                   <div className="p-2.5 rounded-lg bg-[#F8F7F3] border border-brand-border text-xs font-medium text-brand-midnight transition-all">
                     {activeVariation.subject}
                   </div>
@@ -1130,7 +1260,7 @@ export const DashboardPreview: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted">
-                      Tailored Cold Message
+                      Personalized Message Pitch
                     </label>
                     <span className="text-[10px] text-brand-text-muted font-mono">
                       ~{activeVariation.wordCount} words • High Response Angle
@@ -1161,7 +1291,7 @@ export const DashboardPreview: React.FC = () => {
                 <div className="pt-1 flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={handleCopy}
+                    onClick={handleCopyMessage}
                     className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] hover:brightness-105 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-[#F47A38]/20"
                   >
                     {copiedDraft ? (
@@ -1188,37 +1318,48 @@ export const DashboardPreview: React.FC = () => {
               </div>
             )}
 
-            {/* TAB CONTENT B: VERIFIED EVIDENCE & EVENT TIMELINE */}
+            {/* TAB CONTENT B: VERIFIED TELEMETRY AUDIT */}
             {sidebarTab === 'evidence' && (
               <div className="space-y-3 animate-fadeIn">
-                <div className="text-xs text-brand-midnight font-bold flex items-center gap-1.5 pb-1">
-                  <ShieldCheck className="h-4 w-4 text-[#F47A38]" />
-                  <span>Telemetry Audit &amp; Source Proof</span>
+                <div className="text-xs text-brand-midnight font-bold flex items-center justify-between pb-1">
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="h-4 w-4 text-[#F47A38]" />
+                    <span>Telemetry Audit &amp; Source Proof</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    3 Verified Telemetries
+                  </span>
                 </div>
 
                 <div className="space-y-2.5">
                   {selectedItem.evidencePoints.map((pt, i) => (
                     <div
                       key={i}
-                      className="p-3 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs space-y-1"
+                      className="p-3 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold text-brand-midnight uppercase">
-                          Verification #{i + 1}
+                        <span className="font-mono text-[10px] font-bold text-brand-midnight uppercase flex items-center gap-1">
+                          <Terminal className="h-3 w-3 text-[#EA5A18]" />
+                          Proof #{i + 1}
                         </span>
                         <span className="text-[10px] bg-white px-2 py-0.5 rounded border border-brand-border font-mono text-gray-500">
-                          {pt.source}
+                          {pt.timestamp}
                         </span>
                       </div>
-                      <p className="text-brand-midnight text-xs leading-relaxed">
+                      <p className="text-brand-midnight text-xs leading-relaxed font-medium">
                         {pt.text}
                       </p>
+                      <div className="text-[10px] font-mono text-brand-text-muted flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        <span>Source: {pt.source}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-2 pt-2 border-t border-brand-border text-[11px] text-brand-text-muted">
-                  Earlynix indexes verifiable telemetry (corporate filings, public repos, executive appointments). Zero speculative rumors.
+                <div className="mt-2 pt-2 border-t border-brand-border text-[11px] text-brand-text-muted flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span>Earlynix indexes verifiable telemetry (ATS feeds, corporate filings, public repos). Zero rumors.</span>
                 </div>
               </div>
             )}
@@ -1239,7 +1380,7 @@ export const DashboardPreview: React.FC = () => {
               <div>
                 <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
                   <span>Stack Alignment (React, TypeScript)</span>
-                  <span className="font-semibold text-brand-midnight">
+                  <span className="font-semibold text-brand-midnight font-mono">
                     {selectedItem.matchBreakdown.stack}%
                   </span>
                 </div>
@@ -1254,7 +1395,7 @@ export const DashboardPreview: React.FC = () => {
               <div>
                 <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
                   <span>Experience Bracket (0–2 YOE)</span>
-                  <span className="font-semibold text-brand-midnight">
+                  <span className="font-semibold text-brand-midnight font-mono">
                     {selectedItem.matchBreakdown.experience}%
                   </span>
                 </div>
@@ -1269,7 +1410,7 @@ export const DashboardPreview: React.FC = () => {
               <div>
                 <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
                   <span>Location Fit ({selectedItem.location})</span>
-                  <span className="font-semibold text-brand-midnight">
+                  <span className="font-semibold text-brand-midnight font-mono">
                     {selectedItem.matchBreakdown.location}%
                   </span>
                 </div>
