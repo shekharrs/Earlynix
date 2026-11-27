@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Sparkles,
@@ -18,17 +18,6 @@ interface HeroSectionProps {
   onJoinClick?: () => void;
 }
 
-interface ArrowCurveData {
-  startX: number;
-  startY: number;
-  endX: number;
-  endY: number;
-  badgeX: number;
-  badgeY: number;
-  pathD: string;
-  arrowD: string;
-}
-
 export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   const { scrollTo } = useScrollTo();
   const [inlineEmail, setInlineEmail] = useState('');
@@ -41,11 +30,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   } | null>(null);
   const [inlineError, setInlineError] = useState<string | null>(null);
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const yetRef = useRef<HTMLSpanElement>(null);
-  const dashboardRef = useRef<HTMLDivElement>(null);
-  const [arrowData, setArrowData] = useState<ArrowCurveData | null>(null);
-
   const scrollToDashboard = () => {
     const el = document.getElementById('dashboard-preview');
     if (el) {
@@ -54,78 +38,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       scrollTo('#how-it-works');
     }
   };
-
-  useEffect(() => {
-    const computeArrow = () => {
-      if (typeof window === 'undefined' || window.innerWidth < 768) {
-        setArrowData(null);
-        return;
-      }
-
-      const containerEl = containerRef.current;
-      const yetEl = yetRef.current;
-      const dashboardEl = dashboardRef.current;
-
-      if (!containerEl || !yetEl || !dashboardEl) return;
-
-      const containerRect = containerEl.getBoundingClientRect();
-      const yetRect = yetEl.getBoundingClientRect();
-      const dashRect = dashboardEl.getBoundingClientRect();
-
-      // Start: right side of the "yet." span
-      const startX = yetRect.right - containerRect.left + 8;
-      const startY = yetRect.top - containerRect.top + yetRect.height * 0.45;
-
-      // End: touch top-right edge of the dashboard preview window
-      const endX = Math.min(
-        dashRect.left - containerRect.left + dashRect.width * 0.78,
-        containerRect.width - 28
-      );
-      // Touches the dashboard preview top border exactly (+40px reaches the Mac window bar)
-      const endY = dashRect.top - containerRect.top + 40;
-
-      const deltaY = endY - startY;
-
-      // Smooth Bezier control points for a sweeping arc down the right side of the hero
-      const p1x = startX + 60;
-      const p1y = startY - 14;
-
-      const p2x = Math.max(startX + 120, endX + 45);
-      const p2y = startY + deltaY * 0.45;
-
-      const pathD = `M ${startX} ${startY} C ${p1x} ${p1y}, ${p2x} ${p2y}, ${endX} ${endY}`;
-      
-      // Arrowhead pointing down/inward right onto the dashboard
-      const arrowD = `M ${endX - 8} ${endY - 13} L ${endX} ${endY} L ${endX + 11} ${endY - 10}`;
-
-      // Badge placement near the initial curve apex
-      const badgeX = startX + 16;
-      const badgeY = startY - 34;
-
-      setArrowData({
-        startX,
-        startY,
-        endX,
-        endY,
-        badgeX,
-        badgeY,
-        pathD,
-        arrowD,
-      });
-    };
-
-    computeArrow();
-
-    window.addEventListener('resize', computeArrow);
-    const timer1 = setTimeout(computeArrow, 100);
-    const timer2 = setTimeout(computeArrow, 400);
-
-    return () => {
-      window.removeEventListener('resize', computeArrow);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-    };
-  }, []);
 
   const handleInlineSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -193,112 +105,76 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       {/* 3. Floating Startup Logos Field with Multi-Plane Depth Blur */}
       <FloatingStartupLogos />
 
-      <Container size="xl">
-        <div ref={containerRef} className="relative z-10">
-          {/* Dynamic Connected Curved Arrow Touching the Dashboard */}
-          {arrowData && (
-            <div
-              className="hidden md:block pointer-events-none absolute inset-0 z-30 select-none overflow-visible"
-              aria-hidden="true"
-            >
-              <svg className="w-full h-full absolute inset-0 overflow-visible pointer-events-none">
-                <defs>
-                  <linearGradient id="hero-arrow-long-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#EA5A18" />
-                    <stop offset="45%" stopColor="#F47A38" />
-                    <stop offset="100%" stopColor="#FF8E43" />
-                  </linearGradient>
-                </defs>
+      <Container size="xl" className="relative z-10">
+        <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
+          {/* Social Proof & Exclusivity Cohort Pill */}
+          <button
+            type="button"
+            onClick={onJoinClick || (() => scrollTo('#waitlist'))}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer"
+          >
+            {/* Cohort Avatar Stack */}
+            <div className="flex -space-x-1.5 items-center">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#171B35] text-[9px] font-bold text-white ring-2 ring-white">
+                ST
+              </span>
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F47A38] text-[9px] font-bold text-white ring-2 ring-white">
+                AV
+              </span>
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-bold text-white ring-2 ring-white">
+                MN
+              </span>
+            </div>
 
-                {/* Origin Micro Anchor Dot at "yet." */}
-                <circle
-                  cx={arrowData.startX}
-                  cy={arrowData.startY}
-                  r="3.5"
-                  fill="url(#hero-arrow-long-grad)"
-                />
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="font-semibold text-brand-midnight">Founding Cohort</span>
+              <span className="text-gray-300">•</span>
+              <span className="text-brand-tangerine font-semibold">42 / 50 spots claimed</span>
+              <span className="hidden sm:inline text-gray-300">•</span>
+              <span className="hidden sm:inline text-brand-text-muted">India (0–3 YOE)</span>
+            </div>
+          </button>
 
-                {/* Sweeping Long Path from "yet." down to touch the Dashboard */}
-                <path
-                  d={arrowData.pathD}
-                  stroke="url(#hero-arrow-long-grad)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                  className="drop-shadow-[0_2px_8px_rgba(244,122,56,0.28)]"
-                />
+          {/* Editorial Headline with Subtle Brand Gradient Finish & Spiral Round Loop Arrow */}
+          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance relative">
+            Your next opportunity{' '}
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
+              might not be on
+            </span>{' '}
+            <span className="relative inline-block">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
+                a job board yet.
+              </span>
 
-                {/* Downward Arrowhead Touching the Top of the Dashboard */}
-                <path
-                  d={arrowData.arrowD}
-                  stroke="url(#hero-arrow-long-grad)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                  className="drop-shadow-[0_2px_8px_rgba(244,122,56,0.28)]"
-                />
-              </svg>
-
-              {/* Floating Pill Badge right at the curve start */}
+              {/* Handcrafted Compact Spiral Loop Arrow (As Shown in Reference Image) */}
               <button
                 type="button"
                 onClick={scrollToDashboard}
-                style={{
-                  position: 'absolute',
-                  left: `${arrowData.badgeX}px`,
-                  top: `${arrowData.badgeY}px`,
-                }}
-                className="pointer-events-auto flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#F47A38]/40 shadow-xs text-[11px] font-heading font-extrabold text-[#EA5A18] whitespace-nowrap rotate-1 hover:scale-105 hover:border-[#EA5A18] hover:shadow-md transition-all cursor-pointer focus:outline-none"
+                className="hidden md:flex absolute -right-36 lg:-right-48 -top-3 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
                 aria-label="See live demo: how Earlynix works"
               >
-                <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
-                <span>See live demo: how Earlynix works</span>
+                {/* Floating Pill Badge */}
+                <span className="mb-2 text-[11px] font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-[#F47A38]/35 shadow-xs flex items-center gap-1.5 whitespace-nowrap rotate-2 group-hover:scale-105 group-hover:border-[#EA5A18] group-hover:shadow-md transition-all">
+                  <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
+                  <span>See live demo: how Earlynix works</span>
+                </span>
+
+                {/* Round Loop Spiral Arrow Matching Reference Image */}
+                <div
+                  className="w-20 h-24 lg:w-24 lg:h-28 transition-transform duration-200 group-hover:translate-y-1.5 drop-shadow-[0_4px_8px_rgba(244,122,56,0.35)] -rotate-6"
+                  style={{
+                    WebkitMaskImage: 'url(/curly-arrow.png)',
+                    maskImage: 'url(/curly-arrow.png)',
+                    WebkitMaskSize: 'contain',
+                    maskSize: 'contain',
+                    WebkitMaskRepeat: 'no-repeat',
+                    maskRepeat: 'no-repeat',
+                    background: 'linear-gradient(135deg, #EA5A18 0%, #F47A38 50%, #FF8E43 100%)',
+                  }}
+                />
               </button>
-            </div>
-          )}
-
-          <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
-            {/* Social Proof & Exclusivity Cohort Pill */}
-            <button
-              type="button"
-              onClick={onJoinClick || (() => scrollTo('#waitlist'))}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer"
-            >
-              {/* Cohort Avatar Stack */}
-              <div className="flex -space-x-1.5 items-center">
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#171B35] text-[9px] font-bold text-white ring-2 ring-white">
-                  ST
-                </span>
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F47A38] text-[9px] font-bold text-white ring-2 ring-white">
-                  AV
-                </span>
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-bold text-white ring-2 ring-white">
-                  MN
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className="font-semibold text-brand-midnight">Founding Cohort</span>
-                <span className="text-gray-300">•</span>
-                <span className="text-brand-tangerine font-semibold">42 / 50 spots claimed</span>
-                <span className="hidden sm:inline text-gray-300">•</span>
-                <span className="hidden sm:inline text-brand-text-muted">India (0–3 YOE)</span>
-              </div>
-            </button>
-
-            {/* Editorial Headline with Subtle Brand Gradient Finish */}
-            <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance">
-              Your next opportunity{' '}
-              <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
-                might not be on
-              </span>{' '}
-              <span className="inline-block">
-                <span ref={yetRef} className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
-                  a job board yet.
-                </span>
-              </span>
-            </h1>
+            </span>
+          </h1>
 
           {/* Supporting Narrative */}
           <p className="text-base sm:text-lg lg:text-xl text-brand-text-muted max-w-2xl mx-auto leading-relaxed text-balance">
@@ -421,7 +297,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
         <div
-          ref={dashboardRef}
           id="dashboard-preview"
           className="mt-14 sm:mt-20 relative mx-auto max-w-5xl scroll-mt-24"
         >
@@ -441,8 +316,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
           <DashboardPreview />
         </div>
-      </div>
-    </Container>
+      </Container>
     </section>
   );
 };
