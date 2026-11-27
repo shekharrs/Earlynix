@@ -48,8 +48,9 @@ export const ComparisonSection: React.FC = () => {
         />
 
         {/* Comparison Table */}
-        <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-card overflow-hidden">
-          {/* Header Row */}
+        <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-card overflow-x-auto">
+          <div className="min-w-[560px] sm:min-w-full">
+            {/* Header Row */}
           <div className="grid grid-cols-12 bg-[#F8F7F3] border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight items-center">
             <div className="col-span-4 sm:col-span-4">Capability</div>
             <div className="col-span-4 sm:col-span-4 text-brand-text-muted">
@@ -90,6 +91,7 @@ export const ComparisonSection: React.FC = () => {
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </div>
 

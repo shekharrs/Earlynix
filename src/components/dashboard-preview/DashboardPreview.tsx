@@ -766,7 +766,7 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {/* Discovery Navigation Tabs: All Opportunities, Confirmed Jobs, Hiring Signals */}
-          <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-brand-border text-xs self-start md:self-auto shadow-subtle">
+          <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-brand-border text-xs self-start md:self-auto shadow-subtle overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => {
@@ -1113,14 +1113,14 @@ export const DashboardPreview: React.FC = () => {
                   handleUserInteraction();
                   setSidebarTab('outreach');
                 }}
-                className={`py-2 px-2.5 rounded-lg font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+                className={`py-2 px-2 sm:px-2.5 rounded-lg font-semibold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer min-w-0 ${
                   sidebarTab === 'outreach'
                     ? 'bg-[#171B35] text-white shadow-xs'
                     : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
-                <span className="whitespace-nowrap font-heading font-bold">Personalized Outreach</span>
+                <span className="font-heading font-bold truncate">Personalized Outreach</span>
               </button>
               <button
                 type="button"
@@ -1128,14 +1128,14 @@ export const DashboardPreview: React.FC = () => {
                   handleUserInteraction();
                   setSidebarTab('match');
                 }}
-                className={`py-2 px-2.5 rounded-lg font-semibold text-xs inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer ${
+                className={`py-2 px-2 sm:px-2.5 rounded-lg font-semibold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer min-w-0 ${
                   sidebarTab === 'match'
                     ? 'bg-[#171B35] text-white shadow-xs'
                     : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
                 }`}
               >
                 <Info className="h-3.5 w-3.5 shrink-0" />
-                <span className="whitespace-nowrap font-heading font-bold">
+                <span className="font-heading font-bold truncate">
                   Why It Matches You
                 </span>
               </button>

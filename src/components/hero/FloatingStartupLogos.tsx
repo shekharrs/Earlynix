@@ -434,7 +434,7 @@ export const FloatingStartupLogos: React.FC = () => {
 
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-0 h-[680px] sm:h-[720px] lg:h-[780px] overflow-hidden select-none z-0"
+      className="pointer-events-none absolute inset-x-0 top-0 h-[680px] sm:h-[720px] lg:h-[780px] overflow-hidden select-none z-0 hidden sm:block"
       aria-hidden="true"
     >
       {startups.map((item) => (
@@ -468,6 +468,151 @@ export const FloatingStartupLogos: React.FC = () => {
           </div>
         </div>
       ))}
+    </div>
+  );
+};
+
+/**
+ * Mobile Startup Logos Arc
+ * Displays an arched row of startup logos with depth-of-field blur on mobile screens,
+ * matching the approved design layout directly above the founding cohort badge.
+ */
+export const MobileStartupLogosArc: React.FC = () => {
+  return (
+    <div
+      className="flex sm:hidden items-end justify-center -space-x-1 pt-1 pb-1 select-none pointer-events-none"
+      aria-hidden="true"
+    >
+      {/* 1. Far Left: Perplexity AI (Small, Bokeh Blur, Tilted) */}
+      <div
+        style={{
+          width: '32px',
+          height: '32px',
+          filter: 'blur(2.8px)',
+          transform: 'translateY(13px) rotate(-13deg)',
+          opacity: 0.65,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-1"
+      >
+        <div className="w-full h-full bg-[#191A1E] rounded-xl flex items-center justify-center p-1.5 shadow-sm border border-white/20">
+          <svg viewBox="0 0 100 100" className="w-full h-full fill-[#20B8CD]">
+            <path d="M50 20v20m0 20v20M20 50h20m20 0h20" stroke="#20B8CD" strokeWidth="8" strokeLinecap="round" />
+            <circle cx="50" cy="50" r="14" fill="#20B8CD" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 2. Mid Left: Notion (Medium, Soft Blur, Tilted) */}
+      <div
+        style={{
+          width: '38px',
+          height: '38px',
+          filter: 'blur(1.4px)',
+          transform: 'translateY(6px) rotate(-7deg)',
+          opacity: 0.85,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-2"
+      >
+        <div className="w-full h-full bg-white rounded-xl flex items-center justify-center p-1.5 border border-gray-200 shadow-md">
+          <svg viewBox="0 0 100 100" className="w-full h-full text-black fill-current">
+            <path d="M19.8 19.3L77 15.1c3.1-.2 4 1.7 3.5 4.8l-7.3 58.7c-.5 3.9-2.7 5.2-6.5 5.5l-57.5 3.5c-3.8.2-5.4-1.5-4.8-5.7l7.3-61c.6-4.2 3-5.7 8.3-6.6zm3.3 12.3v45.2c0 2.3 1.2 3.4 3.7 3.2l6.2-.4V40.1l20.4 38.6 10.3-.6V32.3l-5.6.3v36.6L36.3 31.4l-9.5.6c-2.4.1-3.7 1.2-3.7 3.5v-3.9z" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 3. Inner Left: Cursor 3D Isometric Cube (Sharp, Large) */}
+      <div
+        style={{
+          width: '44px',
+          height: '44px',
+          transform: 'translateY(1.5px) rotate(-3deg)',
+          opacity: 0.98,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-3"
+      >
+        <div className="w-full h-full bg-[#18181B] rounded-2xl flex items-center justify-center p-2 shadow-xl border border-white/20">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <polygon points="50,18 80,34 50,50 20,34" fill="#FFFFFF" />
+            <polygon points="20,34 50,50 50,82 20,66" fill="#A1A1AA" />
+            <polygon points="50,50 80,34 80,66 50,82" fill="#71717A" />
+            <polygon points="50,42 66,34 50,50 34,42" fill="#3B82F6" opacity=".8" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 4. Center Apex: Vibrant Purple App Icon (Sharp Focus, Largest) */}
+      <div
+        style={{
+          width: '50px',
+          height: '50px',
+          transform: 'translateY(0px) rotate(0deg)',
+          opacity: 1.0,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-1 z-10"
+      >
+        <div className="w-full h-full bg-gradient-to-br from-[#6366F1] to-[#4F46E5] rounded-2xl flex items-center justify-center p-2.5 shadow-xl border border-white/30">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <polygon points="24,34 76,24 76,66 24,76" fill="#FFFFFF" opacity="0.95" />
+            <polygon points="24,34 50,29 50,71 24,76" fill="#E0E7FF" opacity="0.8" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 5. Inner Right: Lime App Icon with Swoop (Sharp, Large) */}
+      <div
+        style={{
+          width: '44px',
+          height: '44px',
+          transform: 'translateY(1.5px) rotate(3deg)',
+          opacity: 0.98,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-4"
+      >
+        <div className="w-full h-full bg-[#D4F237] rounded-2xl flex items-center justify-center p-2 shadow-lg border border-black/10">
+          <svg viewBox="0 0 100 100" className="w-full h-full fill-[#171B35]">
+            <path d="M25 65 Q 45 70, 75 35 Q 75 55, 65 65 Z" />
+            <rect x="35" y="66" width="30" height="6" rx="3" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 6. Mid Right: Dark Circular Tile (Medium, Soft Blur, Tilted) */}
+      <div
+        style={{
+          width: '38px',
+          height: '38px',
+          filter: 'blur(1.4px)',
+          transform: 'translateY(6px) rotate(7deg)',
+          opacity: 0.85,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-2"
+      >
+        <div className="w-full h-full bg-[#18181B] rounded-2xl flex items-center justify-center p-1.5 shadow-md border border-white/20">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <circle cx="50" cy="50" r="32" fill="#2E2E32" />
+            <path d="M28 50 L72 50 M34 40 L66 40 M34 60 L66 60 M40 30 L60 30 M40 70 L60 70" stroke="white" strokeWidth="5" strokeLinecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      {/* 7. Far Right: White Tile with Parallel Bars (Small, Bokeh Blur, Tilted) */}
+      <div
+        style={{
+          width: '32px',
+          height: '32px',
+          filter: 'blur(2.8px)',
+          transform: 'translateY(13px) rotate(13deg)',
+          opacity: 0.65,
+        }}
+        className="shrink-0 transition-transform animate-hero-float-3"
+      >
+        <div className="w-full h-full bg-white rounded-xl flex items-center justify-center p-1.5 border border-gray-200 shadow-sm">
+          <svg viewBox="0 0 100 100" className="w-full h-full fill-[#171B35]">
+            <rect x="30" y="25" width="14" height="50" rx="4" />
+            <rect x="56" y="25" width="14" height="50" rx="4" />
+          </svg>
+        </div>
+      </div>
     </div>
   );
 };

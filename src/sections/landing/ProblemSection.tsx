@@ -49,7 +49,7 @@ export const ProblemSection: React.FC = () => {
             </p>
 
             {/* Empirical stats strip */}
-            <div className="pt-4 grid grid-cols-2 gap-4 border-t border-brand-border-light">
+            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 border-t border-brand-border-light">
               <div className="rounded-xl bg-brand-ivory p-4 border border-brand-border">
                 <span className="block font-mono text-2xl font-extrabold text-brand-midnight">
                   450+

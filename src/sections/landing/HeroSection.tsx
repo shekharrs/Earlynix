@@ -9,7 +9,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
-import { FloatingStartupLogos } from '@/components/hero/FloatingStartupLogos';
+import { FloatingStartupLogos, MobileStartupLogosArc } from '@/components/hero/FloatingStartupLogos';
 import { useScrollTo } from '@/hooks/useScrollTo';
 
 interface HeroSectionProps {
@@ -63,12 +63,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
       <Container size="xl" className="relative z-10">
         <div className="relative">
-          <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
+          <div className="text-center max-w-3xl mx-auto space-y-5 sm:space-y-7">
+          {/* Mobile Startup Logos Arc (Aligned in Depth-of-Field Blur directly above Cohort Badge) */}
+          <MobileStartupLogosArc />
+
           {/* Social Proof & Exclusivity Cohort Pill */}
           <button
             type="button"
             onClick={() => (onJoinClick ? onJoinClick() : scrollTo('#waitlist'))}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer max-w-full"
           >
             {/* Cohort Avatar Stack */}
             <div className="flex -space-x-1.5 items-center">
@@ -83,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs">
+            <div className="flex items-center gap-1.5 text-xs truncate">
               <span className="font-semibold text-brand-midnight">Founding Cohort</span>
               <span className="text-gray-300">•</span>
               <span className="text-brand-tangerine font-semibold">42 / 50 spots claimed</span>
@@ -93,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           </button>
 
           {/* Editorial Headline with Subtle Brand Gradient Finish */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance relative">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.12] sm:leading-[1.08] text-balance relative px-1 sm:px-0">
             Your next opportunity{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
               might not be on
@@ -106,7 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           </h1>
 
           {/* Supporting Narrative */}
-          <p className="text-base sm:text-lg lg:text-xl text-brand-text-muted max-w-2xl mx-auto leading-relaxed text-balance">
+          <p className="text-sm sm:text-lg lg:text-xl text-brand-text-muted max-w-2xl mx-auto leading-relaxed text-balance px-2 sm:px-0">
             Discover growing startups, explore relevant job openings, and identify early hiring signals before the crowd. Earlynix helps developers take a smarter approach to their job search.
           </p>
 
@@ -137,7 +140,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
                   type="submit"
                   variant="primary"
                   size="md"
-                  className="whitespace-nowrap px-6 py-2.5 rounded-xl font-semibold shadow-sm group"
+                  className="whitespace-nowrap px-6 py-2.5 rounded-xl font-semibold shadow-sm group w-full sm:w-auto justify-center"
                 >
                   <span>Join the First 50</span>
                   <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
