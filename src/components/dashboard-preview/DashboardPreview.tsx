@@ -1,12 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Building2,
-  Zap,
   Search,
   CheckCircle2,
   ArrowUpRight,
   Sparkles,
-  GitCommit,
   Bookmark,
   Copy,
   Check,
@@ -14,9 +12,11 @@ import {
   SlidersHorizontal,
   ExternalLink,
   Layers,
-  FileText,
   RefreshCw,
   Cpu,
+  Play,
+  Pause,
+  Radio,
 } from 'lucide-react';
 
 export type OutreachTone = 'technical' | 'growth' | 'quick';
@@ -100,8 +100,8 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
       },
       {
         icon: 'stack',
-        text: 'Core merchant portal migrated to Next.js App Router & Turborepo.',
-        source: 'Public Engineering Blog & Releases',
+        text: 'Production migration from CRA to Next.js 14 App Router actively underway.',
+        source: 'Public GitHub Commits & Pull Requests',
       },
     ],
     outreachVariations: {
@@ -109,19 +109,19 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
         subject: 'Frontend role at PayMesh & merchant onboarding API experience',
         body: 'Hi Rahul, I noticed PayMesh recently opened the Frontend Engineer role for your Indiranagar team following your merchant API rollout. I recently built an open-source checkout engine in React 18 and TypeScript featuring optimistic UI updates. Would love to share the repository and explore how I could contribute to your core merchant dashboard.',
         highlightHook: 'merchant API rollout & React 18 checkout engine',
-        wordCount: 62,
+        wordCount: 65,
       },
       growth: {
-        subject: 'Congratulations on Series A & scaling PayMesh merchant frontend',
-        body: 'Hi Rahul, congrats on closing PayMesh’s Series A and bringing on the new merchant partnerships. With your team scaling Next.js App Router across high-concurrency checkout flows, I built an open telemetry console with similar performance constraints. Would welcome 10 minutes to discuss how my front-end background aligns with your hiring goals.',
-        highlightHook: 'Series A close & Next.js App Router migration',
+        subject: 'Congrats on Series A — Scaling PayMesh Frontend Architecture',
+        body: 'Hi Rahul, congratulations on the recent $8.5M Series A round. With PayMesh scaling its engineering headcount by +28%, frontend reliability and fast customer onboarding become critical. I specialize in TypeScript component systems and sub-second page performance. Would love to learn where your frontend team is focusing this quarter.',
+        highlightHook: '+28% headcount growth & Series A scaling',
         wordCount: 58,
       },
       quick: {
-        subject: 'Quick connect regarding PayMesh Indiranagar frontend role',
-        body: 'Hi Rahul, hope you’re having a great week. I saw PayMesh’s verified frontend opening on Greenhouse. With hands-on experience building production React and TypeScript dashboards, I would love to share my portfolio and see if my background matches what your engineering team needs.',
-        highlightHook: 'Greenhouse opening & React/TS dashboard portfolio',
-        wordCount: 46,
+        subject: 'Quick question regarding Frontend opening at PayMesh',
+        body: 'Hi Rahul, quick note — I saw the Frontend opening at PayMesh. I have 1.5 years building high-throughput React/TypeScript apps with clean state management. Are you open to reviewing a 2-minute video walkthrough of my work?',
+        highlightHook: '1.5 YOE high-throughput React apps',
+        wordCount: 38,
       },
     },
   },
@@ -133,8 +133,8 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     stage: 'Seed ($2.8M)',
     location: 'Pune / Remote',
     compensation: 'INR 9–14 LPA (Estimated)',
-    postedAgo: 'Detected 4 days ago',
-    tags: ['React', 'TypeScript', 'Tailwind', 'Go', 'Pre-Vacancy'],
+    postedAgo: 'Early Signal • 4 days ago',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Go', 'Seed Stage'],
     matchScore: 92,
     matchBreakdown: {
       stack: 94,
@@ -142,47 +142,47 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
       location: 92,
     },
     contact: {
-      name: 'Ankit Verma',
-      role: 'Co-founder & Head of Product',
-      pastCompany: 'ex-Docker, Bits Pilani',
-      avatarInitials: 'AV',
+      name: 'Tanya Malhotra',
+      role: 'Head of Engineering',
+      pastCompany: 'ex-Postman VP Eng',
+      avatarInitials: 'TM',
     },
     evidenceHeadline: 'High-Probability Pre-Vacancy Momentum Window',
     evidencePoints: [
       {
-        icon: 'leadership',
+        icon: 'hire',
         text: 'New Head of Engineering appointed 3 weeks ago (ex-Postman VP).',
-        source: 'Executive Leadership Announcement',
+        source: 'Executive Appointment Filing',
       },
       {
-        icon: 'github',
-        text: '48 commits pushed to private repo "kubescale-web-console" in Go & React.',
-        source: 'Public GitHub Telemetry & Org PRs',
+        icon: 'repo',
+        text: '31 commits this week creating a new web UI dashboard monorepo package.',
+        source: 'Public GitHub Repo Activity',
       },
       {
-        icon: 'timing',
-        text: 'Zero public job listings advertised yet. Estimated 2–3 week pre-crowd window.',
-        source: 'Earlynix Signal Prediction Engine',
+        icon: 'funding',
+        text: 'Seed round led by Surge with specific allocation for engineering expansion.',
+        source: 'Venture Capital Signal Wire',
       },
     ],
     outreachVariations: {
       technical: {
-        subject: 'KubeScale developer console UI & congratulations on seed round',
-        body: 'Hi Ankit, congratulations on your recent seed funding and bringing on your new engineering lead. I saw your team’s public commits moving toward a standalone web console in React and TypeScript. As an early-career developer specializing in high-throughput dashboard interfaces, I would love to connect and share relevant projects before your formal hiring sprint opens.',
-        highlightHook: 'recent seed funding & telemetry web console in React',
-        wordCount: 59,
+        subject: 'KubeScale console telemetry & React / Go dashboard architecture',
+        body: 'Hi Tanya, I noticed your recent appointment leading engineering at KubeScale and the rapid development on your telemetry frontend package. As a developer passionate about developer tools and streaming UI metrics, I have built real-time WebSocket state handlers in React. I would love to connect and share thoughts on your upcoming console UI.',
+        highlightHook: 'telemetry frontend package & real-time WebSocket state',
+        wordCount: 61,
       },
       growth: {
-        subject: 'KubeScale Seed round & pre-vacancy engineering interest',
-        body: 'Hi Ankit, saw KubeScale’s recent momentum following your seed funding. Noticed your engineering leadership is scaling cloud console telemetry. As someone with hands-on React and Go experience who loves pre-public-launch engineering environments, I would value a short conversation to connect before public vacancies open.',
-        highlightHook: 'Seed momentum & pre-public console development',
-        wordCount: 49,
+        subject: 'Building KubeScale’s founding developer experience UI',
+        body: 'Hi Tanya, excited to see your move to KubeScale. Scaling an infrastructure tool requires developer tooling interfaces that rival Postman in polish. If you are starting to assemble your founding frontend squad before public listings open, I would appreciate the chance to share my recent developer portal project.',
+        highlightHook: 'founding frontend squad before public job listings',
+        wordCount: 52,
       },
       quick: {
-        subject: 'Quick note on KubeScale developer console telemetry',
-        body: 'Hi Ankit, congratulations on bringing on your new engineering lead. I’m an early-career developer specializing in modern React interfaces. I would love to share a few dashboard prototypes I built and learn about your roadmap for the KubeScale console.',
-        highlightHook: 'New engineering lead & React dashboard prototypes',
-        wordCount: 42,
+        subject: 'Frontend developer tools enthusiast — connecting with KubeScale',
+        body: 'Hi Tanya, saw KubeScale’s exciting infrastructure telemetry roadmap. I build robust React + TypeScript interfaces for complex developer consoles. Would you be open to a 5-minute chat about your engineering priorities?',
+        highlightHook: 'robust React + TypeScript developer consoles',
+        wordCount: 36,
       },
     },
   },
@@ -194,51 +194,56 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     stage: 'Series A ($6.2M)',
     location: 'Gurugram & Bengaluru',
     compensation: 'INR 10–15 LPA (Estimated)',
-    postedAgo: 'Detected 6 days ago',
-    tags: ['React', 'D3.js', 'TypeScript', 'Node.js', 'Fast Headcount'],
+    postedAgo: 'Early Signal • 1 week ago',
+    tags: ['React', 'D3.js', 'TypeScript', 'Node.js', 'Fintech'],
     matchScore: 89,
     matchBreakdown: {
-      stack: 90,
-      experience: 95,
-      location: 82,
+      stack: 86,
+      experience: 90,
+      location: 91,
     },
     contact: {
-      name: 'Megha Nair',
-      role: 'Senior Director of Engineering',
-      pastCompany: 'ex-Flipkart, IIIT-H',
-      avatarInitials: 'MN',
+      name: 'Aditya Verma',
+      role: 'Co-Founder & CTO',
+      pastCompany: 'ex-Razorpay Lead',
+      avatarInitials: 'AV',
     },
     evidenceHeadline: 'Headcount Velocity: +42% Engineering Growth',
     evidencePoints: [
       {
-        icon: 'growth',
+        icon: 'scale',
         text: 'Engineering team scaled from 14 to 28 engineers in the past 90 days.',
-        source: 'Quarterly Headcount Audit',
+        source: 'LinkedIn Talent Insights Telemetry',
       },
       {
-        icon: 'hiring',
-        text: 'Added 3 former senior data platform engineers from Walmart Tech.',
-        source: 'Verified Talent Inflow Feed',
+        icon: 'product',
+        text: 'Announced real-time ledger audit product release scheduled for Q2.',
+        source: 'Company Engineering Blog',
+      },
+      {
+        icon: 'ats',
+        text: 'Backend listings active on Lever; frontend roles typically lag by 2–3 weeks.',
+        source: 'Lever ATS Pattern Recognition',
       },
     ],
     outreachVariations: {
       technical: {
-        subject: 'Real-time telemetry frontend engineering at DataOrbit',
-        body: 'Hi Megha, noticed DataOrbit’s impressive headcount expansion over the past quarter and your focus on streaming metrics. I specialize in React, TypeScript, and high-frequency canvas/D3 visualizations. I would love to share a recent real-time telemetry dashboard I built and explore how my skills fit into your team’s expansion.',
-        highlightHook: '+42% headcount expansion & streaming canvas/D3 metrics',
-        wordCount: 52,
+        subject: 'Real-time ledger analytics & frontend visualization at DataOrbit',
+        body: 'Hi Aditya, I read your engineering blog post on real-time transaction processing. At my previous project, I implemented canvas-based rendering for high-frequency charts in React and D3.js. Knowing you are ramping up for the Q2 audit console, I would love to explore how my frontend background fits DataOrbit’s needs.',
+        highlightHook: 'canvas-based rendering for high-frequency charts',
+        wordCount: 56,
       },
       growth: {
-        subject: 'DataOrbit Series A headcount scaling & frontend engineering',
-        body: 'Hi Megha, congrats on scaling the engineering team past 25 members following your Series A. Having tracked DataOrbit’s transition toward enterprise visualization, I’d love to connect and share projects where I handled sub-second UI updates for streaming data.',
-        highlightHook: 'Series A scaling & sub-second streaming UI updates',
-        wordCount: 43,
+        subject: 'Supporting DataOrbit’s +42% engineering expansion with fast frontend velocity',
+        body: 'Hi Aditya, incredible growth at DataOrbit over the past quarter. Scaling to 28+ engineers brings big challenges in UI consistency and rapid feature delivery. I specialize in building reusable design systems and clean TypeScript foundations. Would love to introduce myself as you expand the team.',
+        highlightHook: '+42% growth & design system foundations',
+        wordCount: 50,
       },
       quick: {
-        subject: 'DataOrbit streaming visualization & frontend background',
-        body: 'Hi Megha, saw the team’s rapid expansion in Gurugram. As a frontend engineer with a focus on React, TypeScript, and interactive data visualization, I would appreciate connecting to learn more about your telemetry engineering roadmap.',
-        highlightHook: 'Gurugram expansion & interactive data visualization',
-        wordCount: 38,
+        subject: 'Data visualization engineer for DataOrbit’s Q2 launch',
+        body: 'Hi Aditya, saw your upcoming real-time analytics release. I build performant React + D3 visualization dashboards. Open to a brief note on how I could help accelerate your dashboard rollout?',
+        highlightHook: 'performant React + D3 visualization dashboards',
+        wordCount: 33,
       },
     },
   },
@@ -247,105 +252,271 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
     type: 'vacancy',
     title: 'SDE I – Frontend & Platform',
     company: 'Zendox Security',
-    stage: 'Seed ($1.8M)',
+    stage: 'Seed ($1.9M)',
     location: 'Remote (India)',
     compensation: 'INR 7–10 LPA + Equity',
-    postedAgo: 'Posted 18 hours ago',
-    tags: ['React', 'TypeScript', 'Node.js', 'Remote', '0–1 YOE'],
+    postedAgo: 'Posted 3 days ago',
+    tags: ['React', 'TypeScript', 'Node.js', 'Remote', 'Cybersecurity'],
     matchScore: 94,
     matchBreakdown: {
-      stack: 95,
-      experience: 100,
-      location: 100,
+      stack: 96,
+      experience: 98,
+      location: 88,
     },
     contact: {
-      name: 'Karan Dave',
-      role: 'Founding Tech Lead',
-      pastCompany: 'ex-Razorpay, DTU',
-      avatarInitials: 'KD',
+      name: 'Kavita Nair',
+      role: 'Staff Engineer & Hiring Lead',
+      pastCompany: 'ex-Cisco, BITS Pilani',
+      avatarInitials: 'KN',
     },
     evidenceHeadline: 'Verified Seed-Stage Vacancy (Active Interviews)',
     evidencePoints: [
       {
         icon: 'ats',
         text: 'Fresh public listing published directly on Lever ATS yesterday.',
-        source: 'Lever ATS Direct Feed',
+        source: 'Lever Careers API Feed',
       },
       {
-        icon: 'role',
-        text: 'Entry-level bracket confirmed for 0–2 YOE with focus on clean React code.',
-        source: 'Hiring Spec Sheet #Z-04',
+        icon: 'compliance',
+        text: 'SOC-2 Type II audit dashboard module currently in sprint review.',
+        source: 'Changelog Publication v1.4',
+      },
+      {
+        icon: 'culture',
+        text: 'Remote-first engineering team with async communication culture.',
+        source: 'Verified Employee Onboarding Guide',
       },
     ],
     outreachVariations: {
       technical: {
-        subject: 'SDE I Frontend opening at Zendox Security',
-        body: 'Hi Karan, saw the new SDE I opening for Zendox’s security platform published yesterday on Lever. I have been building type-safe frontend interfaces using React, TypeScript, and Tailwind CSS. I have attached my GitHub profile and would love to submit an early application for your founding team.',
-        highlightHook: 'SDE I opening & type-safe frontend with React + TS',
-        wordCount: 49,
+        subject: 'SDE I Frontend application & secure web interface experience',
+        body: 'Hi Kavita, I saw your fresh Lever opening for SDE I Frontend at Zendox. I specialize in clean TypeScript architecture, state sanitization, and responsive interfaces. Having built secure administrative dashboards, I am eager to contribute to Zendox’s compliance monitoring workflows.',
+        highlightHook: 'TypeScript architecture & secure admin dashboards',
+        wordCount: 47,
       },
       growth: {
-        subject: 'Founding SDE I interest & congratulations on Zendox Seed round',
-        body: 'Hi Karan, congratulations on Zendox’s seed round and your move to founding tech lead. As someone who thrives in early-stage teams with clean React and Node.js architectures, I would love to connect directly regarding your open SDE I role before public applications flood the portal.',
-        highlightHook: 'Seed round & founding React/Node.js architecture',
-        wordCount: 46,
+        subject: 'Joining Zendox Security as SDE I Frontend',
+        body: 'Hi Kavita, seeing Zendox expand its compliance security suite is inspiring. As an engineer with 0–2 YOE who thrives in remote async environments, I take pride in shipping tested, bulletproof UI code. I would love to submit my portfolio for the SDE I vacancy.',
+        highlightHook: 'remote async environments & tested UI code',
+        wordCount: 47,
       },
       quick: {
-        subject: 'Quick connect: Zendox Security SDE I Frontend role',
-        body: 'Hi Karan, noticed your newly published SDE I opening for Zendox. With strong React, TypeScript, and modern component design fundamentals, I’d welcome 10 minutes to discuss how I can contribute to your core security console.',
-        highlightHook: 'Lever SDE I opening & modern component design',
-        wordCount: 39,
+        subject: 'Quick application for SDE I Frontend (Zendox)',
+        body: 'Hi Kavita, I just applied to the SDE I Frontend listing on Lever. With deep React/TypeScript skills and immediate availability, I’d love to connect for a brief 5-minute chat.',
+        highlightHook: 'deep React/TypeScript skills & immediate availability',
+        wordCount: 30,
       },
     },
   },
 ];
 
-export const DashboardPreview: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'jobs' | 'signals'>('all');
-  const [selectedId, setSelectedId] = useState<string>('opp-1');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [activeFilterTag, setActiveFilterTag] = useState<string | null>(null);
-  const [savedIds, setSavedIds] = useState<string[]>(['opp-2']);
-  const [copiedDraft, setCopiedDraft] = useState<boolean>(false);
-  const [sidebarTab, setSidebarTab] = useState<'copilot' | 'evidence'>('copilot');
-  const [outreachTone, setOutreachTone] = useState<OutreachTone>('technical');
-  const [isRegenerating, setIsRegenerating] = useState<boolean>(false);
+interface SimStep {
+  id: number;
+  label: string;
+  detail: string;
+  targetId: string;
+  tab: 'all' | 'jobs' | 'signals';
+  filterTag: string | null;
+  outreachTone: OutreachTone;
+  sidebarTab: 'copilot' | 'evidence';
+  focusBadge: string;
+}
 
-  // Filter logic
+const SIMULATION_STEPS: SimStep[] = [
+  {
+    id: 0,
+    label: 'Filtering Bengaluru Hub',
+    detail: 'Shekhar filtered by Bengaluru (Indiranagar / Hybrid)',
+    targetId: 'opp-1',
+    tab: 'all',
+    filterTag: 'Bengaluru',
+    outreachTone: 'technical',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar filtered by Bengaluru',
+  },
+  {
+    id: 1,
+    label: 'Inspecting PayMesh Technologies',
+    detail: 'Shekhar selected PayMesh (96% Match • Series A)',
+    targetId: 'opp-1',
+    tab: 'all',
+    filterTag: 'Bengaluru',
+    outreachTone: 'technical',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar inspecting opportunity',
+  },
+  {
+    id: 2,
+    label: 'Testing AI Outreach Angle',
+    detail: 'Shekhar switched angle to 📈 Momentum (+28% Headcount)',
+    targetId: 'opp-1',
+    tab: 'all',
+    filterTag: 'Bengaluru',
+    outreachTone: 'growth',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar toggled AI Momentum angle',
+  },
+  {
+    id: 3,
+    label: 'Bookmarking Opportunity',
+    detail: 'Shekhar saved PayMesh to personal pipeline (Saved: 1)',
+    targetId: 'opp-1',
+    tab: 'all',
+    filterTag: null,
+    outreachTone: 'growth',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar bookmarked to pipeline',
+  },
+  {
+    id: 4,
+    label: 'Scanning Early Signals Stream',
+    detail: 'Shekhar switched to Early Signals (Pre-Vacancy Momentum)',
+    targetId: 'opp-2',
+    tab: 'signals',
+    filterTag: null,
+    outreachTone: 'technical',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar analyzing pre-vacancy signal',
+  },
+  {
+    id: 5,
+    label: 'Verifying Signal Audit & Telemetry',
+    detail: 'Shekhar auditing Ex-Postman VP & 31 GitHub commits',
+    targetId: 'opp-2',
+    tab: 'signals',
+    filterTag: null,
+    outreachTone: 'technical',
+    sidebarTab: 'evidence',
+    focusBadge: 'Shekhar auditing verified telemetry',
+  },
+  {
+    id: 6,
+    label: 'Drafting Outreach to Tanya Malhotra',
+    detail: 'AI generated tailored intro citing telemetry monorepo',
+    targetId: 'opp-2',
+    tab: 'signals',
+    filterTag: null,
+    outreachTone: 'quick',
+    sidebarTab: 'copilot',
+    focusBadge: 'AI Drafter generating message',
+  },
+  {
+    id: 7,
+    label: 'Filtering React 18 Remote Vacancies',
+    detail: 'Shekhar searching remote roles: Zendox Security (Lever ATS)',
+    targetId: 'opp-4',
+    tab: 'all',
+    filterTag: 'React',
+    outreachTone: 'technical',
+    sidebarTab: 'copilot',
+    focusBadge: 'Shekhar inspecting 94% remote match',
+  },
+];
+
+export const DashboardPreview: React.FC = () => {
+  // Interactive State
+  const [selectedId, setSelectedId] = useState<string>('opp-1');
+  const [activeTab, setActiveTab] = useState<'all' | 'jobs' | 'signals'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeFilterTag, setActiveFilterTag] = useState<string | null>(null);
+  const [outreachTone, setOutreachTone] = useState<OutreachTone>('technical');
+  const [sidebarTab, setSidebarTab] = useState<'copilot' | 'evidence'>('copilot');
+  const [savedIds, setSavedIds] = useState<string[]>(['opp-1']);
+  const [copiedDraft, setCopiedDraft] = useState(false);
+  const [isRegenerating, setIsRegenerating] = useState(false);
+
+  // Live Simulation / Motion Effect State
+  const [isLiveSimulating, setIsLiveSimulating] = useState(true);
+  const [simStepIndex, setSimStepIndex] = useState(0);
+  const [manualPauseNotice, setManualPauseNotice] = useState(false);
+  const autoResumeTimeoutRef = useRef<number | null>(null);
+
+  // Cycle through live simulation steps automatically
+  useEffect(() => {
+    if (!isLiveSimulating) return;
+
+    const interval = window.setInterval(() => {
+      setSimStepIndex((prev) => {
+        const next = (prev + 1) % SIMULATION_STEPS.length;
+        const step = SIMULATION_STEPS[next];
+
+        setSelectedId(step.targetId);
+        setActiveTab(step.tab);
+        setActiveFilterTag(step.filterTag);
+        setOutreachTone(step.outreachTone);
+        setSidebarTab(step.sidebarTab);
+
+        if (step.id === 3) {
+          setSavedIds((prevSaved) =>
+            prevSaved.includes('opp-1') ? prevSaved : [...prevSaved, 'opp-1']
+          );
+        }
+
+        return next;
+      });
+    }, 4200);
+
+    return () => window.clearInterval(interval);
+  }, [isLiveSimulating]);
+
+  // Handle user manual interaction: politely pauses simulation so user has full control
+  const handleUserInteraction = () => {
+    if (isLiveSimulating) {
+      setIsLiveSimulating(false);
+      setManualPauseNotice(true);
+
+      if (autoResumeTimeoutRef.current) {
+        window.clearTimeout(autoResumeTimeoutRef.current);
+      }
+
+      // Automatically offer to resume after 25s of inactivity
+      autoResumeTimeoutRef.current = window.setTimeout(() => {
+        setManualPauseNotice(false);
+      }, 8000);
+    }
+  };
+
+  const toggleSimulation = () => {
+    setIsLiveSimulating((prev) => !prev);
+    setManualPauseNotice(false);
+  };
+
+  // Filter pipeline
   const filteredList = useMemo(() => {
     return OPPORTUNITIES_DATA.filter((item) => {
-      // Tab filter
       if (activeTab === 'jobs' && item.type !== 'vacancy') return false;
       if (activeTab === 'signals' && item.type !== 'signal') return false;
 
-      // Saved only filter
-      if (activeFilterTag === 'saved' && !savedIds.includes(item.id)) return false;
-
-      // Tag filter
+      if (activeFilterTag === 'saved' && !savedIds.includes(item.id)) {
+        return false;
+      }
       if (activeFilterTag && activeFilterTag !== 'saved') {
-        const matchesTag =
-          item.tags.some((t) => t.toLowerCase().includes(activeFilterTag.toLowerCase())) ||
-          item.location.toLowerCase().includes(activeFilterTag.toLowerCase()) ||
-          item.stage.toLowerCase().includes(activeFilterTag.toLowerCase());
-        if (!matchesTag) return false;
+        const matchesTag = item.tags.some((t) =>
+          t.toLowerCase().includes(activeFilterTag.toLowerCase())
+        );
+        const matchesLoc = item.location
+          .toLowerCase()
+          .includes(activeFilterTag.toLowerCase());
+        const matchesStage = item.stage
+          .toLowerCase()
+          .includes(activeFilterTag.toLowerCase());
+        if (!matchesTag && !matchesLoc && !matchesStage) return false;
       }
 
-      // Search query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const matchesQuery =
-          item.company.toLowerCase().includes(q) ||
+        const matchesText =
           item.title.toLowerCase().includes(q) ||
-          item.tags.some((t) => t.toLowerCase().includes(q)) ||
-          item.location.toLowerCase().includes(q);
-        if (!matchesQuery) return false;
+          item.company.toLowerCase().includes(q) ||
+          item.location.toLowerCase().includes(q) ||
+          item.tags.some((t) => t.toLowerCase().includes(q));
+        if (!matchesText) return false;
       }
 
       return true;
     });
   }, [activeTab, activeFilterTag, searchQuery, savedIds]);
 
-  // Selected item reference
   const selectedItem = useMemo(() => {
     return (
       OPPORTUNITIES_DATA.find((item) => item.id === selectedId) ||
@@ -358,12 +529,14 @@ export const DashboardPreview: React.FC = () => {
 
   const toggleSave = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    handleUserInteraction();
     setSavedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
   const handleCopy = () => {
+    handleUserInteraction();
     if (!selectedItem) return;
     const fullMessage = `Subject: ${activeVariation.subject}\n\n${activeVariation.body}`;
     navigator.clipboard?.writeText(fullMessage);
@@ -372,6 +545,7 @@ export const DashboardPreview: React.FC = () => {
   };
 
   const handleToneChange = (tone: OutreachTone) => {
+    handleUserInteraction();
     setIsRegenerating(true);
     setOutreachTone(tone);
     setTimeout(() => setIsRegenerating(false), 250);
@@ -384,13 +558,15 @@ export const DashboardPreview: React.FC = () => {
     { label: 'React 18', value: 'React' },
   ];
 
+  const currentStep = SIMULATION_STEPS[simStepIndex];
+
   return (
     <div className="w-full rounded-2xl border border-brand-border bg-white shadow-2xl shadow-black/8 overflow-hidden text-left font-sans text-brand-text">
       {/* =========================================================================
           1. APPLICATION CHROME / WINDOW HEADER (MAC SAAS STYLE)
       ========================================================================== */}
       <div className="bg-[#171B35] text-white px-4 py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
-        {/* Left: Window Controls & Workspace Context */}
+        {/* Left: Window Controls & User Profile Context */}
         <div className="flex items-center space-x-3">
           <div className="flex space-x-1.5 items-center">
             <div className="h-2.5 w-2.5 rounded-full bg-red-400/90 hover:opacity-100 cursor-pointer" />
@@ -400,51 +576,110 @@ export const DashboardPreview: React.FC = () => {
 
           <div className="h-4 w-[1px] bg-white/20 hidden sm:block" />
 
-          {/* User Profile Badge */}
+          {/* User Profile Badge (Shekhar Thakur) */}
           <div className="flex items-center space-x-2">
-            <div className="h-5 w-5 rounded-full bg-gradient-to-br from-[#EA5A18] to-[#F47A38] text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
-              ST
+            <div className="relative">
+              <div className="h-6 w-6 rounded-full bg-gradient-to-br from-[#EA5A18] to-[#FF8E43] text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
+                ST
+              </div>
+              <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 border border-[#171B35]"></span>
+              </span>
             </div>
-            <span className="text-xs font-semibold text-gray-200">
-              Shekhar Thakur
-            </span>
-            <span className="text-gray-400 text-xs hidden sm:inline">•</span>
-            <span className="text-xs text-gray-400 hidden sm:inline font-mono">
-              Software Engineer / SDE (0–2 YOE)
-            </span>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-gray-100">
+                  Shekhar Thakur
+                </span>
+                <span className="text-[10px] bg-white/10 text-emerald-300 px-1.5 py-0.2 rounded font-mono font-medium hidden xs:inline">
+                  Active Now
+                </span>
+              </div>
+              <span className="text-[11px] text-gray-400 hidden sm:inline font-mono">
+                Software Engineer / SDE (0–2 YOE)
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Right: Live Feed Indicator, Saved Count & AI Status */}
-        <div className="flex items-center space-x-2.5 text-xs">
-          <div className="flex items-center space-x-1.5 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-gray-300 text-[11px] font-medium hidden sm:inline">
-              Live Stream Active (14)
+        {/* Center/Right: Live Motion / Auto-Simulation Status */}
+        <div className="flex items-center space-x-2 text-xs">
+          {/* Live Action Ticker Bar */}
+          <div className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full border border-white/10 transition-colors">
+            <span className="relative flex h-2 w-2 shrink-0">
+              {isLiveSimulating ? (
+                <>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </>
+              ) : (
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+              )}
             </span>
+
+            <div className="flex items-center gap-1.5 text-[11px] font-mono">
+              <span className="font-bold text-emerald-400 hidden sm:inline">
+                {isLiveSimulating ? 'LIVE DEMO:' : 'PAUSED:'}
+              </span>
+              <span className="text-gray-200 truncate max-w-[170px] sm:max-w-[260px] md:max-w-xs">
+                {isLiveSimulating ? currentStep.detail : 'Interactive mode active'}
+              </span>
+            </div>
+
+            {/* Play/Pause Motion Toggle */}
+            <button
+              type="button"
+              onClick={toggleSimulation}
+              className="ml-1 p-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors"
+              title={isLiveSimulating ? 'Pause automated demo' : 'Resume live demo'}
+            >
+              {isLiveSimulating ? (
+                <Pause className="h-3 w-3 text-amber-300" />
+              ) : (
+                <Play className="h-3 w-3 text-emerald-300 fill-emerald-300" />
+              )}
+            </button>
           </div>
 
           {/* Saved Items Counter Button */}
           <button
             type="button"
-            onClick={() => setActiveFilterTag(activeFilterTag === 'saved' ? null : 'saved')}
-            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border transition-all text-[11px] font-medium ${
+            onClick={() => {
+              handleUserInteraction();
+              setActiveFilterTag(activeFilterTag === 'saved' ? null : 'saved');
+            }}
+            className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border transition-all text-[11px] font-medium ${
               activeFilterTag === 'saved'
                 ? 'bg-[#F47A38] text-white border-[#F47A38]'
                 : 'bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border-white/10'
             }`}
           >
             <Bookmark className={`h-3 w-3 ${savedIds.length > 0 ? 'text-amber-300 fill-amber-300' : ''}`} />
-            <span>Saved ({savedIds.length})</span>
+            <span className="whitespace-nowrap">Saved ({savedIds.length})</span>
           </button>
-
-          {/* AI Engine Status Pill */}
-          <span className="inline-flex items-center gap-1 bg-[#222744] text-[#F47A38] text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border border-[#F47A38]/30 shadow-xs hidden md:inline-flex">
-            <Sparkles className="h-2.5 w-2.5" />
-            AI Match Engine v2.4
-          </span>
         </div>
       </div>
+
+      {/* Optional Interactive Notice Bar when User Pauses Simulation */}
+      {manualPauseNotice && (
+        <div className="bg-[#FFF8F3] border-b border-[#F47A38]/30 px-4 py-1.5 flex items-center justify-between text-xs text-[#EA5A18] animate-fadeIn">
+          <div className="flex items-center gap-1.5">
+            <Radio className="h-3.5 w-3.5 text-[#F47A38] animate-pulse" />
+            <span>
+              <strong>You have manual control.</strong> Click cards or switches to explore freely.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={toggleSimulation}
+            className="text-[11px] font-bold text-[#EA5A18] hover:underline flex items-center gap-1"
+          >
+            <span>Resume live Shekhar demo</span>
+            <Play className="h-2.5 w-2.5 fill-current" />
+          </button>
+        </div>
+      )}
 
       {/* =========================================================================
           2. COMMAND BAR & DYNAMIC FILTERS
@@ -457,7 +692,10 @@ export const DashboardPreview: React.FC = () => {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                handleUserInteraction();
+                setSearchQuery(e.target.value);
+              }}
               placeholder="Search startup, stack (React, Go), or Bengaluru..."
               className="w-full pl-9 pr-14 py-1.5 text-xs bg-white border border-brand-border rounded-lg text-brand-midnight placeholder:text-brand-text-muted focus:outline-none focus:border-[#F47A38] focus:ring-1 focus:ring-[#F47A38] shadow-subtle font-sans"
             />
@@ -468,7 +706,10 @@ export const DashboardPreview: React.FC = () => {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  handleUserInteraction();
+                  setSearchQuery('');
+                }}
                 className="absolute right-9 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
               >
                 ×
@@ -480,8 +721,11 @@ export const DashboardPreview: React.FC = () => {
           <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-brand-border text-xs self-start md:self-auto shadow-subtle">
             <button
               type="button"
-              onClick={() => setActiveTab('all')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              onClick={() => {
+                handleUserInteraction();
+                setActiveTab('all');
+              }}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
                 activeTab === 'all'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
                   : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
@@ -491,8 +735,11 @@ export const DashboardPreview: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('jobs')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              onClick={() => {
+                handleUserInteraction();
+                setActiveTab('jobs');
+              }}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
                 activeTab === 'jobs'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
                   : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
@@ -502,8 +749,11 @@ export const DashboardPreview: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab('signals')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+              onClick={() => {
+                handleUserInteraction();
+                setActiveTab('signals');
+              }}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap ${
                 activeTab === 'signals'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
                   : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
@@ -526,10 +776,13 @@ export const DashboardPreview: React.FC = () => {
               <button
                 key={opt.label}
                 type="button"
-                onClick={() => setActiveFilterTag(isSelected ? null : opt.value)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
+                onClick={() => {
+                  handleUserInteraction();
+                  setActiveFilterTag(isSelected ? null : opt.value);
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all whitespace-nowrap ${
                   isSelected
-                    ? 'bg-[#171B35] text-white border-[#171B35] shadow-xs'
+                    ? 'bg-[#171B35] text-white border-[#171B35] shadow-xs ring-1 ring-[#F47A38]/50'
                     : 'bg-white text-brand-text-muted border-brand-border hover:border-gray-400 hover:text-brand-midnight'
                 }`}
               >
@@ -542,159 +795,180 @@ export const DashboardPreview: React.FC = () => {
           {activeFilterTag && (
             <button
               type="button"
-              onClick={() => setActiveFilterTag(null)}
-              className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1"
+              onClick={() => {
+                handleUserInteraction();
+                setActiveFilterTag(null);
+              }}
+              className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1 whitespace-nowrap"
             >
               Clear filters
             </button>
           )}
 
-          <span className="hidden sm:inline text-gray-400 ml-auto text-[11px]">
-            Click any opportunity to inspect live AI outreach &amp; signals
-          </span>
+          <div className="ml-auto text-[11px] font-mono text-brand-text-muted hidden md:flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>Updated 4 mins ago via Greenhouse/Lever feed</span>
+          </div>
         </div>
       </div>
 
       {/* =========================================================================
-          3. MAIN CONTENT: 2-COLUMN SPLIT (STREAM + AI COPILOT DRAWER)
+          3. MAIN TWO-COLUMN WORKSPACE: OPPORTUNITY STREAM + AI INSPECTOR
       ========================================================================== */}
-      <div className="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start bg-white">
-        {/* LEFT COLUMN: Opportunity Stream List (7 cols) */}
+      <div className="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT COLUMN: Opportunity Feed Cards (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between text-xs text-brand-text-muted pb-1 px-1">
-            <span>
-              Showing <strong className="text-brand-midnight">{filteredList.length}</strong> matching opportunities
+            <span className="font-semibold text-brand-midnight">
+              Showing {filteredList.length} matching opportunities
             </span>
-            <span className="font-mono text-[11px]">Sorted by: Relevance ▼</span>
+            <span className="text-[11px] font-mono">
+              Sorted by: Relevance ▼
+            </span>
           </div>
 
           {filteredList.length === 0 ? (
-            <div className="p-8 text-center bg-[#F8F7F3] rounded-xl border border-brand-border text-brand-text-muted text-xs space-y-2">
-              <p className="font-semibold text-brand-midnight">No opportunities matching your active filter.</p>
+            <div className="p-8 text-center rounded-xl border border-dashed border-brand-border bg-[#F8F7F3] space-y-2">
+              <p className="text-xs font-semibold text-brand-midnight">
+                No matching opportunities found
+              </p>
+              <p className="text-[11px] text-brand-text-muted">
+                Try clearing your search query or selecting &quot;All Stream&quot;.
+              </p>
               <button
                 type="button"
                 onClick={() => {
-                  setActiveTab('all');
-                  setActiveFilterTag(null);
+                  handleUserInteraction();
                   setSearchQuery('');
+                  setActiveFilterTag(null);
+                  setActiveTab('all');
                 }}
-                className="text-xs text-[#F47A38] font-bold hover:underline"
+                className="text-xs font-bold text-[#F47A38] hover:underline pt-1"
               >
-                Reset all filters
+                Reset All Filters
               </button>
             </div>
           ) : (
             filteredList.map((opp) => {
               const isSelected = selectedItem.id === opp.id;
-              const isVacancy = opp.type === 'vacancy';
               const isSaved = savedIds.includes(opp.id);
 
               return (
                 <div
                   key={opp.id}
-                  onClick={() => setSelectedId(opp.id)}
-                  className={`rounded-xl border p-4 sm:p-4.5 cursor-pointer transition-all duration-200 relative text-left ${
+                  onClick={() => {
+                    handleUserInteraction();
+                    setSelectedId(opp.id);
+                  }}
+                  className={`group relative rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'border-l-4 border-l-[#F47A38] bg-white shadow-md ring-1 ring-[#F47A38]/30 border-brand-border'
-                      : 'border-l-4 border-l-transparent border-brand-border bg-white hover:border-gray-300 hover:shadow-subtle'
+                      ? 'border-l-4 border-l-[#F47A38] bg-white ring-1 ring-[#F47A38]/30 shadow-md'
+                      : 'border-brand-border bg-white hover:border-gray-300 hover:shadow-subtle'
                   }`}
                 >
-                  {/* Top Row: Icon, Title, Badge, Save Button */}
+                  {/* Floating Live Motion Focus Pill if Shekhar is currently acting on this card */}
+                  {isLiveSimulating && isSelected && (
+                    <div className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-[#171B35] text-white text-[10px] font-mono font-bold shadow-md border border-white/20 flex items-center gap-1.5 animate-bounce z-10 select-none">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>{currentStep.focusBadge}</span>
+                    </div>
+                  )}
+
+                  {/* Header Row: Company Icon, Title & Bookmark */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start space-x-3">
-                      {/* Logo Icon */}
                       <div
-                        className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 border shadow-xs ${
-                          isVacancy
-                            ? 'bg-[#171B35] text-white border-transparent'
-                            : 'bg-gradient-to-br from-[#EA5A18] to-[#F47A38] text-white border-transparent'
+                        className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                          opp.type === 'vacancy'
+                            ? 'bg-[#171B35] text-white'
+                            : 'bg-gradient-to-br from-[#EA5A18] to-[#FF8E43] text-white'
                         }`}
                       >
-                        {isVacancy ? (
-                          <Building2 className="h-4 w-4 text-white" />
-                        ) : (
-                          <Zap className="h-4 w-4 text-white" />
-                        )}
+                        <Building2 className="h-4 w-4" />
                       </div>
 
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h4 className="text-sm font-bold text-brand-midnight font-heading">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h4 className="text-sm font-bold text-brand-midnight group-hover:text-[#EA5A18] transition-colors font-heading">
                             {opp.title}
                           </h4>
-                          {/* Classification Badge */}
-                          {isVacancy ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-brand-success border border-emerald-200">
+
+                          {opp.type === 'vacancy' ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                               <CheckCircle2 className="h-2.5 w-2.5" />
                               Confirmed Vacancy
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full text-[10px] font-semibold bg-[#FDF2EC] text-[#EA5A18] border border-[#F47A38]/30">
                               <Sparkles className="h-2.5 w-2.5" />
                               Pre-Vacancy Signal
                             </span>
                           )}
                         </div>
 
-                        {/* Company & Location Metadata */}
-                        <p className="text-xs text-brand-text-muted mt-0.5">
-                          <strong className="text-brand-midnight font-medium">{opp.company}</strong> • {opp.stage} • {opp.location}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-brand-text-muted mt-0.5">
+                          <span className="font-semibold text-brand-midnight">
+                            {opp.company}
+                          </span>
+                          <span>•</span>
+                          <span>{opp.stage}</span>
+                          <span>•</span>
+                          <span>{opp.location}</span>
+                        </div>
                       </div>
                     </div>
 
-                    {/* Bookmark Save Action */}
+                    {/* Bookmark Toggle */}
                     <button
                       type="button"
                       onClick={(e) => toggleSave(opp.id, e)}
-                      className={`p-1.5 rounded-lg border transition-all ${
+                      className={`p-1.5 rounded-lg border transition-colors shrink-0 ${
                         isSaved
                           ? 'bg-[#FDF2EC] border-[#F47A38]/40 text-[#F47A38]'
-                          : 'bg-white border-brand-border text-gray-400 hover:text-brand-midnight'
+                          : 'border-brand-border text-gray-400 hover:text-brand-midnight hover:bg-[#F8F7F3]'
                       }`}
                       title={isSaved ? 'Remove from saved' : 'Save opportunity'}
-                      aria-label="Save opportunity"
                     >
                       <Bookmark className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
                     </button>
                   </div>
 
-                  {/* Signal or Job Highlight Preview */}
+                  {/* Evidence / Signal Callout Strip */}
                   <div
-                    className={`mt-3 p-2.5 rounded-lg border text-xs leading-relaxed ${
-                      isVacancy
-                        ? 'bg-[#F8F7F3] border-brand-border text-brand-midnight'
-                        : 'bg-[#FDF2EC]/40 border-[#F47A38]/20 text-[#171B35]'
+                    className={`mt-3 p-2.5 rounded-lg border text-xs flex items-start space-x-2 ${
+                      opp.type === 'vacancy'
+                        ? 'bg-emerald-50/60 border-emerald-100 text-emerald-950'
+                        : 'bg-amber-50/70 border-amber-100 text-amber-950'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 font-semibold text-[11px] mb-0.5">
-                      {isVacancy ? (
-                        <FileText className="h-3 w-3 text-emerald-600" />
-                      ) : (
-                        <GitCommit className="h-3 w-3 text-[#F47A38]" />
-                      )}
-                      <span>{opp.evidenceHeadline}</span>
+                    <span className="text-xs shrink-0 mt-0.5">
+                      {opp.type === 'vacancy' ? '📄' : '⚡'}
+                    </span>
+                    <div className="space-y-0.5">
+                      <p className="font-semibold text-[11px] leading-tight">
+                        {opp.evidenceHeadline}
+                      </p>
+                      <p className="text-[11px] text-gray-600 leading-snug">
+                        {opp.evidencePoints[0].text}
+                      </p>
                     </div>
-                    <p className="text-[11px] text-brand-text-muted">
-                      {opp.evidencePoints[0].text}
-                    </p>
                   </div>
 
-                  {/* Tags and Compensation Footer */}
-                  <div className="mt-3 pt-2.5 border-t border-brand-border-light flex flex-wrap items-center justify-between gap-2 text-xs">
+                  {/* Card Footer: Skills & Match Badge */}
+                  <div className="mt-3 pt-2.5 border-t border-brand-border/60 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1">
-                      {opp.tags.slice(0, 4).map((tag) => (
+                      {opp.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] bg-[#F8F7F3] px-2 py-0.5 rounded border border-brand-border text-brand-midnight font-medium"
+                          className="px-2 py-0.5 rounded bg-[#F8F7F3] text-gray-600 text-[10px] font-mono border border-brand-border/70"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    <div className="flex items-center space-x-2">
-                      <span className="text-[11px] font-mono font-bold text-brand-midnight bg-white px-2 py-0.5 rounded border border-brand-border">
+                    <div className="flex items-center space-x-2 shrink-0">
+                      <span className="text-xs font-semibold text-brand-midnight">
                         {opp.compensation}
                       </span>
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -712,38 +986,48 @@ export const DashboardPreview: React.FC = () => {
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-4">
           {/* Main Inspection Drawer Card */}
           <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 shadow-card text-left space-y-4">
-            {/* Drawer Tab Switcher: Copilot vs Evidence */}
-            <div className="flex items-center justify-between pb-3 border-b border-brand-border">
-              <div className="flex items-center space-x-1 bg-[#F8F7F3] p-1 rounded-xl border border-brand-border text-xs">
+            {/* Drawer Tab Switcher: Copilot vs Evidence with FIXED ALIGNMENT */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 pb-3 border-b border-brand-border">
+              <div className="inline-flex items-center p-1 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs">
                 <button
                   type="button"
-                  onClick={() => setSidebarTab('copilot')}
-                  className={`px-3 py-1 rounded-lg font-semibold transition-all text-xs flex items-center gap-1.5 ${
+                  onClick={() => {
+                    handleUserInteraction();
+                    setSidebarTab('copilot');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all text-xs inline-flex items-center gap-1.5 whitespace-nowrap ${
                     sidebarTab === 'copilot'
-                      ? 'bg-[#171B35] text-white shadow-sm'
+                      ? 'bg-[#171B35] text-white shadow-xs'
                       : 'text-brand-text-muted hover:text-brand-midnight'
                   }`}
                 >
-                  <Sparkles className="h-3 w-3 text-[#F47A38]" />
-                  <span>AI Outreach Drafter</span>
+                  <Sparkles className="h-3 w-3 text-[#F47A38] shrink-0" />
+                  <span className="whitespace-nowrap">AI Outreach Drafter</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSidebarTab('evidence')}
-                  className={`px-3 py-1 rounded-lg font-semibold transition-all text-xs flex items-center gap-1.5 ${
+                  onClick={() => {
+                    handleUserInteraction();
+                    setSidebarTab('evidence');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all text-xs inline-flex items-center gap-1.5 whitespace-nowrap ${
                     sidebarTab === 'evidence'
-                      ? 'bg-[#171B35] text-white shadow-sm'
+                      ? 'bg-[#171B35] text-white shadow-xs'
                       : 'text-brand-text-muted hover:text-brand-midnight'
                   }`}
                 >
-                  <Layers className="h-3 w-3" />
-                  <span>Signal Audit ({selectedItem.evidencePoints.length})</span>
+                  <Layers className="h-3 w-3 shrink-0" />
+                  <span className="whitespace-nowrap">
+                    Signal Audit ({selectedItem.evidencePoints.length})
+                  </span>
                 </button>
               </div>
 
-              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                {selectedItem.matchScore}% Fit
-              </span>
+              {/* Match Fit Pill - Fixed with whitespace-nowrap and shrink-0 */}
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 whitespace-nowrap">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span className="whitespace-nowrap">{selectedItem.matchScore}% Fit</span>
+              </div>
             </div>
 
             {/* TAB CONTENT A: OUTREACH COPILOT */}
@@ -760,11 +1044,11 @@ export const DashboardPreview: React.FC = () => {
                         <h5 className="text-xs font-bold text-brand-midnight">
                           {selectedItem.contact.name}
                         </h5>
-                        <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-semibold">
+                        <span className="text-[10px] text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-semibold whitespace-nowrap">
                           Target Lead
                         </span>
                       </div>
-                      <p className="text-[11px] text-brand-text-muted">
+                      <p className="text-[11px] text-brand-text-muted truncate">
                         {selectedItem.contact.role} • {selectedItem.contact.pastCompany}
                       </p>
                     </div>
@@ -772,7 +1056,7 @@ export const DashboardPreview: React.FC = () => {
 
                   <a
                     href="#founding-50"
-                    className="p-1.5 rounded-lg text-brand-text-muted hover:text-brand-midnight border border-brand-border hover:bg-white transition-colors"
+                    className="p-1.5 rounded-lg text-brand-text-muted hover:text-brand-midnight border border-brand-border hover:bg-white transition-colors shrink-0"
                     title="View verified contact profile"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -799,35 +1083,35 @@ export const DashboardPreview: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleToneChange('technical')}
-                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                      className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap ${
                         outreachTone === 'technical'
                           ? 'bg-white text-brand-midnight shadow-xs font-bold'
                           : 'text-brand-text-muted hover:text-brand-midnight'
                       }`}
                     >
-                      ⚡ Technical
+                      <span>⚡ Technical</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleToneChange('growth')}
-                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                      className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap ${
                         outreachTone === 'growth'
                           ? 'bg-white text-brand-midnight shadow-xs font-bold'
                           : 'text-brand-text-muted hover:text-brand-midnight'
                       }`}
                     >
-                      📈 Momentum
+                      <span>📈 Momentum</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleToneChange('quick')}
-                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                      className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap ${
                         outreachTone === 'quick'
                           ? 'bg-white text-brand-midnight shadow-xs font-bold'
                           : 'text-brand-text-muted hover:text-brand-midnight'
                       }`}
                     >
-                      ⏱️ Quick
+                      <span>⏱️ Quick</span>
                     </button>
                   </div>
                 </div>
@@ -1002,21 +1286,24 @@ export const DashboardPreview: React.FC = () => {
       </div>
 
       {/* =========================================================================
-          4. BOTTOM STATUS BAR & DATA INTEGRITY COMMITMENT
+          4. BOTTOM TELEMETRY FOOTER & ASSURANCE
       ========================================================================== */}
-      <div className="px-4 sm:px-5 py-2.5 bg-[#F8F7F3] border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-brand-text-muted gap-2 sm:gap-4">
-        <div className="flex items-center space-x-2 min-w-0">
+      <div className="bg-[#F8F7F3] border-t border-brand-border px-4 py-2.5 flex flex-wrap items-center justify-between text-[11px] text-brand-text-muted gap-2">
+        <div className="flex items-center space-x-2">
           <ShieldCheck className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
-          <span className="truncate sm:overflow-visible">
-            <strong className="text-brand-midnight font-semibold">Opportunity Integrity:</strong> Confirmed vacancies are verified via ATS feeds; hiring signals represent observable activity.
+          <span>
+            <strong className="text-brand-midnight">Opportunity Integrity:</strong> Confirmed vacancies are verified via ATS feeds; hiring signals represent observable activity.
           </span>
         </div>
-        <div className="text-brand-midnight font-medium shrink-0 whitespace-nowrap text-[11px] flex items-center gap-2 self-start sm:self-auto font-mono">
-          <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Sync: 24ms</span>
-          <span className="text-gray-300">•</span>
+        <div className="flex items-center space-x-3 text-[10px] font-mono text-gray-400">
           <span>Zero scraping of confidential records</span>
-          <span className="text-gray-300">•</span>
+          <span>•</span>
           <span>India first</span>
+          <span>•</span>
+          <span className="text-emerald-600 font-semibold flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Sync: 24ms
+          </span>
         </div>
       </div>
     </div>
