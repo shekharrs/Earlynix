@@ -44,6 +44,8 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
+    watch,
+    setValue,
   } = useForm<WaitlistInput>({
     resolver: zodResolver(waitlistSchema),
     defaultValues: {
@@ -54,6 +56,9 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
       hp_field: '',
     },
   });
+
+  const currentExperience = watch('experience');
+  const currentPreferredRole = watch('preferredRole');
 
   const onSubmit = async (data: WaitlistInput) => {
     setServerError(null);
@@ -170,6 +175,10 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
             placeholderOption="Select experience"
             options={expSelectOptions}
             error={errors.experience?.message}
+            value={currentExperience || ''}
+            onValueChange={(val) =>
+              setValue('experience', (val || undefined) as any, { shouldValidate: true })
+            }
             {...register('experience')}
           />
 
@@ -178,6 +187,10 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
             placeholderOption="Select role"
             options={roleSelectOptions}
             error={errors.preferredRole?.message}
+            value={currentPreferredRole || ''}
+            onValueChange={(val) =>
+              setValue('preferredRole', (val || undefined) as any, { shouldValidate: true })
+            }
             {...register('preferredRole')}
           />
         </div>
@@ -199,11 +212,12 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         </div>
 
         {/* Privacy Note */}
-        <div className="flex items-center justify-center gap-1.5 pt-2 text-center text-xs text-brand-text-muted">
-          <Shield className="h-3.5 w-3.5 text-brand-text-muted shrink-0" />
-          <span>
-            By joining, you agree to receive beta updates. We won&apos;t sell your personal information.
-          </span>
+        <div className="pt-2 text-center">
+          <p className="text-xs text-brand-text-muted leading-relaxed [text-wrap:balance] max-w-sm mx-auto">
+            <Shield className="inline-block h-3.5 w-3.5 text-brand-text-muted mr-1.5 -mt-0.5 align-middle shrink-0" />
+            <span>By joining, you agree to receive beta updates.</span>{' '}
+            <span className="inline-block">We won&apos;t sell your personal information.</span>
+          </p>
         </div>
       </form>
     </div>
