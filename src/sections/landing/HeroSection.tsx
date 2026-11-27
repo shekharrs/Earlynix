@@ -116,22 +116,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               <button
                 type="button"
                 onClick={scrollToDashboard}
-                className="hidden md:flex absolute -right-28 lg:-right-36 top-1/2 -translate-y-1/4 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
+                className="hidden md:block absolute -right-24 lg:-right-32 top-1/2 -translate-y-1/3 group cursor-pointer select-none z-20 focus:outline-none"
                 aria-label="Scroll down to live dashboard preview"
               >
-                {/* Micro Label / Pill */}
-                <span className="mb-1 text-[11px] font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-[#F47A38]/30 shadow-xs flex items-center gap-1 whitespace-nowrap rotate-2 group-hover:scale-105 group-hover:border-[#EA5A18] transition-all">
-                  <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
-                  <span>See live engine</span>
-                </span>
-
-                {/* Curved Arrow SVG with Tangent-Aligned Downward Head */}
+                {/* Curved Arrow SVG with Symmetrical Tangent-Aligned Spearhead */}
                 <svg
                   width="110"
-                  height="115"
-                  viewBox="0 0 110 115"
+                  height="125"
+                  viewBox="0 0 110 125"
                   fill="none"
-                  className="text-[#F47A38] drop-shadow-[0_2px_6px_rgba(244,122,56,0.28)] transition-transform duration-200 group-hover:translate-y-1"
+                  className="text-[#F47A38] drop-shadow-[0_2px_8px_rgba(244,122,56,0.28)] transition-transform duration-200 group-hover:translate-y-1"
                 >
                   <defs>
                     <linearGradient id="hero-arrow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -141,23 +135,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
                     </linearGradient>
                   </defs>
 
-                  {/* Start Point Micro Dot */}
-                  <circle cx="12" cy="12" r="3" fill="url(#hero-arrow-grad)" />
-
                   {/* Main Sweeping Downward Curve */}
                   <path
-                    d="M 12 12 C 55 8, 90 28, 84 62 C 78 88, 52 94, 45 114"
+                    d="M 10 14 C 54 8, 92 28, 86 64 C 80 92, 54 102, 42 118"
                     stroke="url(#hero-arrow-grad)"
-                    strokeWidth="2.5"
+                    strokeWidth="2.8"
                     strokeLinecap="round"
                     fill="none"
                   />
 
-                  {/* Downward Tangent-Aligned Arrowhead */}
+                  {/* Symmetrical Tangent-Aligned Precision Spearhead */}
                   <path
-                    d="M 37 102 L 45 114 L 55 104"
+                    d="M 45.2 102.9 L 42 118 L 55.6 110.7"
                     stroke="url(#hero-arrow-grad)"
-                    strokeWidth="2.5"
+                    strokeWidth="2.8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     fill="none"
