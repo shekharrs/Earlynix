@@ -331,7 +331,7 @@ export const DashboardPreview: React.FC = () => {
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
             <span className="text-xs text-gray-400 hidden sm:inline font-mono">
-              Frontend / SDE (0–2 YOE)
+              Software Engineer / SDE (0–2 YOE)
             </span>
           </div>
         </div>
