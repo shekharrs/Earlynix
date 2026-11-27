@@ -264,7 +264,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           <div className="text-center mb-3.5">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/90 backdrop-blur-sm px-3.5 py-1 rounded-full border border-brand-border shadow-subtle">
               <Sparkles className="h-3 w-3 text-brand-tangerine" />
-              Live Interactive Discovery Preview
+              Interactive Product Preview
             </span>
           </div>
 
