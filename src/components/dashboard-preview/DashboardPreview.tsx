@@ -14,9 +14,19 @@ import {
   SlidersHorizontal,
   ExternalLink,
   Layers,
-  Send,
   FileText,
+  RefreshCw,
+  Cpu,
 } from 'lucide-react';
+
+export type OutreachTone = 'technical' | 'growth' | 'quick';
+
+export interface OutreachVariation {
+  subject: string;
+  body: string;
+  highlightHook: string;
+  wordCount: number;
+}
 
 export interface OpportunityItem {
   id: string;
@@ -46,10 +56,10 @@ export interface OpportunityItem {
     text: string;
     source: string;
   }>;
-  outreach: {
-    subject: string;
-    body: string;
-    highlightHook: string;
+  outreachVariations: {
+    technical: OutreachVariation;
+    growth: OutreachVariation;
+    quick: OutreachVariation;
   };
 }
 
@@ -94,10 +104,25 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
         source: 'Public Engineering Blog & Releases',
       },
     ],
-    outreach: {
-      subject: 'Frontend role at PayMesh & merchant onboarding API experience',
-      body: 'Hi Rahul, I noticed PayMesh recently opened the Frontend Engineer role for your Indiranagar team following your merchant API rollout. I recently built an open-source checkout engine in React 18 and TypeScript featuring optimistic UI updates. Would love to share the repository and explore how I could contribute to your core merchant dashboard.',
-      highlightHook: 'merchant API rollout & React 18 checkout engine',
+    outreachVariations: {
+      technical: {
+        subject: 'Frontend role at PayMesh & merchant onboarding API experience',
+        body: 'Hi Rahul, I noticed PayMesh recently opened the Frontend Engineer role for your Indiranagar team following your merchant API rollout. I recently built an open-source checkout engine in React 18 and TypeScript featuring optimistic UI updates. Would love to share the repository and explore how I could contribute to your core merchant dashboard.',
+        highlightHook: 'merchant API rollout & React 18 checkout engine',
+        wordCount: 62,
+      },
+      growth: {
+        subject: 'Congratulations on Series A & scaling PayMesh merchant frontend',
+        body: 'Hi Rahul, congrats on closing PayMesh’s Series A and bringing on the new merchant partnerships. With your team scaling Next.js App Router across high-concurrency checkout flows, I built an open telemetry console with similar performance constraints. Would welcome 10 minutes to discuss how my front-end background aligns with your hiring goals.',
+        highlightHook: 'Series A close & Next.js App Router migration',
+        wordCount: 58,
+      },
+      quick: {
+        subject: 'Quick connect regarding PayMesh Indiranagar frontend role',
+        body: 'Hi Rahul, hope you’re having a great week. I saw PayMesh’s verified frontend opening on Greenhouse. With hands-on experience building production React and TypeScript dashboards, I would love to share my portfolio and see if my background matches what your engineering team needs.',
+        highlightHook: 'Greenhouse opening & React/TS dashboard portfolio',
+        wordCount: 46,
+      },
     },
   },
   {
@@ -140,10 +165,25 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
         source: 'Earlynix Signal Prediction Engine',
       },
     ],
-    outreach: {
-      subject: 'KubeScale developer console UI & congratulations on seed round',
-      body: 'Hi Ankit, congratulations on your recent seed funding and bringing on your new engineering lead. I saw your team’s public commits moving toward a standalone web console in React and TypeScript. As an early-career developer specializing in high-throughput dashboard interfaces, I would love to connect and share relevant projects before your formal hiring sprint opens.',
-      highlightHook: 'recent seed funding & telemetry web console in React',
+    outreachVariations: {
+      technical: {
+        subject: 'KubeScale developer console UI & congratulations on seed round',
+        body: 'Hi Ankit, congratulations on your recent seed funding and bringing on your new engineering lead. I saw your team’s public commits moving toward a standalone web console in React and TypeScript. As an early-career developer specializing in high-throughput dashboard interfaces, I would love to connect and share relevant projects before your formal hiring sprint opens.',
+        highlightHook: 'recent seed funding & telemetry web console in React',
+        wordCount: 59,
+      },
+      growth: {
+        subject: 'KubeScale Seed round & pre-vacancy engineering interest',
+        body: 'Hi Ankit, saw KubeScale’s recent momentum following your seed funding. Noticed your engineering leadership is scaling cloud console telemetry. As someone with hands-on React and Go experience who loves pre-public-launch engineering environments, I would value a short conversation to connect before public vacancies open.',
+        highlightHook: 'Seed momentum & pre-public console development',
+        wordCount: 49,
+      },
+      quick: {
+        subject: 'Quick note on KubeScale developer console telemetry',
+        body: 'Hi Ankit, congratulations on bringing on your new engineering lead. I’m an early-career developer specializing in modern React interfaces. I would love to share a few dashboard prototypes I built and learn about your roadmap for the KubeScale console.',
+        highlightHook: 'New engineering lead & React dashboard prototypes',
+        wordCount: 42,
+      },
     },
   },
   {
@@ -178,24 +218,34 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
       {
         icon: 'hiring',
         text: 'Added 3 former senior data platform engineers from Walmart Tech.',
-        source: 'Engineering Mobility Graph',
-      },
-      {
-        icon: 'stack',
-        text: 'Heavy adoption of D3.js and streaming canvas rendering in web portals.',
-        source: 'Developer Documentation Changelog',
+        source: 'Verified Talent Inflow Feed',
       },
     ],
-    outreach: {
-      subject: 'DataOrbit engineering expansion & telemetry visualization UI',
-      body: 'Hi Megha, I have been following DataOrbit’s rapid engineering expansion this quarter. I recently engineered a real-time data visualizer using React and D3.js handling streaming websocket data without frame drops. I would love to connect and learn what telemetry visualization challenges your front-end team is tackling right now.',
-      highlightHook: 'rapid engineering expansion & real-time streaming visualizer',
+    outreachVariations: {
+      technical: {
+        subject: 'Real-time telemetry frontend engineering at DataOrbit',
+        body: 'Hi Megha, noticed DataOrbit’s impressive headcount expansion over the past quarter and your focus on streaming metrics. I specialize in React, TypeScript, and high-frequency canvas/D3 visualizations. I would love to share a recent real-time telemetry dashboard I built and explore how my skills fit into your team’s expansion.',
+        highlightHook: '+42% headcount expansion & streaming canvas/D3 metrics',
+        wordCount: 52,
+      },
+      growth: {
+        subject: 'DataOrbit Series A headcount scaling & frontend engineering',
+        body: 'Hi Megha, congrats on scaling the engineering team past 25 members following your Series A. Having tracked DataOrbit’s transition toward enterprise visualization, I’d love to connect and share projects where I handled sub-second UI updates for streaming data.',
+        highlightHook: 'Series A scaling & sub-second streaming UI updates',
+        wordCount: 43,
+      },
+      quick: {
+        subject: 'DataOrbit streaming visualization & frontend background',
+        body: 'Hi Megha, saw the team’s rapid expansion in Gurugram. As a frontend engineer with a focus on React, TypeScript, and interactive data visualization, I would appreciate connecting to learn more about your telemetry engineering roadmap.',
+        highlightHook: 'Gurugram expansion & interactive data visualization',
+        wordCount: 38,
+      },
     },
   },
   {
     id: 'opp-4',
     type: 'vacancy',
-    title: 'SDE I — Frontend & Platform',
+    title: 'SDE I – Frontend & Platform',
     company: 'Zendox Security',
     stage: 'Seed ($1.8M)',
     location: 'Remote (India)',
@@ -227,10 +277,25 @@ const OPPORTUNITIES_DATA: OpportunityItem[] = [
         source: 'Hiring Spec Sheet #Z-04',
       },
     ],
-    outreach: {
-      subject: 'SDE I Frontend opening at Zendox Security',
-      body: 'Hi Karan, saw the new SDE I opening for Zendox’s security platform published yesterday. I have been building type-safe frontend interfaces using React, TypeScript, and Tailwind CSS. I have attached my GitHub profile and would love to submit an early application for your founding team.',
-      highlightHook: 'SDE I opening & type-safe frontend with React + TS',
+    outreachVariations: {
+      technical: {
+        subject: 'SDE I Frontend opening at Zendox Security',
+        body: 'Hi Karan, saw the new SDE I opening for Zendox’s security platform published yesterday on Lever. I have been building type-safe frontend interfaces using React, TypeScript, and Tailwind CSS. I have attached my GitHub profile and would love to submit an early application for your founding team.',
+        highlightHook: 'SDE I opening & type-safe frontend with React + TS',
+        wordCount: 49,
+      },
+      growth: {
+        subject: 'Founding SDE I interest & congratulations on Zendox Seed round',
+        body: 'Hi Karan, congratulations on Zendox’s seed round and your move to founding tech lead. As someone who thrives in early-stage teams with clean React and Node.js architectures, I would love to connect directly regarding your open SDE I role before public applications flood the portal.',
+        highlightHook: 'Seed round & founding React/Node.js architecture',
+        wordCount: 46,
+      },
+      quick: {
+        subject: 'Quick connect: Zendox Security SDE I Frontend role',
+        body: 'Hi Karan, noticed your newly published SDE I opening for Zendox. With strong React, TypeScript, and modern component design fundamentals, I’d welcome 10 minutes to discuss how I can contribute to your core security console.',
+        highlightHook: 'Lever SDE I opening & modern component design',
+        wordCount: 39,
+      },
     },
   },
 ];
@@ -243,6 +308,8 @@ export const DashboardPreview: React.FC = () => {
   const [savedIds, setSavedIds] = useState<string[]>(['opp-2']);
   const [copiedDraft, setCopiedDraft] = useState<boolean>(false);
   const [sidebarTab, setSidebarTab] = useState<'copilot' | 'evidence'>('copilot');
+  const [outreachTone, setOutreachTone] = useState<OutreachTone>('technical');
+  const [isRegenerating, setIsRegenerating] = useState<boolean>(false);
 
   // Filter logic
   const filteredList = useMemo(() => {
@@ -251,8 +318,11 @@ export const DashboardPreview: React.FC = () => {
       if (activeTab === 'jobs' && item.type !== 'vacancy') return false;
       if (activeTab === 'signals' && item.type !== 'signal') return false;
 
+      // Saved only filter
+      if (activeFilterTag === 'saved' && !savedIds.includes(item.id)) return false;
+
       // Tag filter
-      if (activeFilterTag) {
+      if (activeFilterTag && activeFilterTag !== 'saved') {
         const matchesTag =
           item.tags.some((t) => t.toLowerCase().includes(activeFilterTag.toLowerCase())) ||
           item.location.toLowerCase().includes(activeFilterTag.toLowerCase()) ||
@@ -273,7 +343,7 @@ export const DashboardPreview: React.FC = () => {
 
       return true;
     });
-  }, [activeTab, activeFilterTag, searchQuery]);
+  }, [activeTab, activeFilterTag, searchQuery, savedIds]);
 
   // Selected item reference
   const selectedItem = useMemo(() => {
@@ -284,6 +354,8 @@ export const DashboardPreview: React.FC = () => {
     );
   }, [selectedId, filteredList]);
 
+  const activeVariation = selectedItem.outreachVariations[outreachTone];
+
   const toggleSave = (id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     setSavedIds((prev) =>
@@ -293,10 +365,16 @@ export const DashboardPreview: React.FC = () => {
 
   const handleCopy = () => {
     if (!selectedItem) return;
-    const fullMessage = `Subject: ${selectedItem.outreach.subject}\n\n${selectedItem.outreach.body}`;
+    const fullMessage = `Subject: ${activeVariation.subject}\n\n${activeVariation.body}`;
     navigator.clipboard?.writeText(fullMessage);
     setCopiedDraft(true);
     setTimeout(() => setCopiedDraft(false), 2000);
+  };
+
+  const handleToneChange = (tone: OutreachTone) => {
+    setIsRegenerating(true);
+    setOutreachTone(tone);
+    setTimeout(() => setIsRegenerating(false), 250);
   };
 
   const quickFilterOptions = [
@@ -307,26 +385,27 @@ export const DashboardPreview: React.FC = () => {
   ];
 
   return (
-    <div className="w-full rounded-2xl border border-brand-border bg-white shadow-card-hover overflow-hidden text-left font-sans text-brand-text">
+    <div className="w-full rounded-2xl border border-brand-border bg-white shadow-2xl shadow-black/8 overflow-hidden text-left font-sans text-brand-text">
       {/* =========================================================================
-          1. APPLICATION CHROME / WINDOW HEADER
+          1. APPLICATION CHROME / WINDOW HEADER (MAC SAAS STYLE)
       ========================================================================== */}
       <div className="bg-[#171B35] text-white px-4 py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
         {/* Left: Window Controls & Workspace Context */}
         <div className="flex items-center space-x-3">
           <div className="flex space-x-1.5 items-center">
-            <div className="h-2.5 w-2.5 rounded-full bg-red-400/90" />
-            <div className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
-            <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
+            <div className="h-2.5 w-2.5 rounded-full bg-red-400/90 hover:opacity-100 cursor-pointer" />
+            <div className="h-2.5 w-2.5 rounded-full bg-amber-400/90 hover:opacity-100 cursor-pointer" />
+            <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/90 hover:opacity-100 cursor-pointer" />
           </div>
 
           <div className="h-4 w-[1px] bg-white/20 hidden sm:block" />
 
+          {/* User Profile Badge */}
           <div className="flex items-center space-x-2">
-            <div className="h-5 w-5 rounded-full bg-[#F47A38] text-white flex items-center justify-center font-bold text-[10px]">
+            <div className="h-5 w-5 rounded-full bg-gradient-to-br from-[#EA5A18] to-[#F47A38] text-white flex items-center justify-center font-bold text-[10px] shadow-xs">
               ST
             </div>
-            <span className="text-xs font-medium text-gray-200">
+            <span className="text-xs font-semibold text-gray-200">
               Shekhar Thakur
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
@@ -336,26 +415,33 @@ export const DashboardPreview: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Live Feed Indicator & Saved Count */}
-        <div className="flex items-center space-x-3 text-xs">
+        {/* Right: Live Feed Indicator, Saved Count & AI Status */}
+        <div className="flex items-center space-x-2.5 text-xs">
           <div className="flex items-center space-x-1.5 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-gray-300 text-[11px] font-medium hidden sm:inline">
-              Live Stream Active
+              Live Stream Active (14)
             </span>
           </div>
 
+          {/* Saved Items Counter Button */}
           <button
             type="button"
             onClick={() => setActiveFilterTag(activeFilterTag === 'saved' ? null : 'saved')}
-            className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-2 py-1 rounded border border-white/10 text-[11px]"
+            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border transition-all text-[11px] font-medium ${
+              activeFilterTag === 'saved'
+                ? 'bg-[#F47A38] text-white border-[#F47A38]'
+                : 'bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border-white/10'
+            }`}
           >
-            <Bookmark className={`h-3 w-3 ${savedIds.length > 0 ? 'text-[#F47A38] fill-[#F47A38]' : ''}`} />
+            <Bookmark className={`h-3 w-3 ${savedIds.length > 0 ? 'text-amber-300 fill-amber-300' : ''}`} />
             <span>Saved ({savedIds.length})</span>
           </button>
 
-          <span className="bg-[#222744] text-[#F47A38] text-[10px] font-semibold px-2 py-0.5 rounded border border-[#F47A38]/30 hidden md:inline">
-            Interactive SaaS Engine
+          {/* AI Engine Status Pill */}
+          <span className="inline-flex items-center gap-1 bg-[#222744] text-[#F47A38] text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full border border-[#F47A38]/30 shadow-xs hidden md:inline-flex">
+            <Sparkles className="h-2.5 w-2.5" />
+            AI Match Engine v2.4
           </span>
         </div>
       </div>
@@ -363,7 +449,7 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           2. COMMAND BAR & DYNAMIC FILTERS
       ========================================================================== */}
-      <div className="p-3 sm:p-4 border-b border-brand-border bg-brand-ivory/60 space-y-3">
+      <div className="p-3 sm:p-4 border-b border-brand-border bg-[#F8F7F3] space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Interactive Search Bar */}
           <div className="relative flex-1 max-w-md">
@@ -373,13 +459,17 @@ export const DashboardPreview: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search startup, stack (React, Go), or Bengaluru..."
-              className="w-full pl-9 pr-8 py-1.5 text-xs bg-white border border-brand-border rounded-lg text-brand-midnight placeholder:text-brand-text-muted focus:outline-none focus:border-[#F47A38] focus:ring-1 focus:ring-[#F47A38] shadow-subtle"
+              className="w-full pl-9 pr-14 py-1.5 text-xs bg-white border border-brand-border rounded-lg text-brand-midnight placeholder:text-brand-text-muted focus:outline-none focus:border-[#F47A38] focus:ring-1 focus:ring-[#F47A38] shadow-subtle font-sans"
             />
+            {/* Quick ⌘K indicator */}
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none">
+              <kbd className="text-[10px] font-mono text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-200">⌘K</kbd>
+            </div>
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
+                className="absolute right-9 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
               >
                 ×
               </button>
@@ -387,34 +477,37 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {/* Classification Switcher Tabs */}
-          <div className="flex items-center space-x-1 bg-white p-1 rounded-lg border border-brand-border text-xs self-start md:self-auto shadow-subtle">
+          <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-brand-border text-xs self-start md:self-auto shadow-subtle">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all duration-150 ${activeTab === 'all'
-                ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
-                }`}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+                activeTab === 'all'
+                  ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
+                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+              }`}
             >
               All Stream (14)
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('jobs')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all duration-150 ${activeTab === 'jobs'
-                ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
-                }`}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+                activeTab === 'jobs'
+                  ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
+                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+              }`}
             >
               Confirmed Jobs (6)
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('signals')}
-              className={`px-3 py-1 rounded-md text-xs font-semibold transition-all duration-150 ${activeTab === 'signals'
-                ? 'bg-[#171B35] text-white shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
-                }`}
+              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all duration-150 ${
+                activeTab === 'signals'
+                  ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
+                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+              }`}
             >
               Early Signals (8)
             </button>
@@ -425,7 +518,7 @@ export const DashboardPreview: React.FC = () => {
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-brand-text-muted">
           <span className="flex items-center gap-1 text-[11px] font-semibold text-brand-midnight mr-1">
             <SlidersHorizontal className="h-3 w-3" />
-            Quick Tags:
+            Filters:
           </span>
           {quickFilterOptions.map((opt) => {
             const isSelected = activeFilterTag === opt.value;
@@ -434,123 +527,131 @@ export const DashboardPreview: React.FC = () => {
                 key={opt.label}
                 type="button"
                 onClick={() => setActiveFilterTag(isSelected ? null : opt.value)}
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border transition-all ${isSelected
-                  ? 'bg-[#171B35] text-white border-[#171B35]'
-                  : 'bg-white text-brand-text-muted border-brand-border hover:border-gray-400 hover:text-brand-midnight'
-                  }`}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
+                  isSelected
+                    ? 'bg-[#171B35] text-white border-[#171B35] shadow-xs'
+                    : 'bg-white text-brand-text-muted border-brand-border hover:border-gray-400 hover:text-brand-midnight'
+                }`}
               >
-                {opt.label}
+                <span>{opt.label}</span>
                 {isSelected && <span className="ml-1 text-[10px]">✕</span>}
               </button>
             );
           })}
 
-          {(activeFilterTag || searchQuery) && (
+          {activeFilterTag && (
             <button
               type="button"
-              onClick={() => {
-                setActiveFilterTag(null);
-                setSearchQuery('');
-              }}
+              onClick={() => setActiveFilterTag(null)}
               className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1"
             >
               Clear filters
             </button>
           )}
 
-          <span className="ml-auto text-[11px] text-brand-text-muted hidden sm:inline font-mono">
-            Click any opportunity to inspect deep signals
+          <span className="hidden sm:inline text-gray-400 ml-auto text-[11px]">
+            Click any opportunity to inspect live AI outreach &amp; signals
           </span>
         </div>
       </div>
 
       {/* =========================================================================
-          3. MAIN WORKSPACE: TWO-COLUMN INTERACTIVE SPLIT
+          3. MAIN CONTENT: 2-COLUMN SPLIT (STREAM + AI COPILOT DRAWER)
       ========================================================================== */}
-      <div className="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN: Opportunity Feed List (7 cols) */}
+      <div className="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start bg-white">
+        {/* LEFT COLUMN: Opportunity Stream List (7 cols) */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="flex items-center justify-between text-xs text-brand-text-muted px-1">
+          <div className="flex items-center justify-between text-xs text-brand-text-muted pb-1 px-1">
             <span>
-              Showing <strong>{filteredList.length}</strong> matching opportunities
+              Showing <strong className="text-brand-midnight">{filteredList.length}</strong> matching opportunities
             </span>
-            <span className="font-mono text-[11px] text-gray-500">
-              Sorted by: Relevance ▼
-            </span>
+            <span className="font-mono text-[11px]">Sorted by: Relevance ▼</span>
           </div>
 
           {filteredList.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-brand-border p-8 text-center text-xs text-brand-text-muted bg-brand-ivory/30">
-              No matching opportunities found. Try clearing your search or filter tags.
+            <div className="p-8 text-center bg-[#F8F7F3] rounded-xl border border-brand-border text-brand-text-muted text-xs space-y-2">
+              <p className="font-semibold text-brand-midnight">No opportunities matching your active filter.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('all');
+                  setActiveFilterTag(null);
+                  setSearchQuery('');
+                }}
+                className="text-xs text-[#F47A38] font-bold hover:underline"
+              >
+                Reset all filters
+              </button>
             </div>
           ) : (
             filteredList.map((opp) => {
               const isSelected = selectedItem.id === opp.id;
-              const isSaved = savedIds.includes(opp.id);
               const isVacancy = opp.type === 'vacancy';
+              const isSaved = savedIds.includes(opp.id);
 
               return (
                 <div
                   key={opp.id}
                   onClick={() => setSelectedId(opp.id)}
-                  className={`rounded-xl border p-4 sm:p-4.5 cursor-pointer transition-all duration-150 relative ${isSelected
-                    ? 'border-[#F47A38] bg-white ring-2 ring-[#F47A38]/20 shadow-card'
-                    : 'border-brand-border bg-white hover:border-gray-400 hover:bg-brand-ivory/20 shadow-subtle'
-                    }`}
+                  className={`rounded-xl border p-4 sm:p-4.5 cursor-pointer transition-all duration-200 relative text-left ${
+                    isSelected
+                      ? 'border-l-4 border-l-[#F47A38] bg-white shadow-md ring-1 ring-[#F47A38]/30 border-brand-border'
+                      : 'border-l-4 border-l-transparent border-brand-border bg-white hover:border-gray-300 hover:shadow-subtle'
+                  }`}
                 >
-                  {/* Top Header: Company, Classification Badge & Save Button */}
-                  <div className="flex items-start justify-between gap-2">
+                  {/* Top Row: Icon, Title, Badge, Save Button */}
+                  <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start space-x-3">
-                      {/* Icon Container */}
+                      {/* Logo Icon */}
                       <div
-                        className={`h-9 w-9 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 shadow-subtle ${isVacancy
-                          ? 'bg-[#222744] text-white'
-                          : 'bg-[#F47A38] text-white'
-                          }`}
+                        className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 border shadow-xs ${
+                          isVacancy
+                            ? 'bg-[#171B35] text-white border-transparent'
+                            : 'bg-gradient-to-br from-[#EA5A18] to-[#F47A38] text-white border-transparent'
+                        }`}
                       >
                         {isVacancy ? (
-                          <Building2 className="h-4.5 w-4.5 text-[#F47A38]" />
+                          <Building2 className="h-4 w-4 text-white" />
                         ) : (
-                          <Zap className="h-4.5 w-4.5" />
+                          <Zap className="h-4 w-4 text-white" />
                         )}
                       </div>
 
-                      {/* Title & Company */}
                       <div>
-                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                          <h4 className="font-bold text-brand-midnight text-sm sm:text-base leading-snug">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="text-sm font-bold text-brand-midnight font-heading">
                             {opp.title}
                           </h4>
+                          {/* Classification Badge */}
                           {isVacancy ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <CheckCircle2 className="h-3 w-3" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-brand-success border border-emerald-200">
+                              <CheckCircle2 className="h-2.5 w-2.5" />
                               Confirmed Vacancy
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30">
-                              <Zap className="h-3 w-3" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30">
+                              <Sparkles className="h-2.5 w-2.5" />
                               Pre-Vacancy Signal
                             </span>
                           )}
                         </div>
 
+                        {/* Company & Location Metadata */}
                         <p className="text-xs text-brand-text-muted mt-0.5">
-                          <strong className="text-brand-midnight font-semibold">
-                            {opp.company}
-                          </strong>{' '}
-                          • {opp.stage} • {opp.location}
+                          <strong className="text-brand-midnight font-medium">{opp.company}</strong> • {opp.stage} • {opp.location}
                         </p>
                       </div>
                     </div>
 
-                    {/* Bookmark Action */}
+                    {/* Bookmark Save Action */}
                     <button
                       type="button"
                       onClick={(e) => toggleSave(opp.id, e)}
-                      className={`p-1.5 rounded-lg border transition-colors ${isSaved
-                        ? 'bg-[#FDF2EC] border-[#F47A38]/40 text-[#F47A38]'
-                        : 'bg-white border-brand-border text-gray-400 hover:text-brand-midnight'
-                        }`}
+                      className={`p-1.5 rounded-lg border transition-all ${
+                        isSaved
+                          ? 'bg-[#FDF2EC] border-[#F47A38]/40 text-[#F47A38]'
+                          : 'bg-white border-brand-border text-gray-400 hover:text-brand-midnight'
+                      }`}
                       title={isSaved ? 'Remove from saved' : 'Save opportunity'}
                       aria-label="Save opportunity"
                     >
@@ -560,10 +661,11 @@ export const DashboardPreview: React.FC = () => {
 
                   {/* Signal or Job Highlight Preview */}
                   <div
-                    className={`mt-3 p-2.5 rounded-lg border text-xs leading-relaxed ${isVacancy
-                      ? 'bg-brand-ivory/50 border-brand-border-light text-brand-midnight'
-                      : 'bg-[#FDF2EC]/40 border-[#F47A38]/20 text-[#171B35]'
-                      }`}
+                    className={`mt-3 p-2.5 rounded-lg border text-xs leading-relaxed ${
+                      isVacancy
+                        ? 'bg-[#F8F7F3] border-brand-border text-brand-midnight'
+                        : 'bg-[#FDF2EC]/40 border-[#F47A38]/20 text-[#171B35]'
+                    }`}
                   >
                     <div className="flex items-center gap-1.5 font-semibold text-[11px] mb-0.5">
                       {isVacancy ? (
@@ -584,7 +686,7 @@ export const DashboardPreview: React.FC = () => {
                       {opp.tags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] bg-brand-ivory px-2 py-0.5 rounded border border-brand-border text-brand-midnight font-medium"
+                          className="text-[10px] bg-[#F8F7F3] px-2 py-0.5 rounded border border-brand-border text-brand-midnight font-medium"
                         >
                           {tag}
                         </span>
@@ -606,31 +708,33 @@ export const DashboardPreview: React.FC = () => {
           )}
         </div>
 
-        {/* RIGHT COLUMN: Interactive Copilot & Deep Signal Inspector (5 cols) */}
+        {/* RIGHT COLUMN: AI Copilot & Deep Signal Inspector (5 cols) */}
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-4">
           {/* Main Inspection Drawer Card */}
           <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 shadow-card text-left space-y-4">
             {/* Drawer Tab Switcher: Copilot vs Evidence */}
             <div className="flex items-center justify-between pb-3 border-b border-brand-border">
-              <div className="flex items-center space-x-1 bg-brand-ivory p-0.5 rounded-lg border border-brand-border text-xs">
+              <div className="flex items-center space-x-1 bg-[#F8F7F3] p-1 rounded-xl border border-brand-border text-xs">
                 <button
                   type="button"
                   onClick={() => setSidebarTab('copilot')}
-                  className={`px-3 py-1 rounded-md font-semibold transition-all text-xs flex items-center gap-1 ${sidebarTab === 'copilot'
-                    ? 'bg-[#171B35] text-white shadow-sm'
-                    : 'text-brand-text-muted hover:text-brand-midnight'
-                    }`}
+                  className={`px-3 py-1 rounded-lg font-semibold transition-all text-xs flex items-center gap-1.5 ${
+                    sidebarTab === 'copilot'
+                      ? 'bg-[#171B35] text-white shadow-sm'
+                      : 'text-brand-text-muted hover:text-brand-midnight'
+                  }`}
                 >
-                  <Send className="h-3 w-3" />
-                  <span>Outreach Drafter</span>
+                  <Sparkles className="h-3 w-3 text-[#F47A38]" />
+                  <span>AI Outreach Drafter</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setSidebarTab('evidence')}
-                  className={`px-3 py-1 rounded-md font-semibold transition-all text-xs flex items-center gap-1 ${sidebarTab === 'evidence'
-                    ? 'bg-[#171B35] text-white shadow-sm'
-                    : 'text-brand-text-muted hover:text-brand-midnight'
-                    }`}
+                  className={`px-3 py-1 rounded-lg font-semibold transition-all text-xs flex items-center gap-1.5 ${
+                    sidebarTab === 'evidence'
+                      ? 'bg-[#171B35] text-white shadow-sm'
+                      : 'text-brand-text-muted hover:text-brand-midnight'
+                  }`}
                 >
                   <Layers className="h-3 w-3" />
                   <span>Signal Audit ({selectedItem.evidencePoints.length})</span>
@@ -646,9 +750,9 @@ export const DashboardPreview: React.FC = () => {
             {sidebarTab === 'copilot' && (
               <div className="space-y-3.5 animate-fadeIn">
                 {/* Contact Chip */}
-                <div className="rounded-lg bg-brand-ivory p-3 border border-brand-border flex items-center justify-between">
+                <div className="rounded-xl bg-[#F8F7F3] p-3 border border-brand-border flex items-center justify-between">
                   <div className="flex items-center space-x-2.5">
-                    <div className="h-8 w-8 rounded-full bg-[#171B35] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="h-8 w-8 rounded-full bg-[#171B35] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                       {selectedItem.contact.avatarInitials}
                     </div>
                     <div>
@@ -668,11 +772,64 @@ export const DashboardPreview: React.FC = () => {
 
                   <a
                     href="#founding-50"
-                    className="p-1.5 rounded text-brand-text-muted hover:text-brand-midnight border border-brand-border hover:bg-white"
+                    className="p-1.5 rounded-lg text-brand-text-muted hover:text-brand-midnight border border-brand-border hover:bg-white transition-colors"
                     title="View verified contact profile"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
+                </div>
+
+                {/* AI Prompt Angle / Tone Switcher */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted font-bold flex items-center gap-1">
+                      <Cpu className="h-3 w-3 text-[#F47A38]" />
+                      AI Outreach Angle:
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => handleToneChange(outreachTone)}
+                      className="text-[10px] text-[#F47A38] font-bold hover:underline flex items-center gap-1"
+                    >
+                      <RefreshCw className={`h-2.5 w-2.5 ${isRegenerating ? 'animate-spin' : ''}`} />
+                      Regenerate
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1 bg-[#F8F7F3] p-1 rounded-xl border border-brand-border text-[11px] font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => handleToneChange('technical')}
+                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                        outreachTone === 'technical'
+                          ? 'bg-white text-brand-midnight shadow-xs font-bold'
+                          : 'text-brand-text-muted hover:text-brand-midnight'
+                      }`}
+                    >
+                      ⚡ Technical
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToneChange('growth')}
+                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                        outreachTone === 'growth'
+                          ? 'bg-white text-brand-midnight shadow-xs font-bold'
+                          : 'text-brand-text-muted hover:text-brand-midnight'
+                      }`}
+                    >
+                      📈 Momentum
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToneChange('quick')}
+                      className={`py-1 px-1.5 rounded-lg transition-all ${
+                        outreachTone === 'quick'
+                          ? 'bg-white text-brand-midnight shadow-xs font-bold'
+                          : 'text-brand-text-muted hover:text-brand-midnight'
+                      }`}
+                    >
+                      ⏱️ Quick
+                    </button>
+                  </div>
                 </div>
 
                 {/* Subject Line Field */}
@@ -680,8 +837,8 @@ export const DashboardPreview: React.FC = () => {
                   <label className="block text-[10px] font-mono uppercase tracking-wider text-brand-text-muted mb-1">
                     Generated Subject Line
                   </label>
-                  <div className="p-2 rounded bg-brand-ivory/60 border border-brand-border text-xs font-medium text-brand-midnight">
-                    {selectedItem.outreach.subject}
+                  <div className="p-2.5 rounded-lg bg-[#F8F7F3] border border-brand-border text-xs font-medium text-brand-midnight transition-all">
+                    {activeVariation.subject}
                   </div>
                 </div>
 
@@ -692,21 +849,25 @@ export const DashboardPreview: React.FC = () => {
                       Tailored Cold Message
                     </label>
                     <span className="text-[10px] text-brand-text-muted font-mono">
-                      ~65 words • High Response Rate
+                      ~{activeVariation.wordCount} words • High Response Angle
                     </span>
                   </div>
-                  <div className="p-3 rounded-lg bg-white border border-brand-border text-xs text-brand-text leading-relaxed font-sans shadow-subtle">
-                    {selectedItem.outreach.body}
+                  <div
+                    className={`p-3.5 rounded-xl bg-white border border-brand-border text-xs text-brand-text leading-relaxed font-sans shadow-subtle transition-opacity duration-200 ${
+                      isRegenerating ? 'opacity-40' : 'opacity-100'
+                    }`}
+                  >
+                    {activeVariation.body}
                   </div>
                 </div>
 
                 {/* Highlighted Signal Hook Explanation */}
-                <div className="rounded bg-[#FDF2EC] p-2.5 border border-[#F47A38]/30 text-[11px] text-brand-midnight flex items-start gap-2">
+                <div className="rounded-xl bg-[#FDF2EC] p-3 border border-[#F47A38]/30 text-[11px] text-brand-midnight flex items-start gap-2">
                   <Sparkles className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
                   <span>
                     <strong>Context Hook:</strong> Personalized around{' '}
                     <span className="font-semibold text-[#F47A38]">
-                      &quot;{selectedItem.outreach.highlightHook}&quot;
+                      &quot;{activeVariation.highlightHook}&quot;
                     </span>
                     .
                   </span>
@@ -717,16 +878,16 @@ export const DashboardPreview: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="flex-1 py-2 px-3 rounded-lg bg-[#171B35] hover:bg-[#222744] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] hover:brightness-105 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md shadow-[#F47A38]/20"
                   >
                     {copiedDraft ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        <Check className="h-3.5 w-3.5 text-white" />
                         <span>Copied to Clipboard!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-3.5 w-3.5 text-white" />
                         <span>Copy Message</span>
                       </>
                     )}
@@ -734,7 +895,7 @@ export const DashboardPreview: React.FC = () => {
 
                   <a
                     href="#founding-50"
-                    className="py-2 px-3 rounded-lg bg-white border border-brand-border hover:bg-brand-ivory text-brand-midnight text-xs font-medium flex items-center gap-1"
+                    className="py-2.5 px-4 rounded-xl bg-white border border-brand-border hover:bg-[#F8F7F3] text-brand-midnight text-xs font-semibold flex items-center gap-1 transition-colors"
                   >
                     <span>Connect</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-gray-500" />
@@ -755,7 +916,7 @@ export const DashboardPreview: React.FC = () => {
                   {selectedItem.evidencePoints.map((pt, i) => (
                     <div
                       key={i}
-                      className="p-3 rounded-lg bg-brand-ivory/50 border border-brand-border text-xs space-y-1"
+                      className="p-3 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] font-bold text-brand-midnight uppercase">
@@ -780,17 +941,17 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {/* Real-time Match Factor Breakdown */}
-          <div className="rounded-xl border border-brand-border bg-brand-ivory p-4 text-left shadow-subtle space-y-3">
+          <div className="rounded-xl border border-brand-border bg-[#F8F7F3] p-4 sm:p-4.5 text-left shadow-subtle space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-brand-midnight font-heading">
                 Opportunity Match Factors
               </span>
-              <span className="text-xs font-mono font-bold text-brand-midnight">
+              <span className="text-xs font-mono font-bold text-brand-midnight bg-white px-2 py-0.5 rounded border border-brand-border">
                 {selectedItem.matchScore}% Overall
               </span>
             </div>
 
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2.5 text-xs">
               <div>
                 <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
                   <span>Stack Alignment (React, TypeScript)</span>
@@ -798,9 +959,9 @@ export const DashboardPreview: React.FC = () => {
                     {selectedItem.matchBreakdown.stack}%
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5">
+                <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-[#F47A38] h-1.5 rounded-full transition-all duration-300"
+                    className="bg-gradient-to-r from-[#EA5A18] to-[#F47A38] h-1.5 rounded-full transition-all duration-300"
                     style={{ width: `${selectedItem.matchBreakdown.stack}%` }}
                   />
                 </div>
@@ -813,9 +974,9 @@ export const DashboardPreview: React.FC = () => {
                     {selectedItem.matchBreakdown.experience}%
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5">
+                <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-emerald-600 h-1.5 rounded-full transition-all duration-300"
+                    className="bg-gradient-to-r from-emerald-600 to-emerald-400 h-1.5 rounded-full transition-all duration-300"
                     style={{ width: `${selectedItem.matchBreakdown.experience}%` }}
                   />
                 </div>
@@ -828,9 +989,9 @@ export const DashboardPreview: React.FC = () => {
                     {selectedItem.matchBreakdown.location}%
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-1.5">
+                <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-[#171B35] h-1.5 rounded-full transition-all duration-300"
+                    className="bg-gradient-to-r from-[#171B35] to-[#282E55] h-1.5 rounded-full transition-all duration-300"
                     style={{ width: `${selectedItem.matchBreakdown.location}%` }}
                   />
                 </div>
@@ -843,14 +1004,16 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           4. BOTTOM STATUS BAR & DATA INTEGRITY COMMITMENT
       ========================================================================== */}
-      <div className="px-4 sm:px-5 py-2.5 bg-brand-ivory/80 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-brand-text-muted gap-2 sm:gap-4">
+      <div className="px-4 sm:px-5 py-2.5 bg-[#F8F7F3] border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-brand-text-muted gap-2 sm:gap-4">
         <div className="flex items-center space-x-2 min-w-0">
           <ShieldCheck className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
           <span className="truncate sm:overflow-visible">
             <strong className="text-brand-midnight font-semibold">Opportunity Integrity:</strong> Confirmed vacancies are verified via ATS feeds; hiring signals represent observable activity.
           </span>
         </div>
-        <div className="text-brand-midnight font-medium shrink-0 whitespace-nowrap text-[11px] flex items-center gap-1.5 self-start sm:self-auto">
+        <div className="text-brand-midnight font-medium shrink-0 whitespace-nowrap text-[11px] flex items-center gap-2 self-start sm:self-auto font-mono">
+          <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Sync: 24ms</span>
+          <span className="text-gray-300">•</span>
           <span>Zero scraping of confidential records</span>
           <span className="text-gray-300">•</span>
           <span>India first</span>
