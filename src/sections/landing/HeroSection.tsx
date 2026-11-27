@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
+  AlertCircle,
+  Mail,
+  Check,
+} from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
@@ -69,51 +76,84 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-28">
-      {/* Background radial warmth */}
+    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+      {/* 1. Subtle Architectural Dot-Matrix Texture */}
       <div
-        className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-[800px] h-[550px] bg-gradient-to-b from-brand-tangerine/10 via-transparent to-transparent blur-3xl -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_65%,transparent_100%)] opacity-35"
+        style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(23, 27, 53, 0.09) 1px, transparent 0)`,
+          backgroundSize: '28px 28px',
+        }}
         aria-hidden="true"
       />
 
-      {/* Floating Startup Logos Field (Backdoor / Linear SaaS style) */}
+      {/* 2. Soft Ambient Radial Glow */}
+      <div
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-b from-[#F47A38]/12 via-[#F47A38]/4 to-transparent blur-3xl -z-10"
+        aria-hidden="true"
+      />
+
+      {/* 3. Floating Startup Logos Field with Multi-Plane Depth Blur */}
       <FloatingStartupLogos />
 
       <Container size="xl" className="relative z-10">
-        <div className="text-center max-w-3xl mx-auto space-y-6">
-          {/* Target audience pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-border shadow-subtle text-xs font-medium text-brand-midnight">
-            <span className="flex h-2 w-2 rounded-full bg-brand-tangerine animate-pulse" />
-            <span className="font-semibold text-brand-midnight">Built for developers</span>
-            <span className="text-brand-border">|</span>
-            <span className="text-brand-text-muted">India first</span>
-            <span className="text-brand-border">|</span>
-            <span className="text-brand-tangerine font-semibold">0–3 years experience</span>
-          </div>
+        <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
+          {/* Social Proof & Exclusivity Cohort Pill */}
+          <button
+            type="button"
+            onClick={onJoinClick || (() => scrollTo('#waitlist'))}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer"
+          >
+            {/* Cohort Avatar Stack */}
+            <div className="flex -space-x-1.5 items-center">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#171B35] text-[9px] font-bold text-white ring-2 ring-white">
+                ST
+              </span>
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F47A38] text-[9px] font-bold text-white ring-2 ring-white">
+                AV
+              </span>
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-bold text-white ring-2 ring-white">
+                MN
+              </span>
+            </div>
 
-          {/* Primary Editorial Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.12] text-balance">
-            Your next opportunity might not be on a job board yet.
+            <div className="flex items-center gap-1.5 text-xs">
+              <span className="font-semibold text-brand-midnight">Founding Cohort</span>
+              <span className="text-gray-300">•</span>
+              <span className="text-brand-tangerine font-semibold">42 / 50 spots claimed</span>
+              <span className="hidden sm:inline text-gray-300">•</span>
+              <span className="hidden sm:inline text-brand-text-muted">India (0–3 YOE)</span>
+            </div>
+          </button>
+
+          {/* Editorial Headline with Subtle Brand Gradient Finish */}
+          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance">
+            Your next opportunity{' '}
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
+              might not be on a job board yet.
+            </span>
           </h1>
 
-          {/* Supporting description */}
+          {/* Supporting Narrative */}
           <p className="text-base sm:text-lg lg:text-xl text-brand-text-muted max-w-2xl mx-auto leading-relaxed text-balance">
             Discover growing startups, explore relevant job openings, and identify early hiring signals before the crowd. Earlynix helps developers take a smarter approach to their job search.
           </p>
 
-          {/* Compact Inline Fast-Action Waitlist Form */}
+          {/* Fast-Action Waitlist Form / Search Box */}
           <div className="pt-2 max-w-xl mx-auto">
             {submissionStatus?.submitted ? (
-              <div className="rounded-xl bg-white border border-brand-border p-4 shadow-card flex items-center justify-between gap-3 text-left animate-fadeIn">
-                <div className="flex items-center gap-3">
-                  <div className="h-9 w-9 rounded-full bg-emerald-50 text-brand-success flex items-center justify-center shrink-0">
+              <div className="rounded-2xl bg-white border border-brand-border p-5 shadow-card flex items-center justify-between gap-4 text-left animate-fadeIn">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-10 w-10 rounded-full bg-emerald-50 text-brand-success flex items-center justify-center shrink-0 border border-emerald-200/60">
                     <CheckCircle2 className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-brand-midnight">
-                      {submissionStatus.isDuplicate ? "You're already on the waitlist!" : "You're on the Founding Waitlist!"}
+                      {submissionStatus.isDuplicate
+                        ? "You're already on the founding waitlist!"
+                        : "You're on the Founding Waitlist!"}
                     </h4>
-                    <p className="text-xs text-brand-text-muted">
+                    <p className="text-xs text-brand-text-muted mt-0.5">
                       {submissionStatus.message}
                     </p>
                   </div>
@@ -128,37 +168,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               </div>
             ) : (
               <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-                <div className="flex flex-col sm:flex-row items-stretch gap-2.5 bg-white p-1.5 rounded-xl border border-brand-border shadow-card focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
+                <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
                   <label htmlFor="hero-inline-email" className="sr-only">
                     Email address for waitlist
                   </label>
-                  <input
-                    id="hero-inline-email"
-                    type="email"
-                    required
-                    value={inlineEmail}
-                    onChange={(e) => setInlineEmail(e.target.value)}
-                    placeholder="Enter your email (e.g. alex@example.com)"
-                    className="flex-1 px-3.5 py-2.5 text-sm bg-transparent border-0 text-brand-text placeholder:text-brand-text-muted focus:outline-none"
-                    disabled={isSubmitting}
-                  />
+                  <div className="flex items-center flex-1 pl-3 text-brand-text-muted">
+                    <Mail className="h-4 w-4 shrink-0 text-brand-text-muted mr-2.5" />
+                    <input
+                      id="hero-inline-email"
+                      type="email"
+                      required
+                      value={inlineEmail}
+                      onChange={(e) => setInlineEmail(e.target.value)}
+                      placeholder="Enter your email (e.g. alex@example.com)"
+                      className="w-full text-sm bg-transparent border-0 text-brand-text placeholder:text-brand-text-muted/80 focus:outline-none"
+                      disabled={isSubmitting}
+                    />
+                  </div>
 
                   <Button
                     type="submit"
                     variant="primary"
                     size="md"
                     isLoading={isSubmitting}
-                    className="whitespace-nowrap px-5 group shadow-sm"
+                    className="whitespace-nowrap px-6 py-2.5 rounded-xl font-semibold shadow-sm group"
                   >
                     <span>Join the First 50</span>
                     {!isSubmitting && (
-                      <ArrowRight className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
                     )}
                   </Button>
                 </div>
 
                 {inlineError && (
-                  <p className="text-xs text-brand-error flex items-center gap-1.5 pl-2" role="alert">
+                  <p className="text-xs text-brand-error flex items-center gap-1.5 pl-3 pt-0.5" role="alert">
                     <AlertCircle className="h-3.5 w-3.5" />
                     <span>{inlineError}</span>
                   </p>
@@ -166,30 +209,66 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               </form>
             )}
 
-            {/* Secondary Link & Guarantee */}
-            <div className="pt-3 flex flex-wrap items-center justify-center gap-4 text-xs text-brand-text-muted">
+            {/* Backdoor-Style Conversion Trust Badges */}
+            <div className="pt-3.5 flex flex-wrap items-center justify-center gap-y-2 gap-x-5 text-xs text-brand-text-muted">
+              <span className="inline-flex items-center gap-1.5 font-medium text-brand-midnight">
+                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                </span>
+                100% Free beta cohort
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-brand-midnight">
+                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                </span>
+                Zero spam guaranteed
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-brand-midnight">
+                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                </span>
+                Direct founder channel
+              </span>
+            </div>
+
+            {/* Secondary Action */}
+            <div className="pt-3.5 flex flex-wrap items-center justify-center gap-4 text-xs text-brand-text-muted">
               <button
                 type="button"
                 onClick={() => scrollTo('#how-it-works')}
                 className="hover:text-brand-midnight font-medium underline underline-offset-4 decoration-brand-border hover:decoration-brand-midnight transition-colors"
               >
-                See How It Works &darr;
+                See how opportunity discovery works &darr;
               </button>
               <span>•</span>
               <button
                 type="button"
-                onClick={onJoinClick || (() => scrollTo('#founding-50'))}
+                onClick={onJoinClick || (() => scrollTo('#waitlist'))}
                 className="inline-flex items-center gap-1 hover:text-brand-midnight transition-colors cursor-pointer"
               >
                 <Sparkles className="h-3 w-3 text-brand-tangerine" />
-                <span>Free beta access for our first 50 founding members</span>
+                <span>Founding member perks & cohort details &rarr;</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Realistic Product Interface Preview */}
-        <div className="mt-14 sm:mt-16 relative mx-auto max-w-5xl">
+        {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
+        <div className="mt-14 sm:mt-20 relative mx-auto max-w-5xl">
+          {/* Subtle colored backlight behind preview */}
+          <div
+            className="pointer-events-none absolute -inset-3 bg-gradient-to-r from-brand-tangerine/15 via-indigo-500/10 to-brand-midnight/15 rounded-3xl blur-2xl -z-10 opacity-70"
+            aria-hidden="true"
+          />
+
+          {/* Platform Preview Badge */}
+          <div className="text-center mb-3.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/90 backdrop-blur-sm px-3.5 py-1 rounded-full border border-brand-border shadow-subtle">
+              <Sparkles className="h-3 w-3 text-brand-tangerine" />
+              Live Interactive Discovery Preview
+            </span>
+          </div>
+
           <DashboardPreview />
         </div>
       </Container>

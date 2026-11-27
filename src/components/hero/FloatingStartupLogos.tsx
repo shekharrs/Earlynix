@@ -31,8 +31,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Linear',
       category: 'Issue Tracking & Sync',
       hiringTag: 'Series B • Active Signals',
-      left: '10%',
-      top: '8%',
+      left: '6%',
+      top: '7%',
       pixelSize: 50,
       rotation: -8,
       blurPx: 0, // In-focus foreground
@@ -54,8 +54,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Notion',
       category: 'Connected Workspace',
       hiringTag: 'High Interest',
-      left: '3%',
-      top: '20%',
+      left: '2%',
+      top: '23%',
       pixelSize: 44,
       rotation: 5,
       blurPx: 0.8, // Soft midground focus
@@ -76,8 +76,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Cursor',
       category: 'AI-First Code Editor',
       hiringTag: 'Anysphere • Rapid Scaling',
-      left: '14%',
-      top: '25%',
+      left: '11%',
+      top: '33%',
       pixelSize: 52,
       rotation: 9,
       blurPx: 0, // In-focus foreground
@@ -105,8 +105,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Wispr Flow',
       category: 'Voice Dictation AI',
       hiringTag: 'Whisperflow • Early Hiring Signals',
-      left: '5%',
-      top: '46%',
+      left: '3%',
+      top: '51%',
       pixelSize: 48,
       rotation: -10,
       blurPx: 0, // In-focus foreground
@@ -141,8 +141,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Uber',
       category: 'Global Mobility & Tech',
       hiringTag: 'Bengaluru Tech Center • Hiring',
-      left: '12%',
-      top: '64%',
+      left: '9%',
+      top: '70%',
       pixelSize: 44,
       rotation: 6,
       blurPx: 1.2, // Subtle midground depth
@@ -163,8 +163,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Anthropic (Claude)',
       category: 'Frontier AI Research',
       hiringTag: 'Claude 3.5 & Systems',
-      left: '2%',
-      top: '72%',
+      left: '1%',
+      top: '80%',
       pixelSize: 36,
       rotation: -14,
       blurPx: 3, // Bokeh blur effect in deep background
@@ -187,8 +187,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Loom',
       category: 'Async Video Platform',
       hiringTag: 'Atlassian Ecosystem',
-      left: '18%',
-      top: '76%',
+      left: '15%',
+      top: '83%',
       pixelSize: 38,
       rotation: -12,
       blurPx: 2.5, // Bokeh blur effect
@@ -215,8 +215,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Emergent',
       category: 'Emergent AI & Collective Intelligence',
       hiringTag: 'Cutting-Edge AI Research',
-      left: '26%',
-      top: '4%',
+      left: '22%',
+      top: '2.5%',
       pixelSize: 42,
       rotation: 6,
       blurPx: 1.2, // Subtle midground focus
@@ -246,8 +246,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'OpenAI',
       category: 'AGI Research & APIs',
       hiringTag: 'Developer Ecosystem',
-      right: '27%',
-      top: '3%',
+      right: '23%',
+      top: '2%',
       pixelSize: 36,
       rotation: 10,
       blurPx: 2.8, // Bokeh blur effect
@@ -272,8 +272,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Supabase',
       category: 'Open Source Backend',
       hiringTag: 'PostgreSQL • Hiring Signals',
-      right: '9%',
-      top: '7%',
+      right: '6%',
+      top: '6%',
       pixelSize: 52,
       rotation: 8,
       blurPx: 0, // In-focus foreground
@@ -294,8 +294,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Vercel',
       category: 'Frontend Cloud & Next.js',
       hiringTag: 'Edge Infrastructure',
-      right: '15%',
-      top: '22%',
+      right: '11%',
+      top: '26%',
       pixelSize: 50,
       rotation: -6,
       blurPx: 0, // In-focus foreground
@@ -315,8 +315,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Perplexity AI',
       category: 'Conversational Search',
       hiringTag: 'Unicorn • Fast Growth',
-      right: '4%',
-      top: '26%',
+      right: '2%',
+      top: '30%',
       pixelSize: 42,
       rotation: -5,
       blurPx: 1, // Soft midground focus
@@ -339,8 +339,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Stripe',
       category: 'Economic Infrastructure',
       hiringTag: 'Global Payments Stack',
-      right: '7%',
-      top: '48%',
+      right: '5%',
+      top: '52%',
       pixelSize: 48,
       rotation: 5,
       blurPx: 0, // In-focus foreground
@@ -360,8 +360,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Figma',
       category: 'Collaborative Interface Design',
       hiringTag: 'Canvas & WebGL Engine',
-      right: '16%',
-      top: '66%',
+      right: '11%',
+      top: '70%',
       pixelSize: 42,
       rotation: -7,
       blurPx: 1.4, // Subtle midground blur
@@ -386,8 +386,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Raycast',
       category: 'Developer Launcher',
       hiringTag: 'Extensions & Mac API',
-      right: '3%',
-      top: '72%',
+      right: '2%',
+      top: '78%',
       pixelSize: 36,
       rotation: 14,
       blurPx: 3, // Bokeh blur effect in deep background
@@ -409,8 +409,8 @@ export const FloatingStartupLogos: React.FC = () => {
       name: 'Postman',
       category: 'API Development Platform',
       hiringTag: 'Bengaluru Tech • SDE-1',
-      right: '21%',
-      top: '76%',
+      right: '15%',
+      top: '82%',
       pixelSize: 40,
       rotation: 8,
       blurPx: 2, // Soft bokeh blur in mid-background
@@ -434,7 +434,7 @@ export const FloatingStartupLogos: React.FC = () => {
 
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-0 h-[640px] sm:h-[680px] lg:h-[720px] overflow-hidden select-none z-0"
+      className="pointer-events-none absolute inset-x-0 top-0 h-[680px] sm:h-[720px] lg:h-[780px] overflow-hidden select-none z-0"
       aria-hidden="true"
     >
       {startups.map((item) => (
