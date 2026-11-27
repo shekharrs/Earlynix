@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+    <section className="relative overflow-hidden pt-8 pb-12 min-[550px]:pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
       {/* 1. Subtle Architectural Dot-Matrix Texture */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_65%,transparent_100%)] opacity-35"
@@ -178,7 +178,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
             </div>
 
             {/* Secondary Action */}
-            <div className="pt-3.5 flex flex-wrap items-center justify-center gap-4 text-xs text-brand-text-muted">
+            <div className="pt-3.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-[11.5px] sm:text-xs text-brand-text-muted">
               <button
                 type="button"
                 onClick={() => scrollTo('#how-it-works')}
@@ -202,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
         <div
           id="dashboard-preview"
-          className="mt-14 sm:mt-20 relative mx-auto max-w-5xl scroll-mt-24"
+          className="mt-12 sm:mt-16 lg:mt-20 relative mx-auto max-w-5xl scroll-mt-24 px-1 sm:px-0 hidden min-[550px]:block"
         >
           {/* Subtle colored backlight behind preview */}
           <div

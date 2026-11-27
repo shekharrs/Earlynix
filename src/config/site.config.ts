@@ -26,8 +26,8 @@ export const siteConfig: SiteConfig = {
   ogImage: '/og-image.svg',
   links: {
     contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string) || 'hello@shekharthakur.in',
-    github: 'https://github.com/earlynix',
-    twitter: 'https://twitter.com/earlynix',
+    // github: 'https://github.com/earlynix',
+    // twitter: 'https://twitter.com/earlynix',
   },
   limits: {
     foundingMembersTarget: 50,
