@@ -11,6 +11,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
 import { FloatingStartupLogos } from '@/components/hero/FloatingStartupLogos';
+import { SpiralArrow } from '@/components/common/SpiralArrow';
 import { useScrollTo } from '@/hooks/useScrollTo';
 import { submitWaitlistRegistration } from '@/features/waitlist/services/waitlist.service';
 
@@ -160,18 +161,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
                 </span>
 
                 {/* Round Loop Spiral Arrow Matching Reference Image */}
-                <div
-                  className="w-20 h-24 lg:w-24 lg:h-28 transition-transform duration-200 group-hover:translate-y-1.5 drop-shadow-[0_4px_8px_rgba(244,122,56,0.35)] -rotate-6"
-                  style={{
-                    WebkitMaskImage: 'url(/curly-arrow.png)',
-                    maskImage: 'url(/curly-arrow.png)',
-                    WebkitMaskSize: 'contain',
-                    maskSize: 'contain',
-                    WebkitMaskRepeat: 'no-repeat',
-                    maskRepeat: 'no-repeat',
-                    background: 'linear-gradient(135deg, #EA5A18 0%, #F47A38 50%, #FF8E43 100%)',
-                  }}
-                />
+                <SpiralArrow className="w-20 h-24 lg:w-24 lg:h-28 transition-transform duration-200 group-hover:translate-y-1.5 drop-shadow-[0_4px_8px_rgba(244,122,56,0.35)] -rotate-6" />
               </button>
             </span>
           </h1>
