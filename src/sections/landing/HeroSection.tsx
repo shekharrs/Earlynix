@@ -30,6 +30,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   } | null>(null);
   const [inlineError, setInlineError] = useState<string | null>(null);
 
+  const scrollToDashboard = () => {
+    const el = document.getElementById('dashboard-preview');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      scrollTo('#how-it-works');
+    }
+  };
+
   const handleInlineSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setInlineError(null);
@@ -126,11 +135,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
             </div>
           </button>
 
-          {/* Editorial Headline with Subtle Brand Gradient Finish */}
-          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance">
+          {/* Editorial Headline with Subtle Brand Gradient Finish & Proper Curved Arrow */}
+          <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance relative">
             Your next opportunity{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
-              might not be on a job board yet.
+              might not be on
+            </span>{' '}
+            <span className="relative inline-block">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
+                a job board yet.
+              </span>
+
+              {/* Handcrafted Curved Arrow Pointing Down to Dashboard */}
+              <button
+                type="button"
+                onClick={scrollToDashboard}
+                className="hidden md:flex absolute -right-28 lg:-right-36 top-1/2 -translate-y-1/4 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
+                aria-label="Scroll down to live dashboard preview"
+              >
+                {/* Micro Label / Pill */}
+                <span className="mb-1 text-[11px] font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-[#F47A38]/30 shadow-xs flex items-center gap-1 whitespace-nowrap rotate-2 group-hover:scale-105 group-hover:border-[#EA5A18] transition-all">
+                  <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
+                  <span>See live engine</span>
+                </span>
+
+                {/* Curved Arrow SVG with Tangent-Aligned Downward Head */}
+                <svg
+                  width="110"
+                  height="115"
+                  viewBox="0 0 110 115"
+                  fill="none"
+                  className="text-[#F47A38] drop-shadow-[0_2px_6px_rgba(244,122,56,0.28)] transition-transform duration-200 group-hover:translate-y-1"
+                >
+                  <defs>
+                    <linearGradient id="hero-arrow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#EA5A18" />
+                      <stop offset="50%" stopColor="#F47A38" />
+                      <stop offset="100%" stopColor="#FF8E43" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Start Point Micro Dot */}
+                  <circle cx="12" cy="12" r="3" fill="url(#hero-arrow-grad)" />
+
+                  {/* Main Sweeping Downward Curve */}
+                  <path
+                    d="M 12 12 C 55 8, 90 28, 84 62 C 78 88, 52 94, 45 114"
+                    stroke="url(#hero-arrow-grad)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+
+                  {/* Downward Tangent-Aligned Arrowhead */}
+                  <path
+                    d="M 37 102 L 45 114 L 55 104"
+                    stroke="url(#hero-arrow-grad)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </button>
             </span>
           </h1>
 
@@ -254,7 +321,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
         </div>
 
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
-        <div className="mt-14 sm:mt-20 relative mx-auto max-w-5xl">
+        <div id="dashboard-preview" className="mt-14 sm:mt-20 relative mx-auto max-w-5xl scroll-mt-24">
           {/* Subtle colored backlight behind preview */}
           <div
             className="pointer-events-none absolute -inset-3 bg-gradient-to-r from-brand-tangerine/15 via-indigo-500/10 to-brand-midnight/15 rounded-3xl blur-2xl -z-10 opacity-70"
