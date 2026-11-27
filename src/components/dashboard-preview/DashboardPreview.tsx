@@ -501,6 +501,7 @@ export const DashboardPreview: React.FC = () => {
   const [copiedDraft, setCopiedDraft] = useState(false);
   const [copiedSubject, setCopiedSubject] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
+  const [mobileView, setMobileView] = useState<'feed' | 'inspector'>('feed');
 
   // Live Simulation / Walkthrough Effect State
   const [isLiveSimulating, setIsLiveSimulating] = useState(true);
@@ -647,9 +648,9 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           1. HEADER & DISCOVERY NAVIGATION
       ========================================================================== */}
-      <div className="bg-[#171B35] text-white px-4 py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
+      <div className="bg-[#171B35] text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
         {/* Left: Window Controls, Earlynix Brand & Label */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-2 sm:space-x-3">
           <div className="flex space-x-1.5 items-center">
             <div className="h-2.5 w-2.5 rounded-full bg-red-400/90 hover:opacity-100 cursor-pointer" />
             <div className="h-2.5 w-2.5 rounded-full bg-amber-400/90 hover:opacity-100 cursor-pointer" />
@@ -659,22 +660,23 @@ export const DashboardPreview: React.FC = () => {
           <div className="h-4 w-[1px] bg-white/20 hidden sm:block" />
 
           {/* Brand & Preview Label */}
-          <div className="flex items-center space-x-2">
-            <span className="font-heading font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
+          <div className="flex items-center space-x-1.5 sm:space-x-2">
+            <span className="font-heading font-extrabold text-xs sm:text-sm tracking-tight text-white flex items-center gap-1.5">
               <span>Earlynix</span>
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-tangerine bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">
+            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-brand-tangerine bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10">
               <Sparkles className="h-2.5 w-2.5" />
-              <span>Interactive Product Preview</span>
+              <span className="hidden sm:inline">Interactive Product Preview</span>
+              <span className="sm:hidden">Preview</span>
             </span>
           </div>
         </div>
 
         {/* Right: Walkthrough Status & Saved Filter Button */}
-        <div className="flex items-center space-x-2.5 text-xs">
-          {/* Status Bar: Live walkthrough or clear interactive explore message */}
-          <div className="flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full border border-white/10 transition-colors">
+        <div className="flex items-center space-x-2 text-xs ml-auto sm:ml-0">
+          {/* Status Bar */}
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/10 transition-colors">
             <span className="relative flex h-2 w-2 shrink-0">
               {isLiveSimulating ? (
                 <>
@@ -686,11 +688,11 @@ export const DashboardPreview: React.FC = () => {
               )}
             </span>
 
-            <div className="flex items-center gap-1.5 text-[11px] font-mono">
-              <span className="text-gray-200 truncate max-w-[190px] sm:max-w-[280px] md:max-w-xs">
+            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono">
+              <span className="text-gray-200 truncate max-w-[120px] sm:max-w-[280px] md:max-w-xs">
                 {isLiveSimulating
                   ? currentStep.detail
-                  : 'Interactive mode • Click any opportunity or outreach angle'}
+                  : 'Interactive mode'}
               </span>
             </div>
 
@@ -698,7 +700,7 @@ export const DashboardPreview: React.FC = () => {
             <button
               type="button"
               onClick={toggleSimulation}
-              className="ml-1 p-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className="ml-0.5 sm:ml-1 p-0.5 sm:p-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               title={isLiveSimulating ? 'Pause automated walkthrough' : 'Resume live walkthrough'}
               aria-label={isLiveSimulating ? 'Pause automated walkthrough' : 'Resume live walkthrough'}
             >
@@ -717,7 +719,7 @@ export const DashboardPreview: React.FC = () => {
               handleUserInteraction();
               setActiveFilterTag(activeFilterTag === 'saved' ? null : 'saved');
             }}
-            className={`flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg border transition-all text-[11px] font-medium cursor-pointer ${
+            className={`flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border transition-all text-[10.5px] sm:text-[11px] font-medium cursor-pointer ${
               activeFilterTag === 'saved'
                 ? 'bg-[#F47A38] text-white border-[#F47A38]'
                 : 'bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border-white/10'
@@ -813,8 +815,8 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         {/* Quick Filter Tag Pills */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-brand-text-muted">
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-brand-midnight mr-1">
+        <div className="flex items-center gap-1.5 text-xs text-brand-text-muted overflow-x-auto no-scrollbar max-w-full py-0.5 sm:flex-wrap">
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-brand-midnight mr-1 shrink-0">
             <SlidersHorizontal className="h-3 w-3" />
             Filters:
           </span>
@@ -828,7 +830,7 @@ export const DashboardPreview: React.FC = () => {
                   handleUserInteraction();
                   setActiveFilterTag(isSelected ? null : opt.value);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   isSelected
                     ? 'bg-[#171B35] text-white border-[#171B35] shadow-xs ring-1 ring-[#F47A38]/50'
                     : 'bg-white text-brand-text-muted border-brand-border hover:border-gray-400 hover:text-brand-midnight'
@@ -847,7 +849,7 @@ export const DashboardPreview: React.FC = () => {
                 handleUserInteraction();
                 setActiveFilterTag(null);
               }}
-              className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1 whitespace-nowrap cursor-pointer"
+              className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1 whitespace-nowrap cursor-pointer shrink-0"
             >
               Clear filters
             </button>
@@ -860,12 +862,42 @@ export const DashboardPreview: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Screen View Switcher: Feed vs Inspector */}
+      <div className="lg:hidden p-2 sm:p-2.5 bg-[#F8F7F3] border-b border-brand-border sticky top-0 z-20 shadow-xs">
+        <div className="grid grid-cols-2 p-1 rounded-xl bg-white border border-brand-border text-xs gap-1 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setMobileView('feed')}
+            className={`py-2 px-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              mobileView === 'feed'
+                ? 'bg-[#171B35] text-white shadow-xs'
+                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+            }`}
+          >
+            <Briefcase className="h-3.5 w-3.5" />
+            <span>Opportunities ({filteredList.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView('inspector')}
+            className={`py-2 px-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer truncate ${
+              mobileView === 'inspector'
+                ? 'bg-gradient-to-r from-[#EA5A18] to-[#F47A38] text-white shadow-xs'
+                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+            }`}
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-200 shrink-0" />
+            <span className="truncate">Outreach: {selectedItem.company}</span>
+          </button>
+        </div>
+      </div>
+
       {/* =========================================================================
           3. MAIN TWO-COLUMN WORKSPACE: OPPORTUNITY FEED + INSPECTOR
       ========================================================================== */}
       <div className="p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* LEFT COLUMN: Opportunity Feed Cards (7 cols) */}
-        <div className="lg:col-span-7 space-y-3">
+        <div className={`lg:col-span-7 space-y-3 ${mobileView === 'inspector' ? 'hidden lg:block' : 'block'}`}>
           {/* Feed Header with Exact Prompt Heading */}
           <div className="flex items-center justify-between text-xs text-brand-text-muted pb-0.5 px-1">
             <div className="flex items-center gap-2">
@@ -913,6 +945,9 @@ export const DashboardPreview: React.FC = () => {
                   onClick={() => {
                     handleUserInteraction();
                     setSelectedId(opp.id);
+                    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                      setMobileView('inspector');
+                    }
                   }}
                   className={`group relative rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
                     isSelected
@@ -1041,6 +1076,17 @@ export const DashboardPreview: React.FC = () => {
                       </div>
                     </div>
                   </div>
+
+                  {/* Mobile Tap Cue */}
+                  <div className="lg:hidden mt-2.5 pt-2 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-bold text-[#EA5A18]">
+                    <span className="flex items-center gap-1">
+                      <Sparkles className="h-3 w-3" />
+                      Tap to view tailored outreach &amp; fit
+                    </span>
+                    <span className="flex items-center gap-0.5 text-brand-midnight">
+                      View →
+                    </span>
+                  </div>
                 </div>
               );
             })
@@ -1048,7 +1094,17 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         {/* RIGHT COLUMN: AI Copilot & Match Intelligence (5 cols) */}
-        <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-4">
+        <div className={`lg:col-span-5 space-y-4 lg:sticky lg:top-4 ${mobileView === 'feed' ? 'hidden lg:block' : 'block'}`}>
+          {/* Mobile Back Button */}
+          <div className="lg:hidden pb-1">
+            <button
+              type="button"
+              onClick={() => setMobileView('feed')}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-midnight hover:text-[#EA5A18] bg-[#F8F7F3] px-3.5 py-2.5 rounded-xl border border-brand-border transition-colors cursor-pointer w-full justify-center shadow-xs"
+            >
+              <span>← Back to all {filteredList.length} opportunities</span>
+            </button>
+          </div>
           {/* Main Inspection Card */}
           <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 shadow-card text-left space-y-4">
             {/* Header: Company & Opportunity Title with Estimated Fit Score */}

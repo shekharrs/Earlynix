@@ -96,12 +96,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           </button>
 
           {/* Editorial Headline with Subtle Brand Gradient Finish */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.12] sm:leading-[1.08] text-balance relative px-1 sm:px-0">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.2] sm:leading-[1.12] text-balance relative px-1 sm:px-0">
             Your next opportunity{' '}
-            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
+            <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine pb-2 sm:pb-3 -mb-2 sm:-mb-3">
               might not be on
             </span>{' '}
-            <span className="relative inline-block">
+            <span className="relative inline-block pb-2 sm:pb-3 -mb-2 sm:-mb-3">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
                 a job board yet.
               </span>
