@@ -843,18 +843,18 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           4. BOTTOM STATUS BAR & DATA INTEGRITY COMMITMENT
       ========================================================================== */}
-      <div className="px-4 sm:px-5 py-2.5 bg-brand-ivory/80 border-t border-brand-border flex flex-col md:flex-row md:items-center justify-between text-[11px] text-brand-text-muted gap-2.5 sm:gap-4">
-        <div className="flex items-start space-x-2 min-w-0">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
-          <span className="leading-relaxed">
-            <strong className="text-brand-midnight font-semibold">Opportunity Integrity:</strong> Confirmed vacancies are verified via ATS feeds; hiring signals represent observable pre-vacancy events.
+      <div className="px-4 sm:px-5 py-2.5 bg-brand-ivory/80 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between text-[11px] text-brand-text-muted gap-2 sm:gap-4">
+        <div className="flex items-center space-x-2 min-w-0">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
+          <span className="truncate sm:overflow-visible">
+            <strong className="text-brand-midnight font-semibold">Opportunity Integrity:</strong> Confirmed vacancies are verified via ATS feeds; hiring signals represent observable activity.
           </span>
         </div>
-        <span className="text-brand-midnight font-mono font-medium shrink-0 whitespace-nowrap self-start md:self-auto text-[11px] flex items-center gap-1.5">
+        <div className="text-brand-midnight font-medium shrink-0 whitespace-nowrap text-[11px] flex items-center gap-1.5 self-start sm:self-auto">
           <span>Zero scraping of confidential records</span>
           <span className="text-gray-300">•</span>
           <span>India first</span>
-        </span>
+        </div>
       </div>
     </div>
   );
