@@ -23,6 +23,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const yetRef = useRef<HTMLSpanElement>(null);
+  const formBoxRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLSpanElement>(null);
   const dashboardRef = useRef<HTMLDivElement>(null);
   const [arrowData, setArrowData] = useState<{ pathD: string; headD: string } | null>(null);
@@ -45,6 +46,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
     const badgeRect = badgeEl?.getBoundingClientRect();
     const dashEl = dashboardRef.current || document.getElementById('dashboard-preview');
     const dashRect = dashEl?.getBoundingClientRect();
+    const formBoxEl = formBoxRef.current || document.getElementById('hero-form-box');
+    const formBoxRect = formBoxEl?.getBoundingClientRect();
 
     if (!dashRect && !badgeRect) return;
 
@@ -52,13 +55,30 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
     const startX = yetRect.right - containerRect.left + 10;
     const startY = yetRect.top - containerRect.top + yetRect.height * 0.44;
 
-    // End point: points directly towards the Interactive Product Preview badge
+    // Measure the email form box / button boundary to guarantee 100% zero overlap
+    let boxRight = startX + 90;
+    let boxTop = startY + 110;
+    let boxBottom = startY + 160;
+
+    if (formBoxRect) {
+      boxRight = formBoxRect.right - containerRect.left;
+      boxTop = formBoxRect.top - containerRect.top;
+      boxBottom = formBoxRect.bottom - containerRect.top;
+    }
+
+    // Responsive safety check: avoid rendering if container is cramped or form has no right gutter
+    if (containerRect.width < 768 || boxRight + 20 > containerRect.width) {
+      setArrowData(null);
+      return;
+    }
+
+    // Target arrival point: points directly towards the Interactive Product Preview badge
     let endX: number;
     let endY: number;
 
     if (badgeRect) {
-      endX = badgeRect.right - containerRect.left + 16;
-      endY = badgeRect.top - containerRect.top + badgeRect.height * 0.46;
+      endX = badgeRect.right - containerRect.left + 14;
+      endY = badgeRect.top - containerRect.top + badgeRect.height * 0.48;
     } else if (dashRect) {
       endX = dashRect.left - containerRect.left + dashRect.width * 0.72;
       endY = dashRect.top - containerRect.top + 16;
@@ -69,30 +89,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
     const deltaY = endY - startY;
     if (deltaY <= 0) return;
 
-    // Responsive safety check: avoid rendering if container is cramped
-    if (containerRect.width < 768 || startX > containerRect.width - 45) {
-      setArrowData(null);
-      return;
-    }
-
-    // Gutter X sweeps into the spacious right margin
-    const gutterX = Math.min(
+    // Gutter X: clearance strictly to the right of the button/form box
+    // Ensures the curve sweeps comfortably in the open margin outside the button
+    const clearance = 42;
+    const midX = Math.min(
       containerRect.width - 24,
-      Math.max(startX + 80, endX + 72)
+      Math.max(boxRight + clearance, startX + 115)
     );
+    const midY = (boxTop + boxBottom) / 2 + 12;
 
-    // Initial gentle upward-right launch from headline
-    const cp1x = startX + 60;
-    const cp1y = startY - 20;
+    // Segment 1: from "yet." launches upward-right, then curves down past the button
+    const cp1x = startX + 65;
+    const cp1y = startY - 24;
+    const cp2x = midX + 8;
+    const cp2y = midY - 65;
 
-    // Sweeping descent through the open right margin
-    const cp2x = gutterX;
-    const cp2y = startY + deltaY * 0.58;
+    // Segment 2: from past the button, curves smoothly inward toward the preview badge
+    // C1 continuity: (midX - cp2x, midY - cp2y) is continued by (cp3x - midX, cp3y - midY)
+    const cp3x = midX - 8;
+    const cp3y = midY + 65;
+    const cp4x = Math.max(endX + 55, (midX + endX) / 2);
+    const cp4y = endY - 26;
 
-    const pathD = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+    const pathD = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
 
     // Tangent arrival angle at (endX, endY) pointing directly towards the badge
-    const angle = Math.atan2(endY - cp2y, endX - cp2x);
+    const angle = Math.atan2(endY - cp4y, endX - cp4x);
     const len = 16;
     const barbAngle = 0.48; // ~27.5 degrees
     const leftX = endX - len * Math.cos(angle - barbAngle);
@@ -125,6 +147,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       });
       if (containerRef.current) observer.observe(containerRef.current);
       if (yetRef.current) observer.observe(yetRef.current);
+      if (formBoxRef.current) observer.observe(formBoxRef.current);
       if (badgeRef.current) observer.observe(badgeRef.current);
     }
 
@@ -294,7 +317,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           {/* Fast-Action Waitlist Form / Search Box */}
           <div className="pt-2 max-w-xl mx-auto">
             <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-              <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
+              <div
+                ref={formBoxRef}
+                id="hero-form-box"
+                className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all"
+              >
                 <label htmlFor="hero-inline-email" className="sr-only">
                   Email address for waitlist
                 </label>
