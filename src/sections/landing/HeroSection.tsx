@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Sparkles,
@@ -16,24 +16,10 @@ interface HeroSectionProps {
   onJoinClick?: (email?: string) => void;
 }
 
-interface ArrowCurveData {
-  startX: number;
-  startY: number;
-  endX: number;
-  endY: number;
-  pathD: string;
-  arrowD: string;
-}
-
 export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   const { scrollTo } = useScrollTo();
   const [inlineEmail, setInlineEmail] = useState('');
   const [inlineError, setInlineError] = useState<string | null>(null);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const yetRef = useRef<HTMLSpanElement>(null);
-  const dashboardRef = useRef<HTMLDivElement>(null);
-  const [arrowData, setArrowData] = useState<ArrowCurveData | null>(null);
 
   const scrollToDashboard = () => {
     const el = document.getElementById('dashboard-preview');
@@ -43,154 +29,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       scrollTo('#how-it-works');
     }
   };
-
-  useEffect(() => {
-    const computeArrow = () => {
-      if (typeof window === 'undefined' || window.innerWidth < 768) {
-        setArrowData(null);
-        return;
-      }
-
-      const containerEl = containerRef.current;
-      const yetEl = yetRef.current;
-      const dashboardEl = dashboardRef.current;
-
-      if (!containerEl || !yetEl || !dashboardEl) return;
-
-      const containerRect = containerEl.getBoundingClientRect();
-      const yetRect = yetEl.getBoundingClientRect();
-      const dashRect = dashboardEl.getBoundingClientRect();
-
-      // Start: cleanly after the "yet." text in the right whitespace with breathing space
-      const startX = yetRect.right - containerRect.left + 12;
-      const startY = yetRect.top - containerRect.top + yetRect.height * 0.42;
-
-      // End: touch top-right edge of the dashboard preview window
-      const endX = Math.min(
-        dashRect.left - containerRect.left + dashRect.width * 0.84,
-        containerRect.width - 24
-      );
-      // Touches the dashboard preview window top rim
-      const endY = dashRect.top - containerRect.top + 38;
-
-      const deltaY = endY - startY;
-
-      // Available right space inside the container
-      const availableRight = Math.max(90, containerRect.width - startX - 20);
-      const scale = Math.min(1.0, Math.max(0.72, availableRight / 175));
-
-      const w = (val: number) => val * scale;
-      const h = (val: number) => val * scale;
-
-      // Segment 1: Launch upwards-right from "yet." towards loop apex
-      const p0x = startX;
-      const p0y = startY;
-      const c1x = startX + w(30);
-      const c1y = startY - h(26);
-      const c2x = startX + w(72);
-      const c2y = startY - h(22);
-      const p1x = startX + w(88);
-      const p1y = startY + h(8);
-
-      // Segment 2: Sweep around top and right, down to bottom-left of loop
-      const c3x = p1x + w(14);
-      const c3y = p1y + h(26);
-      const c4x = startX + w(80);
-      const c4y = startY + h(58);
-      const p2x = startX + w(52);
-      const p2y = startY + h(52);
-
-      // Segment 3: Loop under and turn up across the incoming stem
-      const c5x = p2x - w(24);
-      const c5y = p2y - h(5);
-      const c6x = startX + w(24);
-      const c6y = startY + h(26);
-      const p3x = startX + w(54);
-      const p3y = startY + h(18);
-
-      // Segment 4: Cross over and exit smoothly heading downwards
-      const c7x = p3x + w(26);
-      const c7y = p3y - h(6);
-      const c8x = startX + w(98);
-      const c8y = startY + h(30);
-      const p4x = startX + w(96);
-      const p4y = startY + h(70);
-
-      // Segment 5: Glide down the open right margin
-      const midY = startY + deltaY * 0.52;
-      const targetGutterX = Math.max(startX + w(115), endX + 48);
-      const midX = Math.min(targetGutterX, containerRect.width - 24);
-
-      const c9x = p4x - w(2);
-      const c9y = p4y + 75;
-      const c10x = midX + 10;
-      const c10y = midY - 65;
-      const p5x = midX;
-      const p5y = midY;
-
-      // Segment 6: Curve inward and swoop onto the dashboard
-      const c11x = p5x - 10;
-      const c11y = p5y + 65;
-      const c12x = Math.max(endX + 32, (midX + endX) / 2);
-      const c12y = endY - 42;
-      const p6x = endX;
-      const p6y = endY;
-
-      const pathD = [
-        `M ${p0x.toFixed(1)} ${p0y.toFixed(1)}`,
-        `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p1x.toFixed(1)} ${p1y.toFixed(1)}`,
-        `C ${c3x.toFixed(1)} ${c3y.toFixed(1)}, ${c4x.toFixed(1)} ${c4y.toFixed(1)}, ${p2x.toFixed(1)} ${p2y.toFixed(1)}`,
-        `C ${c5x.toFixed(1)} ${c5y.toFixed(1)}, ${c6x.toFixed(1)} ${c6y.toFixed(1)}, ${p3x.toFixed(1)} ${p3y.toFixed(1)}`,
-        `C ${c7x.toFixed(1)} ${c7y.toFixed(1)}, ${c8x.toFixed(1)} ${c8y.toFixed(1)}, ${p4x.toFixed(1)} ${p4y.toFixed(1)}`,
-        `C ${c9x.toFixed(1)} ${c9y.toFixed(1)}, ${c10x.toFixed(1)} ${c10y.toFixed(1)}, ${p5x.toFixed(1)} ${p5y.toFixed(1)}`,
-        `C ${c11x.toFixed(1)} ${c11y.toFixed(1)}, ${c12x.toFixed(1)} ${c12y.toFixed(1)}, ${p6x.toFixed(1)} ${p6y.toFixed(1)}`
-      ].join(' ');
-
-      // Precision arrival angle at p6 (endX, endY) from c12
-      const angle = Math.atan2(p6y - c12y, p6x - c12x);
-      const len = 16;
-      const barbAngle = 0.38;
-      const leftX = p6x - len * Math.cos(angle - barbAngle);
-      const leftY = p6y - len * Math.sin(angle - barbAngle);
-      const rightX = p6x - len * Math.cos(angle + barbAngle);
-      const rightY = p6y - len * Math.sin(angle + barbAngle);
-      const indentX = p6x - (len - 3.5) * Math.cos(angle);
-      const indentY = p6y - (len - 3.5) * Math.sin(angle);
-
-      const arrowD = `M ${p6x.toFixed(1)} ${p6y.toFixed(1)} L ${leftX.toFixed(1)} ${leftY.toFixed(1)} L ${indentX.toFixed(1)} ${indentY.toFixed(1)} L ${rightX.toFixed(1)} ${rightY.toFixed(1)} Z`;
-
-      setArrowData({
-        startX,
-        startY,
-        endX,
-        endY,
-        pathD,
-        arrowD,
-      });
-    };
-
-    computeArrow();
-
-    window.addEventListener('resize', computeArrow);
-    const timer1 = setTimeout(computeArrow, 100);
-    const timer2 = setTimeout(computeArrow, 400);
-    const timer3 = setTimeout(computeArrow, 1000);
-
-    const resizeObserver = new ResizeObserver(() => {
-      computeArrow();
-    });
-
-    if (containerRef.current) resizeObserver.observe(containerRef.current);
-    if (dashboardRef.current) resizeObserver.observe(dashboardRef.current);
-
-    return () => {
-      window.removeEventListener('resize', computeArrow);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-      resizeObserver.disconnect();
-    };
-  }, []);
 
   const handleInlineSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -233,80 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       <FloatingStartupLogos />
 
       <Container size="xl" className="relative z-10">
-        <div ref={containerRef} className="relative">
-          {/* Dynamic Sweeping Spiral Arrow Reaching Till Dashboard */}
-          {arrowData && (
-            <div
-              className="hidden md:block pointer-events-none absolute inset-0 z-30 select-none overflow-visible"
-              aria-hidden="true"
-            >
-              <svg className="w-full h-full absolute inset-0 overflow-visible pointer-events-none">
-                <defs>
-                  <linearGradient
-                    id="hero-arrow-long-grad"
-                    x1={arrowData.startX}
-                    y1={arrowData.startY}
-                    x2={arrowData.endX}
-                    y2={arrowData.endY}
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop offset="0%" stopColor="#EA5A18" />
-                    <stop offset="45%" stopColor="#F47A38" />
-                    <stop offset="85%" stopColor="#FF8533" />
-                    <stop offset="100%" stopColor="#FFA048" />
-                  </linearGradient>
-
-                  <filter id="hero-arrow-long-glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#F47A38" floodOpacity="0.35" />
-                  </filter>
-                </defs>
-
-                {/* Generous clickable stroke hover target */}
-                <path
-                  d={arrowData.pathD}
-                  fill="none"
-                  stroke="transparent"
-                  strokeWidth="28"
-                  className="pointer-events-auto cursor-pointer"
-                  onClick={scrollToDashboard}
-                />
-
-                {/* Smooth Cursive Loop & Sweeping Arrow Path */}
-                <path
-                  d={arrowData.pathD}
-                  fill="none"
-                  stroke="url(#hero-arrow-long-grad)"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  filter="url(#hero-arrow-long-glow)"
-                  className="pointer-events-auto cursor-pointer transition-all duration-200 hover:brightness-110"
-                  onClick={scrollToDashboard}
-                  style={{
-                    stroke: 'url(#hero-arrow-long-grad)',
-                    color: '#F47A38',
-                  }}
-                />
-
-                {/* Solid Precision Arrowhead Touching Dashboard Preview Window */}
-                <path
-                  d={arrowData.arrowD}
-                  fill="url(#hero-arrow-long-grad)"
-                  stroke="url(#hero-arrow-long-grad)"
-                  strokeWidth="1.2"
-                  strokeLinejoin="round"
-                  filter="url(#hero-arrow-long-glow)"
-                  className="pointer-events-auto cursor-pointer transition-transform duration-200 hover:scale-110"
-                  onClick={scrollToDashboard}
-                  style={{
-                    fill: 'url(#hero-arrow-long-grad)',
-                    color: '#F47A38',
-                  }}
-                />
-              </svg>
-            </div>
-          )}
-
+        <div className="relative">
           <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
           {/* Social Proof & Exclusivity Cohort Pill */}
           <button
@@ -336,19 +101,69 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
             </div>
           </button>
 
-          {/* Editorial Headline with Subtle Brand Gradient Finish & Spiral Round Loop Arrow */}
+          {/* Editorial Headline with Subtle Brand Gradient Finish & Proper Curved Arrow */}
           <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance relative">
             Your next opportunity{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
               might not be on
             </span>{' '}
             <span className="relative inline-block">
-              <span
-                ref={yetRef}
-                className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine"
-              >
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
                 a job board yet.
               </span>
+
+              {/* Handcrafted Curved Arrow Pointing Down to Dashboard */}
+              <button
+                type="button"
+                onClick={scrollToDashboard}
+                className="hidden md:flex absolute -right-28 lg:-right-36 top-1/2 -translate-y-1/4 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
+                aria-label="Scroll down to live dashboard preview"
+              >
+                {/* Micro Label / Pill */}
+                <span className="mb-1 text-[11px] font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-[#F47A38]/30 shadow-xs flex items-center gap-1 whitespace-nowrap rotate-2 group-hover:scale-105 group-hover:border-[#EA5A18] transition-all">
+                  <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
+                  <span>See live engine</span>
+                </span>
+
+                {/* Curved Arrow SVG with Tangent-Aligned Downward Head */}
+                <svg
+                  width="110"
+                  height="115"
+                  viewBox="0 0 110 115"
+                  fill="none"
+                  className="text-[#F47A38] drop-shadow-[0_2px_6px_rgba(244,122,56,0.28)] transition-transform duration-200 group-hover:translate-y-1"
+                >
+                  <defs>
+                    <linearGradient id="hero-arrow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#EA5A18" />
+                      <stop offset="50%" stopColor="#F47A38" />
+                      <stop offset="100%" stopColor="#FF8E43" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Start Point Micro Dot */}
+                  <circle cx="12" cy="12" r="3" fill="url(#hero-arrow-grad)" />
+
+                  {/* Main Sweeping Downward Curve */}
+                  <path
+                    d="M 12 12 C 55 8, 90 28, 84 62 C 78 88, 52 94, 45 114"
+                    stroke="url(#hero-arrow-grad)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+
+                  {/* Downward Tangent-Aligned Arrowhead */}
+                  <path
+                    d="M 37 102 L 45 114 L 55 104"
+                    stroke="url(#hero-arrow-grad)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </button>
             </span>
           </h1>
 
@@ -445,7 +260,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
         <div
-          ref={dashboardRef}
           id="dashboard-preview"
           className="mt-14 sm:mt-20 relative mx-auto max-w-5xl scroll-mt-24"
         >
