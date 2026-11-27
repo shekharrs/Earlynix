@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Sparkles,
@@ -20,145 +20,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   const { scrollTo } = useScrollTo();
   const [inlineEmail, setInlineEmail] = useState('');
   const [inlineError, setInlineError] = useState<string | null>(null);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const yetRef = useRef<HTMLSpanElement>(null);
-  const formBoxRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLSpanElement>(null);
-  const dashboardRef = useRef<HTMLDivElement>(null);
-  const [arrowData, setArrowData] = useState<{ pathD: string; headD: string } | null>(null);
-
-  const scrollToDashboard = () => {
-    const el = document.getElementById('dashboard-preview');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      scrollTo('#how-it-works');
-    }
-  };
-
-  const computeArrow = useCallback(() => {
-    if (!containerRef.current || !yetRef.current) return;
-
-    const containerRect = containerRef.current.getBoundingClientRect();
-    const yetRect = yetRef.current.getBoundingClientRect();
-    const badgeEl = badgeRef.current || document.getElementById('preview-badge');
-    const badgeRect = badgeEl?.getBoundingClientRect();
-    const dashEl = dashboardRef.current || document.getElementById('dashboard-preview');
-    const dashRect = dashEl?.getBoundingClientRect();
-    const formBoxEl = formBoxRef.current || document.getElementById('hero-form-box');
-    const formBoxRect = formBoxEl?.getBoundingClientRect();
-
-    if (!dashRect && !badgeRect) return;
-
-    // Start point: cleanly to the right of "yet." text
-    const startX = yetRect.right - containerRect.left + 10;
-    const startY = yetRect.top - containerRect.top + yetRect.height * 0.44;
-
-    // Measure the email form box / button boundary to guarantee 100% zero overlap
-    let boxRight = startX + 90;
-    let boxTop = startY + 110;
-    let boxBottom = startY + 160;
-
-    if (formBoxRect) {
-      boxRight = formBoxRect.right - containerRect.left;
-      boxTop = formBoxRect.top - containerRect.top;
-      boxBottom = formBoxRect.bottom - containerRect.top;
-    }
-
-    // Responsive safety check: avoid rendering if container is cramped or form has no right gutter
-    if (containerRect.width < 768 || boxRight + 20 > containerRect.width) {
-      setArrowData(null);
-      return;
-    }
-
-    // Target arrival point: points directly towards the Interactive Product Preview badge
-    let endX: number;
-    let endY: number;
-
-    if (badgeRect) {
-      endX = badgeRect.right - containerRect.left + 14;
-      endY = badgeRect.top - containerRect.top + badgeRect.height * 0.48;
-    } else if (dashRect) {
-      endX = dashRect.left - containerRect.left + dashRect.width * 0.72;
-      endY = dashRect.top - containerRect.top + 16;
-    } else {
-      return;
-    }
-
-    const deltaY = endY - startY;
-    if (deltaY <= 0) return;
-
-    // Gutter X: clearance strictly to the right of the button/form box
-    // Ensures the curve sweeps comfortably in the open margin outside the button
-    const clearance = 42;
-    const midX = Math.min(
-      containerRect.width - 24,
-      Math.max(boxRight + clearance, startX + 115)
-    );
-    const midY = (boxTop + boxBottom) / 2 + 12;
-
-    // Segment 1: from "yet." launches upward-right, then curves down past the button
-    const cp1x = startX + 65;
-    const cp1y = startY - 24;
-    const cp2x = midX + 8;
-    const cp2y = midY - 65;
-
-    // Segment 2: from past the button, curves smoothly inward toward the preview badge
-    // C1 continuity: (midX - cp2x, midY - cp2y) is continued by (cp3x - midX, cp3y - midY)
-    const cp3x = midX - 8;
-    const cp3y = midY + 65;
-    const cp4x = Math.max(endX + 55, (midX + endX) / 2);
-    const cp4y = endY - 26;
-
-    const pathD = `M ${startX.toFixed(1)} ${startY.toFixed(1)} C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
-
-    // Tangent arrival angle at (endX, endY) pointing directly towards the badge
-    const angle = Math.atan2(endY - cp4y, endX - cp4x);
-    const len = 16;
-    const barbAngle = 0.48; // ~27.5 degrees
-    const leftX = endX - len * Math.cos(angle - barbAngle);
-    const leftY = endY - len * Math.sin(angle - barbAngle);
-    const rightX = endX - len * Math.cos(angle + barbAngle);
-    const rightY = endY - len * Math.sin(angle + barbAngle);
-
-    const headD = `M ${leftX.toFixed(1)} ${leftY.toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)} L ${rightX.toFixed(1)} ${rightY.toFixed(1)}`;
-
-    setArrowData({ pathD, headD });
-  }, []);
-
-  useEffect(() => {
-    computeArrow();
-
-    window.addEventListener('resize', computeArrow);
-
-    const timer1 = setTimeout(computeArrow, 60);
-    const timer2 = setTimeout(computeArrow, 250);
-    const timer3 = setTimeout(computeArrow, 600);
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(computeArrow).catch(() => {});
-    }
-
-    let observer: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      observer = new ResizeObserver(() => {
-        computeArrow();
-      });
-      if (containerRef.current) observer.observe(containerRef.current);
-      if (yetRef.current) observer.observe(yetRef.current);
-      if (formBoxRef.current) observer.observe(formBoxRef.current);
-      if (badgeRef.current) observer.observe(badgeRef.current);
-    }
-
-    return () => {
-      window.removeEventListener('resize', computeArrow);
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-      if (observer) observer.disconnect();
-    };
-  }, [computeArrow]);
 
   const handleInlineSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -201,69 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
       <FloatingStartupLogos />
 
       <Container size="xl" className="relative z-10">
-        <div ref={containerRef} className="relative">
-          {/* Sweeping Handcrafted Curved Arrow Reaching Interactive Product Preview */}
-          {arrowData && (
-            <svg
-              className="hidden md:block pointer-events-none absolute inset-0 z-20 w-full h-full overflow-visible select-none"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="hero-arrow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#EA5A18" />
-                  <stop offset="50%" stopColor="#F47A38" />
-                  <stop offset="100%" stopColor="#FF8E43" />
-                </linearGradient>
-              </defs>
-
-              {/* Clickable group for scrolling down to preview */}
-              <g
-                onClick={scrollToDashboard}
-                className="pointer-events-auto cursor-pointer group transition-all duration-200"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    scrollToDashboard();
-                  }
-                }}
-                aria-label="Scroll down to interactive product preview"
-              >
-                {/* Wide invisible stroke for easy hit-testing */}
-                <path
-                  d={arrowData.pathD}
-                  stroke="transparent"
-                  strokeWidth="28"
-                  fill="none"
-                />
-
-                {/* Main sweeping curved arrow stroke */}
-                <path
-                  d={arrowData.pathD}
-                  stroke="url(#hero-arrow-grad)"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  fill="none"
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
-                  style={{ filter: 'drop-shadow(0 2px 8px rgba(244,122,56,0.32))' }}
-                />
-
-                {/* Symmetrical precision arrow spearhead pointing at Interactive Product Preview */}
-                <path
-                  d={arrowData.headD}
-                  stroke="url(#hero-arrow-grad)"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                  className="transition-transform duration-200 group-hover:translate-y-0.5"
-                  style={{ filter: 'drop-shadow(0 2px 8px rgba(244,122,56,0.32))' }}
-                />
-              </g>
-            </svg>
-          )}
-
+        <div className="relative">
           <div className="text-center max-w-3xl mx-auto space-y-6 sm:space-y-7">
           {/* Social Proof & Exclusivity Cohort Pill */}
           <button
@@ -293,17 +92,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
             </div>
           </button>
 
-          {/* Editorial Headline with Subtle Brand Gradient Finish & Proper Curved Arrow */}
+          {/* Editorial Headline with Subtle Brand Gradient Finish */}
           <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.08] text-balance relative">
             Your next opportunity{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine">
               might not be on
             </span>{' '}
             <span className="relative inline-block">
-              <span
-                ref={yetRef}
-                className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine"
-              >
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#282E55] to-brand-tangerine">
                 a job board yet.
               </span>
             </span>
@@ -317,11 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           {/* Fast-Action Waitlist Form / Search Box */}
           <div className="pt-2 max-w-xl mx-auto">
             <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-              <div
-                ref={formBoxRef}
-                id="hero-form-box"
-                className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all"
-              >
+              <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
                 <label htmlFor="hero-inline-email" className="sr-only">
                   Email address for waitlist
                 </label>
@@ -406,7 +198,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
         <div
-          ref={dashboardRef}
           id="dashboard-preview"
           className="mt-14 sm:mt-20 relative mx-auto max-w-5xl scroll-mt-24"
         >
@@ -419,7 +210,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           {/* Platform Preview Badge */}
           <div className="text-center mb-3.5">
             <span
-              ref={badgeRef}
               id="preview-badge"
               className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/90 backdrop-blur-sm px-3.5 py-1 rounded-full border border-brand-border shadow-subtle"
             >

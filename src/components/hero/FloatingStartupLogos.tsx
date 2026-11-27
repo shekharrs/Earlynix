@@ -449,40 +449,22 @@ export const FloatingStartupLogos: React.FC = () => {
             animationDelay: item.animationDelay,
           }}
           className={cn(
-            'absolute transition-transform duration-300 ease-out group pointer-events-auto',
+            'absolute transition-transform duration-300 ease-out pointer-events-none',
             item.animation,
             item.hideOnMobile && 'hidden sm:block',
             item.hideOnTablet && 'sm:hidden lg:block'
           )}
         >
-          {/* Tile with exact rotation, depth-of-field blur, and hover de-blur */}
+          {/* Tile with exact rotation and permanent depth-of-field blur */}
           <div
             style={{
               filter: item.blurPx > 0 ? `blur(${item.blurPx}px)` : undefined,
               transform: `rotate(${item.rotation}deg)`,
               opacity: item.opacity,
             }}
-            className="w-full h-full transition-all duration-300 ease-out transform group-hover:!filter-none group-hover:!opacity-100 group-hover:scale-115 group-hover:shadow-2xl group-hover:z-30 cursor-pointer"
+            className="w-full h-full select-none"
           >
             {item.icon}
-
-            {/* Interactive Tooltip Card on Hover */}
-            <div className="opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 delay-75 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1.5 bg-[#171B35] text-white rounded-lg shadow-xl text-left whitespace-nowrap z-50 text-[11px] leading-tight border border-white/10">
-              <div className="font-semibold text-white flex items-center gap-1.5">
-                <span>{item.name}</span>
-                {item.hiringTag && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F47A38] animate-pulse" />
-                )}
-              </div>
-              <div className="text-gray-300 text-[10px]">{item.category}</div>
-              {item.hiringTag && (
-                <div className="text-[#F47A38] text-[9.5px] font-medium mt-0.5">
-                  {item.hiringTag}
-                </div>
-              )}
-              {/* Tooltip beak */}
-              <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#171B35]" />
-            </div>
           </div>
         </div>
       ))}
