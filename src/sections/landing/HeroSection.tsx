@@ -223,8 +223,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
           <DashboardPreview />
         </div>
-        </div>
-      </Container>
-    </section>
-  );
+      </div>
+    </Container>
+  </section>
+);
 };
