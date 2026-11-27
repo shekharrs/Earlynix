@@ -103,4 +103,57 @@
   .bg-brand-forest {
     background-color: #466653;
   }
+
+  /* Floating organic micro-animations for Hero startup logos */
+  .animate-hero-float-1 {
+    animation: hero-float-1 6s ease-in-out infinite;
+  }
+
+  .animate-hero-float-2 {
+    animation: hero-float-2 7.5s ease-in-out infinite;
+  }
+
+  .animate-hero-float-3 {
+    animation: hero-float-3 5.5s ease-in-out infinite;
+  }
+
+  .animate-hero-float-4 {
+    animation: hero-float-4 8.5s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-float-1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(2deg);
+  }
+}
+
+@keyframes hero-float-2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-2.5deg);
+  }
+}
+
+@keyframes hero-float-3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes hero-float-4 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(-1.5deg);
+  }
 }

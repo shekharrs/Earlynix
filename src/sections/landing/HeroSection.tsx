@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
+import { FloatingStartupLogos } from '@/components/hero/FloatingStartupLogos';
 import { useScrollTo } from '@/hooks/useScrollTo';
 import { submitWaitlistRegistration } from '@/features/waitlist/services/waitlist.service';
 
@@ -75,7 +76,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
         aria-hidden="true"
       />
 
-      <Container size="xl">
+      {/* Floating Startup Logos Field (Backdoor / Linear SaaS style) */}
+      <FloatingStartupLogos />
+
+      <Container size="xl" className="relative z-10">
         <div className="text-center max-w-3xl mx-auto space-y-6">
           {/* Target audience pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-border shadow-subtle text-xs font-medium text-brand-midnight">
