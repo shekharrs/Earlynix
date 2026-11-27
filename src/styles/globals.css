@@ -104,17 +104,17 @@
     background-color: #466653;
   }
 
-  /* Signature Brand Gradient (Midnight to Tangerine) */
+  /* Lighter Tone Signature Brand Gradient */
   .bg-brand-gradient {
-    background: linear-gradient(135deg, #171B35 0%, #2A2548 50%, #F47A38 100%);
+    background: linear-gradient(135deg, #EA5A18 0%, #F47A38 50%, #FF8E43 100%);
   }
 
   .bg-brand-gradient-hover {
-    background: linear-gradient(135deg, #1D234A 0%, #352D5A 50%, #FF853E 100%);
+    background: linear-gradient(135deg, #E05010 0%, #F06F2B 50%, #FF8433 100%);
   }
 
   .text-brand-gradient {
-    background: linear-gradient(135deg, #171B35 0%, #2A2548 50%, #F47A38 100%);
+    background: linear-gradient(135deg, #171B35 0%, #3D3560 40%, #F47A38 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }

@@ -63,7 +63,7 @@ export const SignalExplanationSection: React.FC = () => {
           {/* Card 2: Potential Hiring Signal */}
           <div className="rounded-2xl border border-[#F47A38]/30 bg-white p-6 sm:p-8 shadow-card flex flex-col justify-between relative hover:border-[#F47A38]/60 transition-all">
             {/* Top gradient highlight strip */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] rounded-t-2xl" />
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] rounded-t-2xl" />
 
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3.5 border-b border-brand-border-light">

@@ -90,7 +90,7 @@ export const FAQSection: React.FC = () => {
           </div>
           <a
             href="mailto:contact@earlynix.com"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] shadow-md shadow-brand-tangerine/15 hover:shadow-lg hover:shadow-brand-tangerine/25 hover:brightness-105 transition-all shrink-0"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] shadow-md shadow-[#F47A38]/20 hover:shadow-lg hover:shadow-[#F47A38]/30 hover:brightness-105 transition-all shrink-0"
           >
             <Mail className="h-4 w-4" />
             <span>Email the Founders</span>

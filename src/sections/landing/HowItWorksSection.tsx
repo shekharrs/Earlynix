@@ -103,7 +103,7 @@ export const HowItWorksSection: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between mb-5">
                     {/* Signature Gradient Step Number */}
-                    <span className="inline-flex items-center justify-center font-mono text-xs font-bold text-white uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] shadow-sm">
+                    <span className="inline-flex items-center justify-center font-mono text-xs font-bold text-white uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] shadow-sm">
                       Step {item.step}
                     </span>
                     <div className="h-11 w-11 rounded-xl bg-brand-ivory text-brand-midnight flex items-center justify-center border border-brand-border group-hover:border-[#F47A38]/40 group-hover:bg-[#FDF2EC]/50 transition-colors">

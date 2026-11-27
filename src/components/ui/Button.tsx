@@ -25,7 +25,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] text-white hover:from-[#1F254B] hover:via-[#362B57] hover:to-[#FF843D] shadow-md shadow-brand-tangerine/20 hover:shadow-lg hover:shadow-brand-tangerine/30 border border-white/10 font-semibold transition-all duration-200',
+        'bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white hover:from-[#E05010] hover:via-[#F06F2B] hover:to-[#FF8433] shadow-md shadow-[#F47A38]/25 hover:shadow-lg hover:shadow-[#F47A38]/35 border border-white/20 font-semibold transition-all duration-200 active:scale-[0.98]',
       secondary:
         'bg-brand-midnight text-white hover:bg-brand-deep shadow-subtle border border-transparent font-medium',
       outline:

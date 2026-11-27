@@ -56,8 +56,8 @@ export const ComparisonSection: React.FC = () => {
               Traditional Job Boards
             </div>
             <div className="col-span-4 sm:col-span-4 flex items-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] text-white shadow-sm normal-case font-heading text-xs font-bold">
-                <Sparkles className="h-3 w-3 text-[#F47A38]" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white shadow-sm normal-case font-heading text-xs font-bold">
+                <Sparkles className="h-3 w-3 text-white" />
                 <span>Earlynix Copilot</span>
               </span>
             </div>

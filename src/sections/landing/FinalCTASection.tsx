@@ -45,12 +45,17 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
               Get early access to a smarter way to discover opportunities. Join our founding waitlist today.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 relative">
+              {/* Warm radial glow behind button */}
+              <div
+                className="pointer-events-none absolute -inset-2 left-1/2 -translate-x-1/2 w-72 h-16 bg-[#F47A38]/30 rounded-full blur-xl -z-0"
+                aria-hidden="true"
+              />
               <Button
                 variant="primary"
                 size="lg"
                 onClick={handleJoin}
-                className="w-full sm:w-auto text-base font-semibold shadow-md group"
+                className="relative z-10 w-full sm:w-auto text-base font-semibold px-8 py-3.5 rounded-xl shadow-xl shadow-[#F47A38]/25 group"
               >
                 <span>Join the Waitlist</span>
                 <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />

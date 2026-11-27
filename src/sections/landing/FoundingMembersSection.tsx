@@ -88,7 +88,7 @@ export const FoundingMembersSection: React.FC = () => {
           <div id="waitlist" className="lg:col-span-6">
             <div className="bg-white rounded-2xl p-6 sm:p-8 text-brand-text shadow-popover border border-brand-border relative overflow-hidden">
               {/* Signature Gradient Header Accent Bar */}
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38]" />
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43]" />
 
               <div className="mb-5 pb-4 border-b border-brand-border-light text-left">
                 <h3 className="text-xl font-bold font-heading text-brand-midnight">
