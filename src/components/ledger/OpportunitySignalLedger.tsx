@@ -281,11 +281,11 @@ export const OpportunitySignalLedger: React.FC<OpportunitySignalLedgerProps> = (
       </div>
 
       {/* 4. Ledger Ethical Disclaimer Footer */}
-      <div className="px-5 py-3 bg-brand-paper border-t border-brand-border flex flex-col sm:flex-row items-center justify-between text-[11px] text-brand-muted gap-2">
-        <span>
-          <strong>Illustrative preview:</strong> Earlynix explicitly distinguishes confirmed job listings from predictive hiring signals.
+      <div className="px-4 sm:px-5 py-2.5 bg-brand-paper border-t border-brand-border flex flex-col md:flex-row md:items-center justify-between text-[11px] text-brand-muted gap-2.5 sm:gap-4">
+        <span className="leading-relaxed">
+          <strong className="text-brand-ink">Illustrative preview:</strong> Earlynix explicitly distinguishes confirmed job listings from predictive hiring signals.
         </span>
-        <span className="font-mono text-[11px] text-brand-ink font-medium">
+        <span className="font-mono text-[11px] text-brand-ink font-medium shrink-0 whitespace-nowrap self-start md:self-auto">
           Zero confidential or scraped private data
         </span>
       </div>

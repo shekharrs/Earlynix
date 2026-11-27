@@ -25,7 +25,7 @@ export const siteConfig: SiteConfig = {
   url: typeof window !== 'undefined' ? window.location.origin : 'https://earlynix.com',
   ogImage: '/og-image.svg',
   links: {
-    contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string) || 'hello@earlynix.com',
+    contactEmail: (import.meta.env.VITE_CONTACT_EMAIL as string) || 'hello@shekharthakur.in',
     github: 'https://github.com/earlynix',
     twitter: 'https://twitter.com/earlynix',
   },
