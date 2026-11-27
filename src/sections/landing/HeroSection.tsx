@@ -151,17 +151,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               <button
                 type="button"
                 onClick={scrollToDashboard}
-                className="hidden md:flex absolute -right-36 lg:-right-48 -top-3 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
+                className="hidden md:flex absolute -right-40 lg:-right-56 -top-5 lg:-top-7 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
                 aria-label="See live demo: how Earlynix works"
               >
                 {/* Floating Pill Badge */}
-                <span className="mb-2 text-[11px] font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border border-[#F47A38]/35 shadow-xs flex items-center gap-1.5 whitespace-nowrap rotate-2 group-hover:scale-105 group-hover:border-[#EA5A18] group-hover:shadow-md transition-all">
-                  <Sparkles className="h-3 w-3 text-[#F47A38] animate-pulse" />
+                <span className="mb-2 text-xs font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#F47A38]/35 shadow-xs flex items-center gap-1.5 whitespace-nowrap rotate-1 group-hover:scale-105 group-hover:border-[#EA5A18] group-hover:shadow-md transition-all">
+                  <Sparkles className="h-3.5 w-3.5 text-[#F47A38] animate-pulse" />
                   <span>See live demo: how Earlynix works</span>
                 </span>
 
-                {/* Round Loop Spiral Arrow Matching Reference Image */}
-                <SpiralArrow className="w-20 h-24 lg:w-24 lg:h-28 transition-transform duration-200 group-hover:translate-y-1.5 drop-shadow-[0_4px_8px_rgba(244,122,56,0.35)] -rotate-6" />
+                {/* Round Loop Spiral Arrow Matching Reference Image - Sized Up & Vibrant Brand Gradient Colored */}
+                <SpiralArrow className="w-32 h-40 md:w-36 md:h-44 lg:w-44 lg:h-52 transition-transform duration-200 group-hover:translate-y-2 drop-shadow-[0_8px_20px_rgba(244,122,56,0.45)] -rotate-6" />
               </button>
             </span>
           </h1>
