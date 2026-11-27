@@ -46,6 +46,19 @@
     box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--brand-tangerine);
   }
 
+  /* Disable WebKit/Chromium/Safari Autofill blue/yellow background highlight */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: #171923 !important;
+    caret-color: #171923 !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+    background-color: transparent !important;
+  }
+
   /* Text selection */
   ::selection {
     background-color: #F47A38;

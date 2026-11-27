@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           {/* Fast-Action Waitlist Form / Search Box */}
           <div className="pt-2 max-w-xl mx-auto">
             <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-              <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
+              <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] transition-all">
                 <label htmlFor="hero-inline-email" className="sr-only">
                   Email address for waitlist
                 </label>

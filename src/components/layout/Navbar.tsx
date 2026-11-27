@@ -50,10 +50,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+      className={`sticky top-0 z-40 w-full backdrop-blur-md transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-brand-border/80 shadow-xs'
-          : 'bg-brand-ivory/80 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-white/75 border-b border-brand-border/70 shadow-xs'
+          : 'bg-[#F8F7F3]/75 border-b border-transparent'
       }`}
     >
       <Container size="xl">
