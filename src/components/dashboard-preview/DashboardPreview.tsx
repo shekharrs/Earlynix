@@ -324,10 +324,10 @@ export const DashboardPreview: React.FC = () => {
 
           <div className="flex items-center space-x-2">
             <div className="h-5 w-5 rounded-full bg-[#F47A38] text-white flex items-center justify-center font-bold text-[10px]">
-              PS
+              ST
             </div>
             <span className="text-xs font-medium text-gray-200">
-              Priya Sharma
+              Shekhar Thakur
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
             <span className="text-xs text-gray-400 hidden sm:inline font-mono">
