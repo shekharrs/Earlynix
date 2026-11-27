@@ -104,6 +104,21 @@
     background-color: #466653;
   }
 
+  /* Signature Brand Gradient (Midnight to Tangerine) */
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #171B35 0%, #2A2548 50%, #F47A38 100%);
+  }
+
+  .bg-brand-gradient-hover {
+    background: linear-gradient(135deg, #1D234A 0%, #352D5A 50%, #FF853E 100%);
+  }
+
+  .text-brand-gradient {
+    background: linear-gradient(135deg, #171B35 0%, #2A2548 50%, #F47A38 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
   /* Floating organic micro-animations for Hero startup logos */
   .animate-hero-float-1 {
     animation: hero-float-1 6s ease-in-out infinite;

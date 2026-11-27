@@ -35,8 +35,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '7%',
       pixelSize: 50,
       rotation: -8,
-      blurPx: 0, // In-focus foreground
-      opacity: 0.95,
+      blurPx: 2.5, // Atmospheric blur
+      opacity: 0.9,
       animation: 'animate-hero-float-2',
       animationDelay: '-1.5s',
       hideOnMobile: true,
@@ -58,8 +58,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '23%',
       pixelSize: 44,
       rotation: 5,
-      blurPx: 0.8, // Soft midground focus
-      opacity: 0.88,
+      blurPx: 3, // Atmospheric blur
+      opacity: 0.85,
       animation: 'animate-hero-float-1',
       animationDelay: '0s',
       hideOnMobile: true,
@@ -80,8 +80,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '33%',
       pixelSize: 52,
       rotation: 9,
-      blurPx: 0, // In-focus foreground
-      opacity: 1,
+      blurPx: 2.5, // Atmospheric blur
+      opacity: 0.9,
       animation: 'animate-hero-float-3',
       animationDelay: '-2.5s',
       icon: (
@@ -109,8 +109,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '51%',
       pixelSize: 48,
       rotation: -10,
-      blurPx: 0, // In-focus foreground
-      opacity: 0.95,
+      blurPx: 2.8, // Atmospheric blur
+      opacity: 0.9,
       animation: 'animate-hero-float-4',
       animationDelay: '-1.8s',
       icon: (
@@ -276,8 +276,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '6%',
       pixelSize: 52,
       rotation: 8,
-      blurPx: 0, // In-focus foreground
-      opacity: 0.95,
+      blurPx: 2.5, // Atmospheric blur
+      opacity: 0.9,
       animation: 'animate-hero-float-3',
       animationDelay: '-2.5s',
       hideOnMobile: true,
@@ -298,8 +298,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '26%',
       pixelSize: 50,
       rotation: -6,
-      blurPx: 0, // In-focus foreground
-      opacity: 1,
+      blurPx: 2.5, // Atmospheric blur
+      opacity: 0.95,
       animation: 'animate-hero-float-2',
       animationDelay: '-1s',
       icon: (
@@ -319,7 +319,7 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '30%',
       pixelSize: 42,
       rotation: -5,
-      blurPx: 1, // Soft midground focus
+      blurPx: 3, // Atmospheric blur
       opacity: 0.85,
       animation: 'animate-hero-float-1',
       animationDelay: '-3.8s',
@@ -343,8 +343,8 @@ export const FloatingStartupLogos: React.FC = () => {
       top: '52%',
       pixelSize: 48,
       rotation: 5,
-      blurPx: 0, // In-focus foreground
-      opacity: 0.95,
+      blurPx: 2.8, // Atmospheric blur
+      opacity: 0.9,
       animation: 'animate-hero-float-4',
       animationDelay: '-1.5s',
       icon: (

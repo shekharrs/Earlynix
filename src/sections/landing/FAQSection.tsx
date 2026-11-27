@@ -2,6 +2,7 @@ import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Accordion, AccordionItemData } from '@/components/ui/Accordion';
+import { Mail } from 'lucide-react';
 
 export const FAQSection: React.FC = () => {
   const faqItems: AccordionItemData[] = [
@@ -67,7 +68,7 @@ export const FAQSection: React.FC = () => {
   ];
 
   return (
-    <section id="faq" className="py-20 sm:py-28 bg-brand-ivory">
+    <section id="faq" className="py-20 sm:py-28 bg-brand-ivory relative overflow-hidden">
       <Container size="md">
         <SectionHeading
           badge="Got Questions?"
@@ -76,6 +77,25 @@ export const FAQSection: React.FC = () => {
         />
 
         <Accordion items={faqItems} />
+
+        {/* Still have questions banner */}
+        <div className="mt-12 text-center p-6 sm:p-7 bg-white rounded-2xl border border-brand-border shadow-card flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div className="text-left space-y-1">
+            <h4 className="font-bold text-base text-brand-midnight font-heading">
+              Still have questions?
+            </h4>
+            <p className="text-xs text-brand-text-muted leading-relaxed">
+              We are happy to answer any questions about our signal detection, cohorts, or roadmap.
+            </p>
+          </div>
+          <a
+            href="mailto:contact@earlynix.com"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] shadow-md shadow-brand-tangerine/15 hover:shadow-lg hover:shadow-brand-tangerine/25 hover:brightness-105 transition-all shrink-0"
+          >
+            <Mail className="h-4 w-4" />
+            <span>Email the Founders</span>
+          </a>
+        </div>
       </Container>
     </section>
   );

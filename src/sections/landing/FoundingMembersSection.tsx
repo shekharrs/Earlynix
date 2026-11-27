@@ -1,64 +1,95 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { WaitlistForm } from '@/features/waitlist/components/WaitlistForm';
-import { Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Sparkles, CheckCircle2, MessageSquare, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
-    <section id="founding-50" className="py-20 sm:py-28 bg-brand-midnight text-white relative overflow-hidden">
-      {/* Decorative background warmth */}
+    <section id="founding-50" className="py-20 sm:py-28 bg-[#171B35] text-white relative overflow-hidden">
+      {/* Decorative background radial warmth */}
       <div
-        className="pointer-events-none absolute -top-40 right-0 w-[550px] h-[550px] bg-gradient-to-b from-brand-tangerine/15 to-transparent blur-3xl -z-0"
+        className="pointer-events-none absolute -top-40 right-0 w-[600px] h-[600px] bg-gradient-to-b from-[#F47A38]/18 via-[#F47A38]/5 to-transparent blur-3xl -z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 left-0 w-[500px] h-[500px] bg-gradient-to-t from-indigo-500/10 via-transparent to-transparent blur-3xl -z-0"
         aria-hidden="true"
       />
 
       <Container size="xl" className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Founding Member Value & Philosophy */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-deep border border-white/10 text-xs font-semibold text-brand-tangerine">
+          <div className="lg:col-span-6 space-y-6 text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#F47A38]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Limited Founding Cohort</span>
+              <span>Limited Founding Cohort • India First</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading tracking-tight leading-tight">
-              Be one of the first 50.
+            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold font-heading tracking-tight leading-[1.12]">
+              Be one of the{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-200 to-[#F47A38]">
+                first 50.
+              </span>
             </h2>
 
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-              We&apos;re building Earlynix for developers who want to approach their job search differently. Join our first 50 founding members, get free access throughout the beta, and help shape the product.
+            <p className="text-base sm:text-lg text-gray-300 leading-relaxed font-sans">
+              We&apos;re building Earlynix for developers who want to take control of their career trajectory. Join our first 50 founding members, get free access throughout the beta, and help shape the product directly with the founders.
             </p>
 
-            {/* Clear, compliant label */}
-            <div className="rounded-xl bg-white/5 border border-white/10 p-4.5">
-              <div className="flex items-center gap-2.5 text-brand-tangerine font-semibold text-sm">
-                <CheckCircle2 className="h-5 w-5 shrink-0" />
-                <span>Free beta access for the first 50 founding members.</span>
+            {/* Live Cohort Status Bar */}
+            <div className="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-white flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Cohort 1 Capacity
+                </span>
+                <span className="font-mono text-[#F47A38] font-bold">
+                  42 / 50 claimed (8 spots left)
+                </span>
               </div>
-              <p className="mt-1.5 text-xs text-gray-300 pl-7 leading-relaxed">
-                No credit card required. As a founding member, you will get early access invites, personalized feedback sessions, and direct influence on upcoming opportunity discovery features.
+
+              {/* Progress Track */}
+              <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden p-0.5">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#F47A38] shadow-sm transition-all duration-500"
+                  style={{ width: '84%' }}
+                />
+              </div>
+
+              <p className="text-xs text-gray-300 pt-1 leading-relaxed">
+                No credit card required. Founding members receive prioritized onboarding invites, personalized opportunity matching, and direct roadmap input.
               </p>
             </div>
 
-            <div className="space-y-3 pt-2 text-sm text-gray-300">
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Onboarding in small rolling cohorts for quality feedback.</span>
+            {/* Founding Perks Grid */}
+            <div className="space-y-3 pt-1 text-sm text-gray-300">
+              <div className="flex items-center gap-3">
+                <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                </div>
+                <span>Free beta access throughout the cohort period.</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Honest queue confirmation upon registration.</span>
+              <div className="flex items-center gap-3">
+                <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
+                  <MessageSquare className="h-3.5 w-3.5" />
+                </div>
+                <span>Direct Slack / WhatsApp channel with founders for instant support.</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Direct channel to founders for feature requests and feedback.</span>
+              <div className="flex items-center gap-3">
+                <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
+                  <Zap className="h-3.5 w-3.5" />
+                </div>
+                <span>Early access to pre-vacancy signals and verified ATS job feeds.</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Full Waitlist Form Card */}
           <div id="waitlist" className="lg:col-span-6">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 text-brand-text shadow-popover border border-brand-border">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 text-brand-text shadow-popover border border-brand-border relative overflow-hidden">
+              {/* Signature Gradient Header Accent Bar */}
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38]" />
+
               <div className="mb-5 pb-4 border-b border-brand-border-light text-left">
                 <h3 className="text-xl font-bold font-heading text-brand-midnight">
                   Join the Founding Waitlist

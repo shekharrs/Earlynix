@@ -33,8 +33,14 @@ export const ComparisonSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-brand-border">
-      <Container size="xl">
+    <section id="why-earlynix" className="py-20 sm:py-28 bg-white border-b border-brand-border relative overflow-hidden">
+      {/* Background radial warmth */}
+      <div
+        className="pointer-events-none absolute -top-40 left-1/3 w-[600px] h-[400px] bg-gradient-to-b from-[#F47A38]/5 via-transparent to-transparent blur-3xl -z-0"
+        aria-hidden="true"
+      />
+
+      <Container size="xl" className="relative z-10">
         <SectionHeading
           badge="Differentiation"
           title="Go beyond traditional job discovery."
@@ -42,16 +48,18 @@ export const ComparisonSection: React.FC = () => {
         />
 
         {/* Comparison Table */}
-        <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-subtle overflow-hidden">
+        <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-card overflow-hidden">
           {/* Header Row */}
-          <div className="grid grid-cols-12 bg-brand-ivory border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight">
+          <div className="grid grid-cols-12 bg-[#F8F7F3] border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight items-center">
             <div className="col-span-4 sm:col-span-4">Capability</div>
             <div className="col-span-4 sm:col-span-4 text-brand-text-muted">
               Traditional Job Boards
             </div>
-            <div className="col-span-4 sm:col-span-4 text-brand-tangerine flex items-center gap-1">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Earlynix Copilot</span>
+            <div className="col-span-4 sm:col-span-4 flex items-center">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#171B35] via-[#2A2345] to-[#F47A38] text-white shadow-sm normal-case font-heading text-xs font-bold">
+                <Sparkles className="h-3 w-3 text-[#F47A38]" />
+                <span>Earlynix Copilot</span>
+              </span>
             </div>
           </div>
 
@@ -60,8 +68,9 @@ export const ComparisonSection: React.FC = () => {
             {comparisonData.map((item, idx) => (
               <div
                 key={item.feature}
-                className={`grid grid-cols-12 p-4 sm:p-5 text-xs sm:text-sm items-center transition-colors ${idx % 2 === 0 ? 'bg-white' : 'bg-brand-ivory/30'
-                  }`}
+                className={`grid grid-cols-12 p-4 sm:p-5 text-xs sm:text-sm items-center transition-colors hover:bg-[#FDF2EC]/40 ${
+                  idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAF8]'
+                }`}
               >
                 {/* Feature Name */}
                 <div className="col-span-4 sm:col-span-4 font-bold font-heading text-brand-midnight pr-2">
@@ -85,10 +94,12 @@ export const ComparisonSection: React.FC = () => {
         </div>
 
         {/* Ethical Positioning Policy Note */}
-        <div className="mt-8 max-w-3xl mx-auto rounded-xl bg-brand-ivory border border-brand-border p-4 flex items-start gap-3 text-xs text-brand-text-muted">
-          <ShieldAlert className="h-4 w-4 text-brand-midnight shrink-0 mt-0.5" />
-          <p>
-            <strong>Transparent Discovery Policy:</strong> Earlynix does not claim exclusive access to &quot;hidden jobs&quot; or guaranteed hiring opportunities. A published vacancy is a confirmed listing; a hiring signal represents indicative data (e.g. funding, repo activity, or team growth), allowing you to research and connect proactively before an opportunity becomes saturated.
+        <div className="mt-8 max-w-3xl mx-auto rounded-2xl bg-[#F8F7F3] border border-brand-border p-4.5 flex items-start gap-3.5 text-xs text-brand-text-muted shadow-subtle text-left">
+          <div className="h-7 w-7 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 mt-0.5">
+            <ShieldAlert className="h-4 w-4 text-brand-midnight" />
+          </div>
+          <p className="leading-relaxed">
+            <strong className="text-brand-midnight">Transparent Discovery Policy:</strong> Earlynix does not claim exclusive access to &quot;hidden jobs&quot; or guaranteed hiring opportunities. A published vacancy is a confirmed listing; a hiring signal represents indicative data (e.g. funding, repo activity, or team growth), allowing you to research and connect proactively before an opportunity becomes saturated.
           </p>
         </div>
       </Container>
