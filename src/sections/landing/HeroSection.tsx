@@ -112,15 +112,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
                 a job board yet.
               </span>
 
-              {/* Handcrafted Compact Spiral Loop Arrow (As Shown in Reference Image) */}
+              {/* Studio Handcrafted Spiral Loop Arrow pointing down to Dashboard Preview */}
               <button
                 type="button"
                 onClick={scrollToDashboard}
-                className="hidden md:flex absolute -right-28 lg:-right-36 -top-2 lg:-top-4 group cursor-pointer select-none z-20 focus:outline-none focus-visible:outline-none"
+                className="hidden md:flex absolute left-full ml-3 lg:ml-4 -top-2 lg:-top-4 group cursor-pointer select-none z-20 focus:outline-none focus-visible:outline-none"
                 aria-label="Scroll to interactive dashboard preview"
               >
-                {/* Round Loop Spiral Arrow Matching Reference Image - Sized Up & Vibrant Brand Gradient Colored */}
-                <SpiralArrow className="w-32 h-40 md:w-36 md:h-44 lg:w-44 lg:h-52 transition-transform duration-200 group-hover:translate-y-2 drop-shadow-[0_8px_20px_rgba(244,122,56,0.45)] -rotate-6" />
+                <SpiralArrow className="w-20 h-28 md:w-24 md:h-32 lg:w-28 lg:h-36 transition-all duration-200 group-hover:translate-y-1.5 group-hover:scale-105" />
               </button>
             </span>
           </h1>
