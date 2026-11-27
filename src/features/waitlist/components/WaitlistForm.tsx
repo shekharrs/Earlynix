@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -18,12 +18,14 @@ import { cn } from '@/lib/utils';
 interface WaitlistFormProps {
   className?: string;
   variant?: 'inline' | 'card';
+  initialEmail?: string;
   onSuccess?: () => void;
 }
 
 export const WaitlistForm: React.FC<WaitlistFormProps> = ({
   className,
   variant = 'card',
+  initialEmail,
   onSuccess,
 }) => {
   const [submissionState, setSubmissionState] = useState<{
@@ -49,13 +51,19 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
   } = useForm<WaitlistInput>({
     resolver: zodResolver(waitlistSchema),
     defaultValues: {
-      email: '',
+      email: initialEmail || '',
       fullName: '',
       experience: undefined,
       preferredRole: undefined,
       hp_field: '',
     },
   });
+
+  useEffect(() => {
+    if (initialEmail) {
+      setValue('email', initialEmail, { shouldValidate: true });
+    }
+  }, [initialEmail, setValue]);
 
   const currentExperience = watch('experience');
   const currentPreferredRole = watch('preferredRole');

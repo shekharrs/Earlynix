@@ -5,11 +5,13 @@ import { WaitlistForm } from './WaitlistForm';
 interface WaitlistModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialEmail?: string;
 }
 
 export const WaitlistModal: React.FC<WaitlistModalProps> = ({
   isOpen,
   onClose,
+  initialEmail,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -77,7 +79,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
         </div>
 
         {/* Form */}
-        <WaitlistForm variant="inline" />
+        <WaitlistForm variant="inline" initialEmail={initialEmail} />
       </div>
     </div>
   );

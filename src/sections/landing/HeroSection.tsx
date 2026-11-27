@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Sparkles,
-  CheckCircle2,
   AlertCircle,
   Mail,
   Check,
@@ -13,22 +12,14 @@ import { DashboardPreview } from '@/components/dashboard-preview/DashboardPrevie
 import { FloatingStartupLogos } from '@/components/hero/FloatingStartupLogos';
 import { SpiralArrow } from '@/components/common/SpiralArrow';
 import { useScrollTo } from '@/hooks/useScrollTo';
-import { submitWaitlistRegistration } from '@/features/waitlist/services/waitlist.service';
 
 interface HeroSectionProps {
-  onJoinClick?: () => void;
+  onJoinClick?: (email?: string) => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
   const { scrollTo } = useScrollTo();
   const [inlineEmail, setInlineEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionStatus, setSubmissionStatus] = useState<{
-    submitted: boolean;
-    isDuplicate: boolean;
-    message: string;
-    email: string;
-  } | null>(null);
   const [inlineError, setInlineError] = useState<string | null>(null);
 
   const scrollToDashboard = () => {
@@ -40,48 +31,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
     }
   };
 
-  const handleInlineSubmit = async (e: React.FormEvent) => {
+  const handleInlineSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setInlineError(null);
 
     const emailTrimmed = inlineEmail.trim().toLowerCase();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailTrimmed) {
-      setInlineError('Please enter your email address.');
-      return;
-    }
-
-    if (!emailRegex.test(emailTrimmed)) {
+    if (emailTrimmed && !emailRegex.test(emailTrimmed)) {
       setInlineError('Please provide a valid email address.');
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      const result = await submitWaitlistRegistration({
-        email: emailTrimmed,
-        fullName: '',
-        experience: undefined,
-        preferredRole: undefined,
-        hp_field: '',
-      });
-
-      if (result.success) {
-        setSubmissionStatus({
-          submitted: true,
-          isDuplicate: !!result.isDuplicate,
-          message: result.message,
-          email: emailTrimmed,
-        });
-        setInlineEmail('');
-      } else {
-        setInlineError(result.message);
-      }
-    } catch {
-      setInlineError('Unable to register at this time. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+    if (onJoinClick) {
+      onJoinClick(emailTrimmed);
+    } else {
+      scrollTo('#waitlist');
     }
   };
 
@@ -111,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           {/* Social Proof & Exclusivity Cohort Pill */}
           <button
             type="button"
-            onClick={onJoinClick || (() => scrollTo('#waitlist'))}
+            onClick={() => (onJoinClick ? onJoinClick() : scrollTo('#waitlist'))}
             className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-brand-border shadow-subtle text-xs text-brand-midnight hover:border-brand-tangerine/40 hover:shadow-card transition-all cursor-pointer"
           >
             {/* Cohort Avatar Stack */}
@@ -151,15 +116,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               <button
                 type="button"
                 onClick={scrollToDashboard}
-                className="hidden md:flex absolute -right-40 lg:-right-56 -top-5 lg:-top-7 flex-col items-center group cursor-pointer select-none z-20 focus:outline-none"
-                aria-label="See live demo: how Earlynix works"
+                className="hidden md:flex absolute -right-28 lg:-right-36 -top-2 lg:-top-4 group cursor-pointer select-none z-20 focus:outline-none focus-visible:outline-none"
+                aria-label="Scroll to interactive dashboard preview"
               >
-                {/* Floating Pill Badge */}
-                <span className="mb-2 text-xs font-heading font-extrabold text-[#EA5A18] bg-white/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-[#F47A38]/35 shadow-xs flex items-center gap-1.5 whitespace-nowrap rotate-1 group-hover:scale-105 group-hover:border-[#EA5A18] group-hover:shadow-md transition-all">
-                  <Sparkles className="h-3.5 w-3.5 text-[#F47A38] animate-pulse" />
-                  <span>See live demo: how Earlynix works</span>
-                </span>
-
                 {/* Round Loop Spiral Arrow Matching Reference Image - Sized Up & Vibrant Brand Gradient Colored */}
                 <SpiralArrow className="w-32 h-40 md:w-36 md:h-44 lg:w-44 lg:h-52 transition-transform duration-200 group-hover:translate-y-2 drop-shadow-[0_8px_20px_rgba(244,122,56,0.45)] -rotate-6" />
               </button>
@@ -173,73 +132,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
 
           {/* Fast-Action Waitlist Form / Search Box */}
           <div className="pt-2 max-w-xl mx-auto">
-            {submissionStatus?.submitted ? (
-              <div className="rounded-2xl bg-white border border-brand-border p-5 shadow-card flex items-center justify-between gap-4 text-left animate-fadeIn">
-                <div className="flex items-center gap-3.5">
-                  <div className="h-10 w-10 rounded-full bg-emerald-50 text-brand-success flex items-center justify-center shrink-0 border border-emerald-200/60">
-                    <CheckCircle2 className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-brand-midnight">
-                      {submissionStatus.isDuplicate
-                        ? "You're already on the founding waitlist!"
-                        : "You're on the Founding Waitlist!"}
-                    </h4>
-                    <p className="text-xs text-brand-text-muted mt-0.5">
-                      {submissionStatus.message}
-                    </p>
-                  </div>
+            <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
+              <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
+                <label htmlFor="hero-inline-email" className="sr-only">
+                  Email address for waitlist
+                </label>
+                <div className="flex items-center flex-1 pl-3 text-brand-text-muted">
+                  <Mail className="h-4 w-4 shrink-0 text-brand-text-muted mr-2.5" />
+                  <input
+                    id="hero-inline-email"
+                    type="email"
+                    value={inlineEmail}
+                    onChange={(e) => {
+                      setInlineEmail(e.target.value);
+                      if (inlineError) setInlineError(null);
+                    }}
+                    placeholder="Enter your email (e.g. alex@example.com)"
+                    className="w-full text-sm bg-transparent border-0 text-brand-text placeholder:text-brand-text-muted/80 outline-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:shadow-none shadow-none"
+                    style={{ outline: 'none', boxShadow: 'none' }}
+                  />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSubmissionStatus(null)}
-                  className="text-xs text-brand-tangerine font-semibold hover:underline shrink-0"
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  className="whitespace-nowrap px-6 py-2.5 rounded-xl font-semibold shadow-sm group"
                 >
-                  Reset
-                </button>
+                  <span>Join the First 50</span>
+                  <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
+                </Button>
               </div>
-            ) : (
-              <form onSubmit={handleInlineSubmit} className="space-y-2 text-left" noValidate>
-                <div className="flex flex-col sm:flex-row items-stretch gap-2 bg-white p-2 rounded-2xl border border-brand-border shadow-xl shadow-brand-midnight/[0.04] focus-within:border-brand-tangerine focus-within:ring-2 focus-within:ring-brand-tangerine/20 transition-all">
-                  <label htmlFor="hero-inline-email" className="sr-only">
-                    Email address for waitlist
-                  </label>
-                  <div className="flex items-center flex-1 pl-3 text-brand-text-muted">
-                    <Mail className="h-4 w-4 shrink-0 text-brand-text-muted mr-2.5" />
-                    <input
-                      id="hero-inline-email"
-                      type="email"
-                      required
-                      value={inlineEmail}
-                      onChange={(e) => setInlineEmail(e.target.value)}
-                      placeholder="Enter your email (e.g. alex@example.com)"
-                      className="w-full text-sm bg-transparent border-0 text-brand-text placeholder:text-brand-text-muted/80 focus:outline-none"
-                      disabled={isSubmitting}
-                    />
-                  </div>
 
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={isSubmitting}
-                    className="whitespace-nowrap px-6 py-2.5 rounded-xl font-semibold shadow-sm group"
-                  >
-                    <span>Join the First 50</span>
-                    {!isSubmitting && (
-                      <ArrowRight className="h-4 w-4 ml-1.5 transition-transform group-hover:translate-x-1" />
-                    )}
-                  </Button>
-                </div>
-
-                {inlineError && (
-                  <p className="text-xs text-brand-error flex items-center gap-1.5 pl-3 pt-0.5" role="alert">
-                    <AlertCircle className="h-3.5 w-3.5" />
-                    <span>{inlineError}</span>
-                  </p>
-                )}
-              </form>
-            )}
+              {inlineError && (
+                <p className="text-xs text-brand-error flex items-center gap-1.5 pl-3 pt-0.5" role="alert">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  <span>{inlineError}</span>
+                </p>
+              )}
+            </form>
 
             {/* Backdoor-Style Conversion Trust Badges */}
             <div className="pt-3.5 flex flex-wrap items-center justify-center gap-y-2 gap-x-5 text-xs text-brand-text-muted">
@@ -275,7 +206,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               <span>•</span>
               <button
                 type="button"
-                onClick={onJoinClick || (() => scrollTo('#waitlist'))}
+                onClick={() => (onJoinClick ? onJoinClick() : scrollTo('#waitlist'))}
                 className="inline-flex items-center gap-1 hover:text-brand-midnight transition-colors cursor-pointer"
               >
                 <Sparkles className="h-3 w-3 text-brand-tangerine" />

@@ -12,12 +12,16 @@ import { WaitlistModal } from '@/features/waitlist/components/WaitlistModal';
 
 export const LandingPage: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [waitlistEmail, setWaitlistEmail] = useState('');
 
-  const openWaitlistModal = () => setIsModalOpen(true);
+  const openWaitlistModal = (email?: string) => {
+    setWaitlistEmail(email || '');
+    setIsModalOpen(true);
+  };
   const closeWaitlistModal = () => setIsModalOpen(false);
 
   return (
-    <PageLayout onOpenWaitlist={openWaitlistModal}>
+    <PageLayout onOpenWaitlist={() => openWaitlistModal()}>
       <SEO />
       <HeroSection onJoinClick={openWaitlistModal} />
       <ProblemSection />
@@ -25,10 +29,14 @@ export const LandingPage: React.FC = () => {
       <ComparisonSection />
       <FoundingMembersSection />
       <FAQSection />
-      <FinalCTASection onJoinClick={openWaitlistModal} />
+      <FinalCTASection onJoinClick={() => openWaitlistModal()} />
 
       {/* Global Waitlist Quick Modal */}
-      <WaitlistModal isOpen={isModalOpen} onClose={closeWaitlistModal} />
+      <WaitlistModal
+        isOpen={isModalOpen}
+        onClose={closeWaitlistModal}
+        initialEmail={waitlistEmail}
+      />
     </PageLayout>
   );
 };
