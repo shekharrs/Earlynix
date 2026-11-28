@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X, ShieldCheck } from 'lucide-react';
 import { WaitlistForm } from './WaitlistForm';
 
 interface WaitlistModalProps {
@@ -64,7 +64,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
         {/* Modal Header */}
         <div className="mb-6 text-left">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-tangerine-light text-brand-tangerine text-xs font-semibold mb-2">
-            <Sparkles className="h-3.5 w-3.5" />
+            <ShieldCheck className="h-3.5 w-3.5" />
             <span>Founding 50 Beta Access</span>
           </div>
           <h2

@@ -2,7 +2,7 @@ import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { useScrollTo } from '@/hooks/useScrollTo';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Shield } from 'lucide-react';
 
 interface FinalCTASectionProps {
   onJoinClick?: () => void;
@@ -33,7 +33,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
 
           <div className="relative z-10 max-w-2xl mx-auto space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-tangerine text-xs font-semibold">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Shield className="h-3.5 w-3.5" />
               <span>Founding Cohort</span>
             </span>
 

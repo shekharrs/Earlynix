@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { WaitlistForm } from '@/features/waitlist/components/WaitlistForm';
-import { Sparkles, CheckCircle2, MessageSquare, Zap } from 'lucide-react';
+import { Shield, CheckCircle2, MessageSquare, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
@@ -21,7 +21,7 @@ export const FoundingMembersSection: React.FC = () => {
           {/* Left Column: Founding Member Value & Philosophy */}
           <div className="lg:col-span-6 space-y-6 text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#F47A38]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Shield className="h-3.5 w-3.5" />
               <span>Limited Founding Cohort • India First</span>
             </div>
 

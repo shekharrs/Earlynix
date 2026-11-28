@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Check, X, ShieldAlert, Sparkles } from 'lucide-react';
+import { Check, X, ShieldAlert, Command } from 'lucide-react';
 
 export const ComparisonSection: React.FC = () => {
   const comparisonData = [
@@ -58,7 +58,7 @@ export const ComparisonSection: React.FC = () => {
             </div>
             <div className="col-span-4 sm:col-span-4 flex items-center">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white shadow-sm normal-case font-heading text-xs font-bold">
-                <Sparkles className="h-3 w-3 text-white" />
+                <Command className="h-3.5 w-3.5 text-white" />
                 <span>Earlynix Copilot</span>
               </span>
             </div>

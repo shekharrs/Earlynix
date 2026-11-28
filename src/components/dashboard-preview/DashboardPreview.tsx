@@ -3,7 +3,8 @@ import {
   Search,
   CheckCircle2,
   ArrowUpRight,
-  Sparkles,
+  Send,
+  Compass,
   Bookmark,
   Copy,
   Check,
@@ -665,8 +666,8 @@ export const DashboardPreview: React.FC = () => {
               <span>Earlynix</span>
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
-            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-brand-tangerine bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10">
-              <Sparkles className="h-2.5 w-2.5" />
+            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-brand-tangerine bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-tangerine animate-pulse" />
               <span className="hidden sm:inline">Interactive Product Preview</span>
               <span className="sm:hidden">Preview</span>
             </span>
@@ -886,7 +887,7 @@ export const DashboardPreview: React.FC = () => {
                 : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
             }`}
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-200 shrink-0" />
+            <Send className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">Outreach: {selectedItem.company}</span>
           </button>
         </div>
@@ -1080,7 +1081,7 @@ export const DashboardPreview: React.FC = () => {
                   {/* Mobile Tap Cue */}
                   <div className="lg:hidden mt-2.5 pt-2 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-bold text-[#EA5A18]">
                     <span className="flex items-center gap-1">
-                      <Sparkles className="h-3 w-3" />
+                      <Send className="h-3 w-3" />
                       Tap to view tailored outreach &amp; fit
                     </span>
                     <span className="flex items-center gap-0.5 text-brand-midnight">
@@ -1175,7 +1176,7 @@ export const DashboardPreview: React.FC = () => {
                     : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
+                <Send className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
                 <span className="font-heading font-bold truncate">Personalized Outreach</span>
               </button>
               <button
@@ -1205,7 +1206,7 @@ export const DashboardPreview: React.FC = () => {
                 {/* Heading */}
                 <div className="flex items-center justify-between pb-0.5">
                   <h4 className="text-xs font-bold font-heading text-brand-midnight flex items-center gap-1.5">
-                    <Sparkles className="h-3.5 w-3.5 text-[#F47A38]" />
+                    <Send className="h-3.5 w-3.5 text-[#F47A38]" />
                     <span>Personalized Outreach</span>
                   </h4>
                   <span className="text-[10px] font-mono text-brand-text-muted">
@@ -1346,7 +1347,7 @@ export const DashboardPreview: React.FC = () => {
 
                 {/* Signal Hook Explanation */}
                 <div className="rounded-xl bg-[#FDF2EC] p-2.5 border border-[#F47A38]/30 text-[11px] text-brand-midnight flex items-start gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
+                  <Compass className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
                   <span>
                     <strong>Context hook:</strong> Anchored on{' '}
                     <span className="font-semibold text-[#EA5A18]">

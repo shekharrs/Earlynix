@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Compass, Briefcase, Send, CheckSquare2, ShieldCheck, CheckCircle2, Sparkles } from 'lucide-react';
+import { Compass, Briefcase, Send, CheckSquare2, ShieldCheck, CheckCircle2, Radio } from 'lucide-react';
 
 export const HowItWorksSection: React.FC = () => {
   const steps = [
@@ -38,8 +38,8 @@ export const HowItWorksSection: React.FC = () => {
           <span className="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-brand-success border border-emerald-200 font-semibold text-[11px] flex items-center gap-1.5 shadow-sm">
             <CheckCircle2 className="h-3.5 w-3.5" /> Confirmed Jobs (6)
           </span>
-          <span className="px-2.5 py-1.5 rounded-lg bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30 font-semibold text-[11px] flex items-center gap-1 shadow-sm">
-            <Sparkles className="h-3 w-3" /> Early Signals (8)
+          <span className="px-2.5 py-1.5 rounded-lg bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30 font-semibold text-[11px] flex items-center gap-1.5 shadow-sm">
+            <Radio className="h-3 w-3 text-[#F47A38] animate-pulse" /> Early Signals (8)
           </span>
         </div>
       ),
