@@ -49,49 +49,49 @@ export const ComparisonSection: React.FC = () => {
 
         {/* Comparison Table */}
         <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-card overflow-x-auto">
-          <div className="min-w-[560px] sm:min-w-full">
+          <div className="min-w-[620px] sm:min-w-full">
             {/* Header Row */}
-          <div className="grid grid-cols-12 bg-[#F8F7F3] border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight items-center">
-            <div className="col-span-4 sm:col-span-4">Capability</div>
-            <div className="col-span-4 sm:col-span-4 text-brand-text-muted">
-              Traditional Job Boards
-            </div>
-            <div className="col-span-4 sm:col-span-4 flex items-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white shadow-sm normal-case font-heading text-xs font-bold">
-                <Command className="h-3.5 w-3.5 text-white" />
-                <span>Earlynix Copilot</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Body Rows */}
-          <div className="divide-y divide-brand-border-light">
-            {comparisonData.map((item, idx) => (
-              <div
-                key={item.feature}
-                className={`grid grid-cols-12 p-4 sm:p-5 text-xs sm:text-sm items-center transition-colors hover:bg-[#FDF2EC]/40 ${
-                  idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAF8]'
-                }`}
-              >
-                {/* Feature Name */}
-                <div className="col-span-4 sm:col-span-4 font-bold font-heading text-brand-midnight pr-2">
-                  {item.feature}
-                </div>
-
-                {/* Traditional Platforms */}
-                <div className="col-span-4 sm:col-span-4 text-brand-text-muted pr-2 flex items-start gap-1.5 sm:gap-2">
-                  <X className="h-4 w-4 text-brand-error shrink-0 mt-0.5" />
-                  <span className="leading-snug">{item.traditional}</span>
-                </div>
-
-                {/* Earlynix */}
-                <div className="col-span-4 sm:col-span-4 font-medium text-brand-midnight flex items-start gap-1.5 sm:gap-2">
-                  <Check className="h-4 w-4 text-brand-success shrink-0 mt-0.5 font-bold" />
-                  <span className="leading-snug">{item.earlynix}</span>
-                </div>
+            <div className="grid grid-cols-12 gap-x-3 sm:gap-x-6 bg-[#F8F7F3] border-b border-brand-border p-4 sm:p-5 text-xs font-bold uppercase tracking-wider text-brand-midnight items-center">
+              <div className="col-span-4">Capability</div>
+              <div className="col-span-4 text-brand-text-muted">
+                Traditional Job Boards
               </div>
-            ))}
-          </div>
+              <div className="col-span-4 flex items-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white shadow-sm normal-case font-heading text-xs font-bold whitespace-nowrap">
+                  <Command className="h-3.5 w-3.5 text-white shrink-0" />
+                  <span>Earlynix Copilot</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Body Rows */}
+            <div className="divide-y divide-brand-border-light">
+              {comparisonData.map((item, idx) => (
+                <div
+                  key={item.feature}
+                  className={`grid grid-cols-12 gap-x-3 sm:gap-x-6 p-4 sm:p-5 text-xs sm:text-sm items-center transition-colors hover:bg-[#FDF2EC]/40 ${
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFAF8]'
+                  }`}
+                >
+                  {/* Feature Name */}
+                  <div className="col-span-4 font-bold font-heading text-brand-midnight">
+                    {item.feature}
+                  </div>
+
+                  {/* Traditional Platforms */}
+                  <div className="col-span-4 text-brand-text-muted flex items-start gap-1.5 sm:gap-2">
+                    <X className="h-4 w-4 text-brand-error shrink-0 mt-0.5" />
+                    <span className="leading-snug">{item.traditional}</span>
+                  </div>
+
+                  {/* Earlynix */}
+                  <div className="col-span-4 font-medium text-brand-midnight flex items-start gap-1.5 sm:gap-2">
+                    <Check className="h-4 w-4 text-brand-success shrink-0 mt-0.5 font-bold" />
+                    <span className="leading-snug">{item.earlynix}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

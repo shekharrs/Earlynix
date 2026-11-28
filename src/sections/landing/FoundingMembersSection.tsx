@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { WaitlistForm } from '@/features/waitlist/components/WaitlistForm';
-import { Shield, CheckCircle2, Mail, Zap } from 'lucide-react';
+import { Shield, CheckCircle2, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
@@ -68,12 +68,6 @@ export const FoundingMembersSection: React.FC = () => {
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
                 <span>Free beta access throughout the cohort period.</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
-                  <Mail className="h-3.5 w-3.5" />
-                </div>
-                <span>Direct email access to the founders with replies within 24 hours.</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
