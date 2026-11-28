@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   OPPORTUNITIES_DATA,
   OpportunityItem,
@@ -15,24 +15,109 @@ import {
   ChevronRight,
   Briefcase,
   MapPin,
+  Play,
+  Pause,
 } from 'lucide-react';
 
+export interface MobileStep {
+  stepNumber: string;
+  stepTitle: string;
+  shortLabel: string;
+  badge: string;
+  oppIndex: number;
+  tab: 'details' | 'outreach';
+  tone: OutreachTone;
+  actionSummary: string;
+}
+
+export const MOBILE_STEPS: MobileStep[] = [
+  {
+    stepNumber: '01',
+    stepTitle: 'Discover Opportunities',
+    shortLabel: '1. Discover',
+    badge: 'Step 1: Verified Job Vacancy',
+    oppIndex: 0, // PayMesh Technologies
+    tab: 'details',
+    tone: 'technical',
+    actionSummary: 'Verified ATS listing with stack & salary benchmark',
+  },
+  {
+    stepNumber: '02',
+    stepTitle: 'Detect Early Signals',
+    shortLabel: '2. Signals',
+    badge: 'Step 2: Pre-Vacancy Hiring Signal',
+    oppIndex: 1, // KubeScale Infrastructure
+    tab: 'details',
+    tone: 'technical',
+    actionSummary: 'Monitors executive hiring, funding & repo momentum',
+  },
+  {
+    stepNumber: '03',
+    stepTitle: 'Identify Decision Makers',
+    shortLabel: '3. Contacts',
+    badge: 'Step 3: Engineering Decision Maker',
+    oppIndex: 2, // DataOrbit Systems
+    tab: 'details',
+    tone: 'growth',
+    actionSummary: 'Uncovers direct engineering managers & founders',
+  },
+  {
+    stepNumber: '04',
+    stepTitle: 'Tailored Outreach Draft',
+    shortLabel: '4. Outreach',
+    badge: 'Step 4: AI Contextual Outreach',
+    oppIndex: 1, // KubeScale tailored cold email
+    tab: 'outreach',
+    tone: 'product',
+    actionSummary: 'Drafts high-converting pitch citing verified context hook',
+  },
+];
+
 export const MobileOpportunityCard: React.FC = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState<'details' | 'outreach'>('details');
-  const [tone, setTone] = useState<OutreachTone>('technical');
+  const [currentStepIdx, setCurrentStepIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [manualTab, setManualTab] = useState<'details' | 'outreach' | null>(null);
+  const [manualTone, setManualTone] = useState<OutreachTone | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const currentOpp: OpportunityItem = OPPORTUNITIES_DATA[currentIndex];
-  const activeVariation = currentOpp.outreachVariations[tone];
+  const currentStep = MOBILE_STEPS[currentStepIdx];
+  const currentOpp: OpportunityItem = OPPORTUNITIES_DATA[currentStep.oppIndex];
+  const activeTab = manualTab ?? currentStep.tab;
+  const activeTone = manualTone ?? currentStep.tone;
+  const activeVariation = currentOpp.outreachVariations[activeTone];
+
+  // Auto-cycle through the 4 steps automatically every 4.5 seconds
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const timer = setInterval(() => {
+      setCurrentStepIdx((prev) => (prev + 1) % MOBILE_STEPS.length);
+      setManualTab(null);
+      setManualTone(null);
+      setCopied(false);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPlaying]);
+
+  const handleSelectStep = (idx: number) => {
+    setCurrentStepIdx(idx);
+    setManualTab(null);
+    setManualTone(null);
+    setCopied(false);
+  };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % OPPORTUNITIES_DATA.length);
+    setCurrentStepIdx((prev) => (prev + 1) % MOBILE_STEPS.length);
+    setManualTab(null);
+    setManualTone(null);
     setCopied(false);
   };
 
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + OPPORTUNITIES_DATA.length) % OPPORTUNITIES_DATA.length);
+    setCurrentStepIdx((prev) => (prev - 1 + MOBILE_STEPS.length) % MOBILE_STEPS.length);
+    setManualTab(null);
+    setManualTone(null);
     setCopied(false);
   };
 
@@ -53,23 +138,88 @@ export const MobileOpportunityCard: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Preview Badge */}
-      <div className="flex items-center justify-between mb-2 px-1">
+      {/* Header: Live Radar Badge + Step Counter + Play/Pause */}
+      <div className="flex items-center justify-between mb-2.5 px-1">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-brand-border shadow-2xs">
           <span className="relative flex h-1.5 w-1.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-tangerine opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-tangerine" />
           </span>
-          Product Preview
+          Interactive Walkthrough
         </span>
-        <span className="text-[10px] font-mono text-brand-text-muted">
-          {currentIndex + 1} of {OPPORTUNITIES_DATA.length}
-        </span>
+
+        {/* Automated Play/Pause Toggle & Current Step */}
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] font-mono font-bold text-[#EA5A18]">
+            Step {currentStep.stepNumber} of 04
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            className="p-1 rounded-md bg-white border border-brand-border text-brand-midnight hover:bg-gray-100 transition-colors shadow-2xs cursor-pointer"
+            title={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
+            aria-label={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
+          >
+            {isPlaying ? (
+              <Pause className="h-3 w-3 text-brand-midnight" />
+            ) : (
+              <Play className="h-3 w-3 text-[#EA5A18] fill-current" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* 4 Interactive Progress Bars (like mobile story segments) */}
+      <div className="grid grid-cols-4 gap-1.5 mb-2.5 px-0.5">
+        {MOBILE_STEPS.map((step, idx) => {
+          const isActive = idx === currentStepIdx;
+          const isPassed = idx < currentStepIdx;
+          return (
+            <button
+              key={step.stepNumber}
+              type="button"
+              onClick={() => handleSelectStep(idx)}
+              className="flex flex-col gap-1 text-left cursor-pointer group"
+            >
+              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden relative w-full">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-amber-400 to-[#F47A38] w-full shadow-[0_0_8px_rgba(244,122,56,0.6)]'
+                      : isPassed
+                      ? 'bg-brand-tangerine w-full opacity-80'
+                      : 'w-0'
+                  }`}
+                />
+              </div>
+              <span
+                className={`text-[9px] font-mono tracking-tight truncate transition-colors ${
+                  isActive
+                    ? 'text-brand-midnight font-bold'
+                    : 'text-brand-text-muted group-hover:text-brand-midnight'
+                }`}
+              >
+                {step.shortLabel}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Mobile Card */}
       <div className="bg-white rounded-2xl border border-brand-border shadow-card overflow-hidden text-left transition-all">
-        {/* Top Header */}
+        {/* Step Explanation Banner */}
+        <div className="px-3.5 py-1.5 bg-[#171B35] text-white flex items-center justify-between text-[10px] font-mono">
+          <span className="flex items-center gap-1.5 font-bold text-amber-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+            {currentStep.badge}
+          </span>
+          <span className="text-gray-300 text-[9px] truncate max-w-[150px]">
+            {isPlaying ? 'Auto-advancing' : 'Paused'}
+          </span>
+        </div>
+
+        {/* Company & Role Header */}
         <div className="p-3.5 bg-[#FAF9F5] border-b border-brand-border-light space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center space-x-2.5 min-w-0">
@@ -121,7 +271,10 @@ export const MobileOpportunityCard: React.FC = () => {
         <div className="grid grid-cols-2 p-1.5 bg-white border-b border-brand-border-light text-xs gap-1">
           <button
             type="button"
-            onClick={() => setActiveTab('details')}
+            onClick={() => {
+              setManualTab('details');
+              setIsPlaying(false);
+            }}
             className={`py-1.5 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'details'
                 ? 'bg-[#171B35] text-white shadow-2xs'
@@ -133,7 +286,10 @@ export const MobileOpportunityCard: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('outreach')}
+            onClick={() => {
+              setManualTab('outreach');
+              setIsPlaying(false);
+            }}
             className={`py-1.5 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'outreach'
                 ? 'bg-gradient-to-r from-[#EA5A18] to-[#F47A38] text-white shadow-2xs'
@@ -217,9 +373,12 @@ export const MobileOpportunityCard: React.FC = () => {
                     <button
                       key={t}
                       type="button"
-                      onClick={() => setTone(t)}
+                      onClick={() => {
+                        setManualTone(t);
+                        setIsPlaying(false);
+                      }}
                       className={`px-2 py-0.5 rounded-md font-semibold capitalize transition-all cursor-pointer ${
-                        tone === t
+                        activeTone === t
                           ? 'bg-white text-brand-midnight shadow-2xs font-bold'
                           : 'text-brand-text-muted hover:text-brand-midnight'
                       }`}
@@ -280,36 +439,24 @@ export const MobileOpportunityCard: React.FC = () => {
           <button
             type="button"
             onClick={handlePrev}
-            className="p-1 rounded-lg hover:bg-gray-200 text-brand-midnight transition-colors cursor-pointer"
-            aria-label="Previous opportunity"
+            className="flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-gray-200 text-brand-midnight font-bold text-[11px] transition-colors cursor-pointer"
+            aria-label="Previous step"
           >
             <ChevronLeft className="h-4 w-4" />
+            <span>Prev</span>
           </button>
 
-          {/* Dots Indicator */}
-          <div className="flex items-center gap-1.5">
-            {OPPORTUNITIES_DATA.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => {
-                  setCurrentIndex(i);
-                  setCopied(false);
-                }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  i === currentIndex ? 'w-4 bg-brand-tangerine' : 'w-1.5 bg-gray-300'
-                }`}
-                aria-label={`Go to opportunity ${i + 1}`}
-              />
-            ))}
-          </div>
+          <span className="text-[10px] font-mono text-brand-text-muted">
+            {currentStep.actionSummary}
+          </span>
 
           <button
             type="button"
             onClick={handleNext}
-            className="flex items-center gap-1 text-[11px] font-bold text-[#EA5A18] hover:text-[#d44e0e] transition-colors cursor-pointer"
+            className="flex items-center gap-1 py-1 px-2 rounded-lg text-[11px] font-bold text-[#EA5A18] hover:bg-orange-50 transition-colors cursor-pointer"
+            aria-label="Next step"
           >
-            <span>Next ({currentIndex + 1}/{OPPORTUNITIES_DATA.length})</span>
+            <span>Next</span>
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
