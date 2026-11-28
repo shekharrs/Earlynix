@@ -1,7 +1,7 @@
 import React from 'react';
 import { Container } from '@/components/ui/Container';
 import { WaitlistForm } from '@/features/waitlist/components/WaitlistForm';
-import { Shield, CheckCircle2, MessageSquare, Zap } from 'lucide-react';
+import { Shield, CheckCircle2, Mail, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
@@ -49,9 +49,9 @@ export const FoundingMembersSection: React.FC = () => {
               </div>
 
               {/* Progress Track */}
-              <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden p-0.5">
+              <div className="w-full h-2 sm:h-2.5 rounded-full bg-white/10 overflow-hidden relative">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-[#F47A38] shadow-sm transition-all duration-500"
+                  className="h-full rounded-full bg-gradient-to-r from-amber-400 via-[#F47A38] to-[#EA5A18] shadow-[0_0_12px_rgba(244,122,56,0.4)] transition-all duration-500"
                   style={{ width: '84%' }}
                 />
               </div>
@@ -71,9 +71,9 @@ export const FoundingMembersSection: React.FC = () => {
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
-                  <MessageSquare className="h-3.5 w-3.5" />
+                  <Mail className="h-3.5 w-3.5" />
                 </div>
-                <span>Direct Slack / WhatsApp channel with founders for instant support.</span>
+                <span>Direct email access to the founders with replies within 24 hours.</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="h-6 w-6 rounded-md bg-emerald-400/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/20">
