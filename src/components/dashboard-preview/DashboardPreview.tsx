@@ -72,7 +72,7 @@ export interface OpportunityItem {
   };
 }
 
-const OPPORTUNITIES_DATA: OpportunityItem[] = [
+export const OPPORTUNITIES_DATA: OpportunityItem[] = [
   {
     id: 'opp-1',
     type: 'vacancy',

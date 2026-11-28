@@ -9,6 +9,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { DashboardPreview } from '@/components/dashboard-preview/DashboardPreview';
+import { MobileOpportunityCard } from '@/components/dashboard-preview/MobileOpportunityCard';
 import { FloatingStartupLogos, MobileStartupLogosArc } from '@/components/hero/FloatingStartupLogos';
 import { useScrollTo } from '@/hooks/useScrollTo';
 
@@ -197,6 +198,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Mobile Opportunity Preview (< 550px) */}
+        <div className="mt-8 relative mx-auto max-w-sm px-2 block min-[550px]:hidden">
+          <MobileOpportunityCard />
         </div>
 
         {/* Realistic Product Interface Preview with Ambient Elevation Frame */}
