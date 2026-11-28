@@ -176,8 +176,8 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
           {...register('fullName')}
         />
 
-        {/* Optional Experience & Role Grid */}
-        <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3 sm:gap-4">
+        {/* Optional Experience & Role Grid - Single column on mobile (< 640px) to prevent cramped labels, 2 columns on sm+ */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <Select
             label="Experience (optional)"
             placeholderOption="Select experience"

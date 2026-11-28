@@ -5,7 +5,7 @@ import { Shield, CheckCircle2, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
-    <section id="founding-50" className="py-14 sm:py-20 lg:py-28 bg-[#171B35] text-white relative overflow-hidden">
+    <section id="founding-50" className="py-12 sm:py-20 lg:py-28 bg-[#171B35] text-white relative overflow-hidden">
       {/* Decorative background radial warmth */}
       <div
         className="pointer-events-none absolute -top-40 right-0 w-[600px] h-[600px] bg-gradient-to-b from-[#F47A38]/18 via-[#F47A38]/5 to-transparent blur-3xl -z-0"
@@ -17,7 +17,7 @@ export const FoundingMembersSection: React.FC = () => {
       />
 
       <Container size="xl" className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
           {/* Left Column: Founding Member Value & Philosophy */}
           <div className="lg:col-span-6 space-y-6 text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-[#F47A38]">
@@ -25,7 +25,7 @@ export const FoundingMembersSection: React.FC = () => {
               <span>Limited Founding Cohort • India First</span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold font-heading tracking-tight leading-[1.12]">
+            <h2 className="text-2xl min-[400px]:text-3xl sm:text-5xl lg:text-[52px] font-extrabold font-heading tracking-tight leading-[1.12]">
               Be one of the{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-orange-200 to-[#F47A38]">
                 first 50.
@@ -37,8 +37,8 @@ export const FoundingMembersSection: React.FC = () => {
             </p>
 
             {/* Live Cohort Status Bar */}
-            <div className="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs">
+            <div className="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 space-y-3">
+              <div className="flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-1 text-xs">
                 <span className="font-semibold text-white flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   Cohort 1 Capacity
@@ -79,10 +79,10 @@ export const FoundingMembersSection: React.FC = () => {
           </div>
 
           {/* Right Column: Full Waitlist Form Card */}
-          <div id="waitlist" className="lg:col-span-6">
-            <div className="bg-white rounded-2xl p-5 sm:p-8 text-brand-text shadow-popover border border-brand-border relative overflow-hidden">
-              {/* Signature Gradient Header Accent Bar */}
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43]" />
+          <div id="waitlist" className="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+            <div className="bg-white rounded-2xl p-5 sm:p-8 text-brand-text shadow-popover border border-brand-border relative">
+              {/* Signature Gradient Header Accent Bar with matching top radius */}
+              <div className="absolute top-0 inset-x-0 h-1.5 rounded-t-2xl bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43]" />
 
               <div className="mb-5 pb-4 border-b border-brand-border-light text-left pt-1">
                 <h3 className="text-xl sm:text-2xl font-bold font-heading text-brand-midnight">
