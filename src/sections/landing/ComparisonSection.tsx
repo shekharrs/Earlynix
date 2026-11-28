@@ -102,7 +102,7 @@ export const ComparisonSection: React.FC = () => {
         </div>
 
         {/* Ethical Positioning Policy Note */}
-        <div className="mt-8 max-w-3xl mx-auto rounded-2xl bg-[#F8F7F3] border border-brand-border p-4.5 flex items-start gap-3.5 text-xs text-brand-text-muted shadow-subtle text-left">
+        <div className="mt-8 max-w-3xl mx-auto rounded-2xl bg-[#F8F7F3] border border-brand-border p-4 sm:p-5 flex items-start gap-3.5 text-xs text-brand-text-muted shadow-subtle text-left">
           <div className="h-7 w-7 rounded-lg bg-white border border-brand-border flex items-center justify-center shrink-0 mt-0.5">
             <ShieldAlert className="h-4 w-4 text-brand-midnight" />
           </div>

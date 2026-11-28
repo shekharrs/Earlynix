@@ -128,7 +128,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
     <div
       className={cn(
         variant === 'card' &&
-        'bg-white rounded-2xl border border-brand-border p-4.5 sm:p-8 shadow-card text-left',
+        'bg-white rounded-2xl border border-brand-border p-5 sm:p-8 shadow-card text-left',
         className
       )}
     >
