@@ -80,7 +80,7 @@ export const FoundingMembersSection: React.FC = () => {
 
           {/* Right Column: Full Waitlist Form Card */}
           <div id="waitlist" className="lg:col-span-6">
-            <div className="bg-white rounded-2xl p-6 sm:p-8 text-brand-text shadow-popover border border-brand-border relative overflow-hidden">
+            <div className="bg-white rounded-2xl p-4.5 sm:p-8 text-brand-text shadow-popover border border-brand-border relative overflow-hidden">
               {/* Signature Gradient Header Accent Bar */}
               <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43]" />
 

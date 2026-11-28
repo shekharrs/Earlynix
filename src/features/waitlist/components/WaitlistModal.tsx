@@ -50,7 +50,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-popover border border-brand-border p-6 sm:p-8 z-10 my-8">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-popover border border-brand-border p-4.5 sm:p-8 z-10 my-auto max-h-[92vh] overflow-y-auto">
         {/* Close Button */}
         <button
           type="button"

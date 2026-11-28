@@ -54,7 +54,7 @@ export const Accordion: React.FC<AccordionProps> = ({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => toggleItem(item.id)}
-              className="w-full flex items-center justify-between p-5 sm:p-6 text-left font-bold font-heading text-brand-midnight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine group"
+              className="w-full flex items-center justify-between p-4 sm:p-6 text-left font-bold font-heading text-brand-midnight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine group"
             >
               <span className={cn('text-base sm:text-lg pr-4 transition-colors', isOpen && 'text-brand-midnight')}>
                 {item.question}
