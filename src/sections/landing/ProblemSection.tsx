@@ -77,7 +77,7 @@ export const ProblemSection: React.FC = () => {
               return (
                 <div
                   key={problem.title}
-                  className="rounded-2xl border border-brand-border bg-brand-ivory/40 p-6 sm:p-7 hover:border-brand-deep/20 hover:bg-white transition-all shadow-subtle group"
+                  className="rounded-2xl border border-brand-border bg-brand-ivory/40 p-5 sm:p-7 hover:border-brand-deep/20 hover:bg-white transition-all shadow-subtle group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start space-x-4">

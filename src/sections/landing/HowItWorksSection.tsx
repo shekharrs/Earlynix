@@ -98,7 +98,7 @@ export const HowItWorksSection: React.FC = () => {
             return (
               <div
                 key={item.step}
-                className="bg-white rounded-2xl border border-brand-border p-6 sm:p-8 shadow-subtle hover:shadow-card-hover hover:border-[#F47A38]/40 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-2xl border border-brand-border p-5 sm:p-8 shadow-subtle hover:shadow-card-hover hover:border-[#F47A38]/40 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
@@ -133,7 +133,7 @@ export const HowItWorksSection: React.FC = () => {
 
         {/* Reassurance strip */}
         <div className="mt-14 max-w-xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 text-xs text-brand-text-muted bg-white px-4 py-2 rounded-full border border-brand-border shadow-subtle">
+          <div className="inline-flex items-center gap-2 text-xs text-brand-text-muted bg-white px-3.5 sm:px-4 py-2 rounded-2xl sm:rounded-full border border-brand-border shadow-subtle text-left sm:text-center max-w-full">
             <ShieldCheck className="h-4 w-4 text-brand-tangerine shrink-0" />
             <span>Structured for early-career developers in India with 0–3 years experience</span>
           </div>
