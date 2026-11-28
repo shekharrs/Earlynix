@@ -5,7 +5,7 @@ import { Shield, CheckCircle2, Zap } from 'lucide-react';
 
 export const FoundingMembersSection: React.FC = () => {
   return (
-    <section id="founding-50" className="py-20 sm:py-28 bg-[#171B35] text-white relative overflow-hidden">
+    <section id="founding-50" className="py-14 sm:py-20 lg:py-28 bg-[#171B35] text-white relative overflow-hidden">
       {/* Decorative background radial warmth */}
       <div
         className="pointer-events-none absolute -top-40 right-0 w-[600px] h-[600px] bg-gradient-to-b from-[#F47A38]/18 via-[#F47A38]/5 to-transparent blur-3xl -z-0"

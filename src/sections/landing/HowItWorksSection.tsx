@@ -77,7 +77,7 @@ export const HowItWorksSection: React.FC = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 bg-brand-ivory relative overflow-hidden">
+    <section id="how-it-works" className="py-14 sm:py-20 lg:py-28 bg-brand-ivory relative overflow-hidden">
       {/* Background radial warmth */}
       <div
         className="pointer-events-none absolute -top-40 right-1/4 w-[600px] h-[400px] bg-gradient-to-b from-[#F47A38]/8 via-transparent to-transparent blur-3xl -z-0"

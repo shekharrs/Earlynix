@@ -97,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
           </button>
 
           {/* Editorial Headline with Subtle Brand Gradient Finish */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.2] sm:leading-[1.12] text-balance relative px-1 sm:px-0">
+          <h1 className="text-[28px] min-[400px]:text-3xl sm:text-5xl lg:text-6xl xl:text-[68px] font-extrabold font-heading text-brand-midnight tracking-tight leading-[1.2] sm:leading-[1.12] text-balance relative px-1 sm:px-0">
             Your next opportunity{' '}
             <span className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-brand-midnight via-[#282E55] to-brand-tangerine pb-2 sm:pb-3 -mb-2 sm:-mb-3">
               might not be on
@@ -174,12 +174,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
                 <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <Check className="h-2.5 w-2.5 stroke-[3]" />
                 </span>
-                Direct founder channel
+                Verified startup signals
               </span>
             </div>
 
             {/* Secondary Action */}
-            <div className="pt-3.5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-[11.5px] sm:text-xs text-brand-text-muted">
+            <div className="pt-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-[11.5px] sm:text-xs text-brand-text-muted">
               <button
                 type="button"
                 onClick={() => scrollTo('#how-it-works')}
@@ -187,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
               >
                 See how opportunity discovery works &darr;
               </button>
-              <span>•</span>
+              <span className="hidden sm:inline">•</span>
               <button
                 type="button"
                 onClick={() => (onJoinClick ? onJoinClick() : scrollTo('#waitlist'))}
@@ -201,7 +201,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClick }) => {
         </div>
 
         {/* Mobile Opportunity Preview (< 550px) */}
-        <div className="mt-8 relative mx-auto max-w-sm px-2 block min-[550px]:hidden">
+        <div className="mt-7 sm:mt-10 relative mx-auto w-full max-w-sm px-1 block min-[550px]:hidden">
           <MobileOpportunityCard />
         </div>
 

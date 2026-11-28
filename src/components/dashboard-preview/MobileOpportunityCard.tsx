@@ -34,7 +34,7 @@ export const MOBILE_STEPS: MobileStep[] = [
   {
     stepNumber: '01',
     stepTitle: 'Discover Opportunities',
-    shortLabel: '1. Discover',
+    shortLabel: 'Discover',
     badge: 'Step 1: Verified Job Vacancy',
     oppIndex: 0, // PayMesh Technologies
     tab: 'details',
@@ -44,7 +44,7 @@ export const MOBILE_STEPS: MobileStep[] = [
   {
     stepNumber: '02',
     stepTitle: 'Detect Early Signals',
-    shortLabel: '2. Signals',
+    shortLabel: 'Signals',
     badge: 'Step 2: Pre-Vacancy Hiring Signal',
     oppIndex: 1, // KubeScale Infrastructure
     tab: 'details',
@@ -54,7 +54,7 @@ export const MOBILE_STEPS: MobileStep[] = [
   {
     stepNumber: '03',
     stepTitle: 'Identify Decision Makers',
-    shortLabel: '3. Contacts',
+    shortLabel: 'Contacts',
     badge: 'Step 3: Engineering Decision Maker',
     oppIndex: 2, // DataOrbit Systems
     tab: 'details',
@@ -64,7 +64,7 @@ export const MOBILE_STEPS: MobileStep[] = [
   {
     stepNumber: '04',
     stepTitle: 'Tailored Outreach Draft',
-    shortLabel: '4. Outreach',
+    shortLabel: 'Outreach',
     badge: 'Step 4: AI Contextual Outreach',
     oppIndex: 1, // KubeScale tailored cold email
     tab: 'outreach',
@@ -139,24 +139,24 @@ export const MobileOpportunityCard: React.FC = () => {
       />
 
       {/* Header: Live Radar Badge + Step Counter + Play/Pause */}
-      <div className="flex items-center justify-between mb-2.5 px-1">
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full border border-brand-border shadow-2xs">
+      <div className="flex items-center justify-between mb-2 px-0.5">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-brand-border shadow-2xs">
           <span className="relative flex h-1.5 w-1.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-tangerine opacity-75" />
             <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-tangerine" />
           </span>
-          Interactive Walkthrough
+          Live Preview
         </span>
 
         {/* Automated Play/Pause Toggle & Current Step */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <span className="text-[10px] font-mono font-bold text-[#EA5A18]">
-            Step {currentStep.stepNumber} of 04
+            Step {currentStep.stepNumber}/04
           </span>
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="p-1 rounded-md bg-white border border-brand-border text-brand-midnight hover:bg-gray-100 transition-colors shadow-2xs cursor-pointer"
+            className="p-1 rounded-md bg-white border border-brand-border text-brand-midnight hover:bg-gray-100 transition-colors shadow-2xs cursor-pointer active:scale-95"
             title={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
             aria-label={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
           >
@@ -364,11 +364,11 @@ export const MobileOpportunityCard: React.FC = () => {
           ) : (
             <div className="space-y-2.5 animate-fadeIn">
               {/* Tone Switcher */}
-              <div className="flex items-center justify-between pb-1">
+              <div className="space-y-1.5 pb-1">
                 <span className="text-[10px] font-mono text-brand-text-muted uppercase tracking-wider font-bold">
-                  Tone Angle
+                  Select Outreach Tone
                 </span>
-                <div className="inline-flex rounded-lg bg-[#F8F7F3] p-0.5 border border-brand-border text-[10px]">
+                <div className="grid grid-cols-3 rounded-xl bg-[#F8F7F3] p-1 border border-brand-border text-[11px] gap-1">
                   {(['technical', 'growth', 'product'] as OutreachTone[]).map((t) => (
                     <button
                       key={t}
@@ -377,7 +377,7 @@ export const MobileOpportunityCard: React.FC = () => {
                         setManualTone(t);
                         setIsPlaying(false);
                       }}
-                      className={`px-2 py-0.5 rounded-md font-semibold capitalize transition-all cursor-pointer ${
+                      className={`py-1 px-2 rounded-lg font-semibold capitalize transition-all cursor-pointer text-center ${
                         activeTone === t
                           ? 'bg-white text-brand-midnight shadow-2xs font-bold'
                           : 'text-brand-text-muted hover:text-brand-midnight'
@@ -435,29 +435,39 @@ export const MobileOpportunityCard: React.FC = () => {
         </div>
 
         {/* Bottom Navigation Carousel Footer */}
-        <div className="px-3.5 py-2.5 bg-[#FAF9F5] border-t border-brand-border-light flex items-center justify-between text-xs">
+        <div className="px-3.5 py-2.5 bg-[#FAF9F5] border-t border-brand-border-light flex items-center justify-between">
           <button
             type="button"
             onClick={handlePrev}
-            className="flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-gray-200 text-brand-midnight font-bold text-[11px] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-midnight hover:bg-gray-50 active:scale-95 transition-all shadow-2xs cursor-pointer"
             aria-label="Previous step"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5" />
             <span>Prev</span>
           </button>
 
-          <span className="text-[10px] font-mono text-brand-text-muted">
-            {currentStep.actionSummary}
-          </span>
+          {/* Step Progress Dots */}
+          <div className="flex items-center gap-1.5">
+            {MOBILE_STEPS.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === currentStepIdx
+                    ? 'w-4 bg-brand-tangerine'
+                    : 'w-1.5 bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={handleNext}
-            className="flex items-center gap-1 py-1 px-2 rounded-lg text-[11px] font-bold text-[#EA5A18] hover:bg-orange-50 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#EA5A18] to-[#F47A38] text-white font-bold text-xs shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer"
             aria-label="Next step"
           >
             <span>Next</span>
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>

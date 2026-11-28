@@ -33,7 +33,7 @@ export const ComparisonSection: React.FC = () => {
   ];
 
   return (
-    <section id="why-earlynix" className="py-20 sm:py-28 bg-white border-b border-brand-border relative overflow-hidden">
+    <section id="why-earlynix" className="py-14 sm:py-20 lg:py-28 bg-white border-b border-brand-border relative overflow-hidden">
       {/* Background radial warmth */}
       <div
         className="pointer-events-none absolute -top-40 left-1/3 w-[600px] h-[400px] bg-gradient-to-b from-[#F47A38]/5 via-transparent to-transparent blur-3xl -z-0"
@@ -46,6 +46,12 @@ export const ComparisonSection: React.FC = () => {
           title="Go beyond traditional job discovery."
           description="A clear, honest comparison of how Earlynix changes the way early-career developers discover, research, and reach startups."
         />
+
+        {/* Mobile Horizontal Scroll Cue */}
+        <div className="sm:hidden flex items-center justify-end gap-1 text-[11px] font-mono text-brand-text-muted mb-2 px-1">
+          <span>Swipe horizontally to compare</span>
+          <span className="text-brand-tangerine animate-pulse font-bold">&rarr;</span>
+        </div>
 
         {/* Comparison Table */}
         <div className="max-w-4xl mx-auto rounded-2xl border border-brand-border bg-white shadow-card overflow-x-auto">

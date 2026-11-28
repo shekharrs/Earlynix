@@ -22,9 +22,9 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
   };
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-t border-brand-border">
+    <section className="py-14 sm:py-20 lg:py-28 bg-white border-t border-brand-border">
       <Container size="md">
-        <div className="rounded-3xl bg-brand-midnight p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-popover">
+        <div className="rounded-3xl bg-brand-midnight p-6 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-popover">
           {/* Subtle background glow */}
           <div
             className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-tangerine/15 rounded-full blur-3xl -z-0"

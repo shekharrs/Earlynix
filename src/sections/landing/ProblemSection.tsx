@@ -31,7 +31,7 @@ export const ProblemSection: React.FC = () => {
   ];
 
   return (
-    <section id="why-earlynix" className="py-20 sm:py-28 bg-white border-y border-brand-border">
+    <section id="why-earlynix" className="py-14 sm:py-20 lg:py-28 bg-white border-y border-brand-border">
       <Container size="xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Editorial Statement & Market Friction */}
