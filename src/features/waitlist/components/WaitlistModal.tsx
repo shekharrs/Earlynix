@@ -50,30 +50,30 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
       />
 
       {/* Modal Card */}
-      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-popover border border-brand-border p-4.5 sm:p-8 z-10 my-auto max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-popover border border-brand-border p-4 sm:p-6 lg:p-8 z-10 my-auto max-h-[92vh] overflow-y-auto">
         {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-brand-text-muted hover:text-brand-midnight rounded-lg hover:bg-brand-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 text-brand-text-muted hover:text-brand-midnight rounded-lg hover:bg-brand-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine transition-colors"
           aria-label="Close modal"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {/* Modal Header */}
-        <div className="mb-6 text-left">
+        <div className="mb-4 sm:mb-6 text-left pr-8 sm:pr-0">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-tangerine-light text-brand-tangerine text-xs font-semibold mb-2">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Founding 50 Beta Access</span>
           </div>
           <h2
             id="waitlist-modal-title"
-            className="text-2xl font-bold font-heading text-brand-midnight tracking-tight"
+            className="text-xl sm:text-2xl font-bold font-heading text-brand-midnight tracking-tight"
           >
             Join the Earlynix Waitlist
           </h2>
-          <p className="mt-1 text-sm text-brand-text-muted">
+          <p className="mt-1 text-xs sm:text-sm text-brand-text-muted">
             Be one of the first 50 founding members. Free access throughout beta.
           </p>
         </div>

@@ -132,7 +132,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         className
       )}
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 sm:space-y-4 text-left" noValidate>
         {/* Honeypot field - visually hidden to trap bots */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="hp_field">Leave this field empty</label>
@@ -177,9 +177,9 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         />
 
         {/* Optional Experience & Role Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3 sm:gap-4">
           <Select
-            label="Years of Experience (optional)"
+            label="Experience (optional)"
             placeholderOption="Select experience"
             options={expSelectOptions}
             error={errors.experience?.message}

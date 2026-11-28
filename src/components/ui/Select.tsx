@@ -173,7 +173,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-semibold text-brand-midnight mb-1.5"
+            className="block text-xs font-semibold text-brand-midnight mb-1 sm:mb-1.5"
             onClick={() => triggerRef.current?.focus()}
           >
             {label}
@@ -220,7 +220,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-controls={listboxId}
             aria-label={label || placeholderOption}
             className={cn(
-              'w-full flex items-center justify-between px-3.5 py-2.5 text-sm rounded-lg bg-white border transition-all duration-150 text-left outline-none',
+              'w-full flex items-center justify-between px-3 sm:px-3.5 py-2 sm:py-2.5 text-sm rounded-lg bg-white border transition-all duration-150 text-left outline-none',
               isOpen
                 ? 'border-brand-tangerine ring-2 ring-brand-tangerine/20'
                 : 'border-brand-border hover:border-gray-300 focus:border-brand-tangerine focus:ring-2 focus:ring-brand-tangerine/20',
