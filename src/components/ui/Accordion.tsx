@@ -32,7 +32,7 @@ export const Accordion: React.FC<AccordionProps> = ({
   };
 
   return (
-    <div className={cn('space-y-3.5', className)}>
+    <div className={cn('space-y-3', className)}>
       {items.map((item) => {
         const isOpen = openItems.includes(item.id);
         const headerId = `faq-head-${item.id}`;
@@ -42,10 +42,10 @@ export const Accordion: React.FC<AccordionProps> = ({
           <div
             key={item.id}
             className={cn(
-              'rounded-2xl border bg-white transition-all duration-200 overflow-hidden text-left',
+              'rounded-xl border bg-card transition-all duration-200 overflow-hidden text-left',
               isOpen
-                ? 'border-[#F47A38]/40 shadow-card ring-1 ring-[#F47A38]/10'
-                : 'border-brand-border hover:border-gray-300'
+                ? 'border-white/25 bg-[#1d1d1d] shadow-card'
+                : 'border-border hover:border-white/15 hover:bg-[#1c1c1c]'
             )}
           >
             <button
@@ -54,38 +54,35 @@ export const Accordion: React.FC<AccordionProps> = ({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => toggleItem(item.id)}
-              className="w-full flex items-center justify-between p-4 sm:p-6 text-left font-bold font-heading text-brand-midnight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine group"
+              className="w-full flex items-center justify-between p-4 sm:p-5 text-left font-[510] font-sans text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-blue-500 group"
             >
-              <span className={cn('text-base sm:text-lg pr-4 transition-colors', isOpen && 'text-brand-midnight')}>
+              <span className={cn('text-sm sm:text-base pr-4 transition-colors', isOpen ? 'text-white' : 'text-foreground/90')}>
                 {item.question}
               </span>
-              <div
+              <span
                 className={cn(
-                  'h-8 w-8 rounded-lg flex items-center justify-center shrink-0 transition-colors',
-                  isOpen
-                    ? 'bg-[#FDF2EC] text-[#F47A38]'
-                    : 'bg-brand-ivory text-brand-text-muted group-hover:text-brand-midnight'
+                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-muted-foreground transition-transform duration-200 group-hover:text-foreground',
+                  isOpen && 'rotate-180 text-foreground bg-accent'
                 )}
               >
-                <ChevronDown
-                  className={cn(
-                    'h-4 w-4 transition-transform duration-200',
-                    isOpen && 'rotate-180'
-                  )}
-                  aria-hidden="true"
-                />
-              </div>
+                <ChevronDown className="h-4 w-4" />
+              </span>
             </button>
+
             <div
               id={panelId}
               role="region"
               aria-labelledby={headerId}
               className={cn(
-                'px-5 sm:px-6 pb-6 pt-0 text-sm text-brand-text-muted leading-relaxed font-sans border-t border-brand-border-light/60 transition-all duration-200',
-                isOpen ? 'block' : 'hidden'
+                'grid transition-all duration-200 ease-in-out',
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               )}
             >
-              <div className="pt-3">{item.answer}</div>
+              <div className="overflow-hidden">
+                <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 text-sm leading-relaxed text-muted-foreground border-t border-border/40 mt-1 pt-3">
+                  {item.answer}
+                </div>
+              </div>
             </div>
           </div>
         );

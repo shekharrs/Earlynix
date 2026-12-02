@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { WaitlistNotificationPopup } from '@/features/waitlist/components/WaitlistNotificationPopup';
 
 interface PageLayoutProps {
   children: React.ReactNode;
@@ -12,10 +13,11 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   onOpenWaitlist,
 }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-brand-ivory text-brand-text">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar onOpenWaitlist={onOpenWaitlist} />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer onOpenWaitlist={onOpenWaitlist} />
+      <WaitlistNotificationPopup />
     </div>
   );
 };

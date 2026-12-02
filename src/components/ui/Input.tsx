@@ -17,10 +17,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-semibold text-brand-midnight mb-1 sm:mb-1.5"
+            className="block text-xs font-[510] text-foreground mb-1 sm:mb-1.5"
           >
             {label}
-            {props.required && <span className="text-brand-tangerine ml-1">*</span>}
+            {props.required && <span className="text-site-blue-400 ml-1">*</span>}
           </label>
         )}
         <div className="relative">
@@ -28,10 +28,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             ref={ref}
             className={cn(
-              'w-full px-3 sm:px-3.5 py-2 sm:py-2.5 text-sm rounded-lg bg-white border border-brand-border text-brand-text placeholder:text-brand-text-muted transition-colors duration-150',
-              'focus:outline-none focus:ring-2 focus:ring-brand-tangerine/30 focus:border-brand-tangerine',
-              'disabled:bg-gray-50 disabled:text-gray-400 disabled:cursor-not-allowed',
-              error && 'border-brand-error focus:ring-brand-error/20 focus:border-brand-error',
+              'w-full px-3.5 py-2 sm:py-2.5 text-sm rounded-xl bg-[#141414] border border-border text-foreground placeholder:text-muted-foreground transition-colors duration-150',
+              'focus:outline-none focus:ring-2 focus:ring-site-blue-500/30 focus:border-site-blue-500',
+              'disabled:bg-secondary disabled:text-muted-foreground disabled:cursor-not-allowed',
+              error && 'border-destructive focus:ring-destructive/20 focus:border-destructive',
               className
             )}
             aria-invalid={!!error}
@@ -40,12 +40,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           />
         </div>
         {error && (
-          <p id={`${inputId}-error`} className="mt-1.5 text-xs text-brand-error font-medium" role="alert">
+          <p id={`${inputId}-error`} className="mt-1.5 text-xs text-destructive font-medium" role="alert">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="mt-1 text-xs text-brand-text-muted">{helperText}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{helperText}</p>
         )}
       </div>
     );

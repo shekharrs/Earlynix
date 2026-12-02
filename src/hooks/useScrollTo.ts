@@ -17,9 +17,22 @@ export function useScrollTo() {
 
       const element = document.getElementById(cleanId);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReducedMotion =
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        element.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
         // Update URL hash without reload
         window.history.pushState(null, '', `#${cleanId}`);
+
+        if (cleanId === 'waitlist') {
+          window.setTimeout(() => {
+            const emailInput = element.querySelector<HTMLInputElement>('input[type="email"]');
+            emailInput?.focus({ preventScroll: true });
+          }, prefersReducedMotion ? 50 : 550);
+        }
       }
     },
     [location.pathname, navigate]
