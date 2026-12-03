@@ -1,12 +1,13 @@
 import { WaitlistInput } from '../schemas/waitlist.schema';
 import { WaitlistSubmissionResult } from '../types/waitlist.types';
 
+const WAITLIST_ENDPOINT = '/api/v1/waitlist';
+
 export async function submitWaitlistRegistration(
   data: WaitlistInput
 ): Promise<WaitlistSubmissionResult> {
   try {
-    // 1. In standard production and wrangler dev, send POST to /api/waitlist
-    const response = await fetch('/api/waitlist', {
+    const response = await fetch(WAITLIST_ENDPOINT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -33,7 +34,6 @@ export async function submitWaitlistRegistration(
       };
     }
 
-    // Friendly fallback for duplicates or non-200 responses with safe message
     if (result?.isDuplicate) {
       return {
         success: true,
@@ -50,37 +50,7 @@ export async function submitWaitlistRegistration(
         'Unable to complete registration. Please verify your email and try again.',
     };
   } catch (error) {
-    // Local dev without running Cloudflare Wrangler proxy:
-    // If the fetch fails because /api/waitlist 404s/fails in standalone Vite,
-    // provide an informative, graceful fallback for development testing
     console.warn('Waitlist API request failed:', error);
-
-    // If simulating in purely standalone client dev mode:
-    if (import.meta.env.DEV) {
-      console.info(
-        '[DEV MODE] Simulate successful waitlist registration for testing UI states.'
-      );
-      // Simulate network latency
-      await new Promise((res) => setTimeout(res, 600));
-
-      const isMockDuplicate = data.email.includes('duplicate');
-      if (isMockDuplicate) {
-        return {
-          success: true,
-          message: "You're already on the waitlist. We'll keep you updated.",
-          isDuplicate: true,
-          registeredEmail: data.email,
-        };
-      }
-
-      return {
-        success: true,
-        message:
-          "You're on the Earlynix founding waitlist. We'll contact you when your early access is ready.",
-        isDuplicate: false,
-        registeredEmail: data.email,
-      };
-    }
 
     return {
       success: false,
