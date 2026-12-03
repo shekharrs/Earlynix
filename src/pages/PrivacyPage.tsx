@@ -43,9 +43,9 @@ export const PrivacyPage: React.FC = () => {
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
                 <li><strong>Email address (Required):</strong> Used solely to notify you of your waitlist status, invite you to the private beta, and send vital service announcements.</li>
-                <li><strong>Full name (Optional):</strong> Used to personalize our communications with you.</li>
-                <li><strong>Years of experience (Optional):</strong> Used to assess cohort balance and tailor developer opportunity discovery.</li>
-                <li><strong>Preferred role (Optional):</strong> Used to curate relevant role signals (e.g. Frontend, Backend, SDE).</li>
+                <li><strong>Full name (Required):</strong> Used to personalize our communications with you.</li>
+                <li><strong>Years of experience (Required):</strong> Used to assess cohort balance and tailor developer opportunity discovery.</li>
+                <li><strong>Preferred role (Required):</strong> Used to curate relevant role signals (e.g. Frontend, Backend, SDE).</li>
               </ul>
             </section>
 

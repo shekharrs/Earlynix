@@ -206,32 +206,26 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
             )}
           </div>
 
-          <div className="space-y-1 sm:space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label htmlFor="waitlist-full-name" className="block text-xs font-[510] text-foreground">
-                Full Name
-              </label>
-              <span className="text-[10.5px] text-zinc-500">Optional</span>
-            </div>
-            <Input
-              id="waitlist-full-name"
-              type="text"
-              placeholder="Alex Sharma"
-              autoComplete="name"
-              error={errors.fullName?.message}
-              className="bg-[#17171a] border-white/[0.1] hover:border-white/[0.2] focus:border-white/45 focus:ring-white/10"
-              {...register('fullName')}
-            />
-          </div>
+          <Input
+            id="waitlist-full-name"
+            label="Full Name"
+            type="text"
+            required
+            placeholder="Alex Sharma"
+            autoComplete="name"
+            error={errors.fullName?.message}
+            className="bg-[#17171a] border-white/[0.1] hover:border-white/[0.2] focus:border-white/45 focus:ring-white/10"
+            {...register('fullName')}
+          />
         </div>
 
         {/* Experience Level: 1-Click Inclusive Pills (All Levels) */}
         <div className="space-y-2 text-left">
           <div className="flex flex-wrap items-center justify-between gap-1.5">
             <span className="text-xs font-[510] text-foreground">
-              Experience Level
+              Experience Level <span className="text-site-blue-400 ml-0.5">*</span>
             </span>
-            <span className="text-[10.5px] text-zinc-500">Optional · All levels welcome</span>
+            <span className="text-[10.5px] text-zinc-500">All levels welcome</span>
           </div>
 
           <div
@@ -247,7 +241,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() =>
-                    setValue('experience', isSelected ? undefined : opt, {
+                    setValue('experience', opt, {
                       shouldValidate: true,
                       shouldDirty: true,
                     })
@@ -274,29 +268,22 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
         </div>
 
         {/* Preferred Role */}
-        <div className="space-y-1 sm:space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span className="block text-xs font-[510] text-foreground">
-              Primary Role
-            </span>
-            <span className="text-[10.5px] text-zinc-500">Optional</span>
-          </div>
-          <Select
-            aria-label="Primary Role"
-            placeholderOption="Select your primary role"
-            options={roleSelectOptions}
-            error={errors.preferredRole?.message}
-            value={currentPreferredRole || ''}
-            onValueChange={(val) =>
-              setValue('preferredRole', (val || undefined) as WaitlistInput['preferredRole'], {
-                shouldValidate: true,
-                shouldDirty: true,
-              })
-            }
-            className="bg-[#17171a] border-white/[0.1] hover:border-white/[0.2] focus:border-white/45 focus:ring-white/10"
-            {...register('preferredRole')}
-          />
-        </div>
+        <Select
+          label="Primary Role"
+          required
+          placeholderOption="Select your primary role"
+          options={roleSelectOptions}
+          error={errors.preferredRole?.message}
+          value={currentPreferredRole || ''}
+          onValueChange={(val) =>
+            setValue('preferredRole', val as WaitlistInput['preferredRole'], {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+          }
+          className="bg-[#17171a] border-white/[0.1] hover:border-white/[0.2] focus:border-white/45 focus:ring-white/10"
+          {...register('preferredRole')}
+        />
 
         {/* Submit Button */}
         <div className="pt-1.5">
