@@ -19,21 +19,21 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div
       className={cn(
-        'max-w-2xl mb-8 sm:mb-14',
+        'max-w-2xl mb-8 sm:mb-12',
         align === 'center' ? 'mx-auto text-center' : 'text-left',
         className
       )}
     >
       {badge && (
-        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide text-brand-tangerine bg-brand-tangerine-light border border-brand-tangerine/20 mb-3.5">
+        <span className="inline-flex items-center px-3 py-0.5 rounded-full text-2xs font-mono uppercase tracking-widest font-medium text-muted-foreground bg-card border border-border mb-3">
           {badge}
         </span>
       )}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-brand-midnight leading-tight tracking-tight text-balance">
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-[510] font-sans text-foreground leading-tight tracking-[-0.022em] text-balance">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-brand-text-muted leading-relaxed text-balance">
+        <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed text-balance">
           {description}
         </p>
       )}

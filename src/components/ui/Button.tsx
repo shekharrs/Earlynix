@@ -2,7 +2,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -21,30 +21,40 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-tangerine focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.99] font-sans';
+      'inline-flex shrink-0 transform-gpu items-center justify-center font-[510] tracking-[-0.011em] whitespace-nowrap rounded-full transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 select-none active:scale-[0.97] font-sans';
 
     const variants = {
+      // Rightfit White Pill Button with High Contrast
       primary:
-        'bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] text-white hover:from-[#E05010] hover:via-[#F06F2B] hover:to-[#FF8433] shadow-md shadow-[#F47A38]/25 hover:shadow-lg hover:shadow-[#F47A38]/35 border border-white/20 font-semibold transition-all duration-200 active:scale-[0.98]',
+        'border border-black/[0.08] bg-white text-[#1c1d1f] hover:bg-[#f2f2f2] shadow-sm',
+      // Rightfit Obsidian Pill Button with Subtle Hairline Border
       secondary:
-        'bg-brand-midnight text-white hover:bg-brand-deep shadow-subtle border border-transparent font-medium',
+        'border border-white/[0.12] bg-[#191919] text-white hover:bg-[#222222] hover:border-white/[0.22]',
+      // Rightfit Dark Button
+      dark:
+        'border border-white/[0.14] bg-black text-white hover:border-white/[0.25]',
+      // Rightfit Electric Blue Accent Button
+      accent:
+        'bg-[#3080ff] text-white hover:bg-[#155dfc] border border-transparent shadow-sm shadow-[#3080ff]/20',
+      // Clean Hairline Outline Button
       outline:
-        'bg-white text-brand-midnight border border-brand-border hover:bg-brand-ivory hover:border-gray-300 shadow-subtle',
+        'border border-border bg-card/60 backdrop-blur-sm text-foreground hover:bg-accent/80 hover:border-border/80',
+      // Muted Ghost Link
       ghost:
-        'bg-transparent text-brand-text hover:bg-brand-border-light text-brand-text',
+        'bg-transparent text-muted-foreground hover:text-foreground hover:bg-accent/60',
     };
 
     const sizes = {
-      sm: 'text-xs px-3.5 py-1.5 gap-1.5 h-8',
-      md: 'text-sm px-4 py-2 gap-2 h-10',
-      lg: 'text-base px-6 py-3 gap-2.5 h-12 font-semibold',
+      sm: 'h-8 px-3.5 py-1 text-xs gap-1.5',
+      md: 'h-10 px-5 py-2 text-sm gap-2',
+      lg: 'h-11 px-6 py-2.5 text-sm sm:text-base gap-2.5 font-[510]',
     };
 
     return (
       <button
         ref={ref}
         disabled={disabled || isLoading}
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
+        className={cn(baseStyles, variants[variant as keyof typeof variants] || variants.primary, sizes[size], className)}
         {...props}
       >
         {isLoading && (

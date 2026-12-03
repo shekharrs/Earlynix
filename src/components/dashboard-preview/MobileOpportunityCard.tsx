@@ -140,10 +140,10 @@ export const MobileOpportunityCard: React.FC = () => {
 
       {/* Header: Live Radar Badge + Step Counter + Play/Pause */}
       <div className="flex items-center justify-between mb-2 px-0.5">
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-brand-midnight bg-white/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-brand-border shadow-2xs">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-semibold text-foreground bg-card/95 backdrop-blur-sm px-2.5 py-1 rounded-full border border-border shadow-2xs">
           <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-tangerine opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand-tangerine" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-site-blue-500 opacity-75" />
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-site-blue-500" />
           </span>
           Live Preview
         </span>
@@ -156,12 +156,12 @@ export const MobileOpportunityCard: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="p-1 rounded-md bg-white border border-brand-border text-brand-midnight hover:bg-gray-100 transition-colors shadow-2xs cursor-pointer active:scale-95"
+            className="p-1 rounded-md bg-card border border-border text-foreground hover:bg-accent transition-colors shadow-2xs cursor-pointer active:scale-95"
             title={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
             aria-label={isPlaying ? 'Pause automated walkthrough' : 'Resume automated walkthrough'}
           >
             {isPlaying ? (
-              <Pause className="h-3 w-3 text-brand-midnight" />
+              <Pause className="h-3 w-3 text-foreground" />
             ) : (
               <Play className="h-3 w-3 text-[#EA5A18] fill-current" />
             )}
@@ -181,13 +181,13 @@ export const MobileOpportunityCard: React.FC = () => {
               onClick={() => handleSelectStep(idx)}
               className="flex flex-col gap-1 text-left cursor-pointer group"
             >
-              <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden relative w-full">
+              <div className="h-1.5 rounded-full bg-secondary overflow-hidden relative w-full">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     isActive
-                      ? 'bg-gradient-to-r from-amber-400 to-[#F47A38] w-full shadow-[0_0_8px_rgba(244,122,56,0.6)]'
+                      ? 'bg-gradient-to-r from-site-blue-400 to-site-blue-600 w-full shadow-[0_0_8px_rgba(244,122,56,0.6)]'
                       : isPassed
-                      ? 'bg-brand-tangerine w-full opacity-80'
+                      ? 'bg-site-blue-500 w-full opacity-80'
                       : 'w-0'
                   }`}
                 />
@@ -195,8 +195,8 @@ export const MobileOpportunityCard: React.FC = () => {
               <span
                 className={`text-[9px] font-mono tracking-tight truncate transition-colors ${
                   isActive
-                    ? 'text-brand-midnight font-bold'
-                    : 'text-brand-text-muted group-hover:text-brand-midnight'
+                    ? 'text-foreground font-bold'
+                    : 'text-muted-foreground group-hover:text-foreground'
                 }`}
               >
                 {step.shortLabel}
@@ -207,11 +207,11 @@ export const MobileOpportunityCard: React.FC = () => {
       </div>
 
       {/* Main Mobile Card */}
-      <div className="bg-white rounded-2xl border border-brand-border shadow-card overflow-hidden text-left transition-all">
+      <div className="bg-card rounded-2xl border border-border shadow-card overflow-hidden text-left transition-all">
         {/* Step Explanation Banner */}
-        <div className="px-3.5 py-1.5 bg-[#171B35] text-white flex items-center justify-between text-[10px] font-mono">
-          <span className="flex items-center gap-1.5 font-bold text-amber-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+        <div className="px-3.5 py-1.5 bg-[#111111] text-white flex items-center justify-between text-[10px] font-mono">
+          <span className="flex items-center gap-1.5 font-bold text-site-blue-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-site-blue-400 animate-pulse" />
             {currentStep.badge}
           </span>
           <span className="text-gray-300 text-[9px] truncate max-w-[150px]">
@@ -220,7 +220,7 @@ export const MobileOpportunityCard: React.FC = () => {
         </div>
 
         {/* Company & Role Header */}
-        <div className="p-3.5 bg-[#FAF9F5] border-b border-brand-border-light space-y-2">
+        <div className="p-3.5 bg-[#FAF9F5] border-b border-border-light space-y-2">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center space-x-2.5 min-w-0">
               <div
@@ -229,10 +229,10 @@ export const MobileOpportunityCard: React.FC = () => {
                 {currentOpp.company.slice(0, 2).toUpperCase()}
               </div>
               <div className="min-w-0">
-                <div className="font-heading font-extrabold text-sm text-brand-midnight truncate leading-tight">
+                <div className="font-heading font-extrabold text-sm text-foreground truncate leading-tight">
                   {currentOpp.company}
                 </div>
-                <div className="flex items-center gap-1 text-[11px] text-brand-text-muted truncate">
+                <div className="flex items-center gap-1 text-[11px] text-muted-foreground truncate">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span className="truncate">{currentOpp.location}</span>
                 </div>
@@ -247,7 +247,7 @@ export const MobileOpportunityCard: React.FC = () => {
 
           {/* Role Title & Classification Badge */}
           <div className="pt-0.5 space-y-1">
-            <div className="text-xs font-bold text-brand-midnight font-heading leading-snug">
+            <div className="text-xs font-bold text-foreground font-heading leading-snug">
               {currentOpp.title}
             </div>
             <div className="flex items-center gap-1.5 flex-wrap">
@@ -256,11 +256,11 @@ export const MobileOpportunityCard: React.FC = () => {
                   <CheckCircle2 className="h-3 w-3" /> Confirmed Vacancy
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-md bg-[#FDF2EC] text-[#F47A38] border border-[#F47A38]/30 text-[10px] font-semibold flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-md bg-site-blue-950/40 text-site-blue-400 border border-site-blue-500/30 text-[10px] font-semibold flex items-center gap-1">
                   <Radio className="h-3 w-3 animate-pulse" /> Hiring Signal
                 </span>
               )}
-              <span className="text-[10px] text-brand-text-muted">
+              <span className="text-[10px] text-muted-foreground">
                 {currentOpp.stage}
               </span>
             </div>
@@ -268,7 +268,7 @@ export const MobileOpportunityCard: React.FC = () => {
         </div>
 
         {/* 2-Way Tab Switcher */}
-        <div className="grid grid-cols-2 p-1.5 bg-white border-b border-brand-border-light text-xs gap-1">
+        <div className="grid grid-cols-2 p-1.5 bg-card border-b border-border-light text-xs gap-1">
           <button
             type="button"
             onClick={() => {
@@ -277,8 +277,8 @@ export const MobileOpportunityCard: React.FC = () => {
             }}
             className={`py-1.5 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'details'
-                ? 'bg-[#171B35] text-white shadow-2xs'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+                ? 'bg-[#111111] text-white shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground hover:bg-[#161616]'
             }`}
           >
             <Briefcase className="h-3 w-3 shrink-0" />
@@ -293,7 +293,7 @@ export const MobileOpportunityCard: React.FC = () => {
             className={`py-1.5 px-2 rounded-lg font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               activeTab === 'outreach'
                 ? 'bg-gradient-to-r from-[#EA5A18] to-[#F47A38] text-white shadow-2xs'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+                : 'text-muted-foreground hover:text-foreground hover:bg-[#161616]'
             }`}
           >
             <Send className="h-3 w-3 shrink-0" />
@@ -306,12 +306,12 @@ export const MobileOpportunityCard: React.FC = () => {
           {activeTab === 'details' ? (
             <div className="space-y-3 animate-fadeIn">
               {/* Evidence Callout */}
-              <div className="rounded-xl bg-[#F8F7F3] p-2.5 border border-brand-border space-y-1">
-                <div className="text-[11px] font-bold text-brand-midnight flex items-center gap-1.5">
+              <div className="rounded-xl bg-[#141414] p-2.5 border border-border space-y-1">
+                <div className="text-[11px] font-bold text-foreground flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#EA5A18]" />
                   <span>{currentOpp.evidenceHeadline}</span>
                 </div>
-                <p className="text-[11px] text-brand-text-muted leading-relaxed">
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
                   {currentOpp.evidencePoints[0].text}
                 </p>
                 <div className="text-[9px] font-mono text-gray-500 pt-0.5">
@@ -321,14 +321,14 @@ export const MobileOpportunityCard: React.FC = () => {
 
               {/* Tech Stack Tags */}
               <div className="space-y-1">
-                <span className="text-[10px] font-mono font-bold uppercase text-brand-text-muted tracking-wider">
+                <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground tracking-wider">
                   Verified Stack
                 </span>
                 <div className="flex flex-wrap gap-1">
                   {currentOpp.tags.slice(0, 4).map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 rounded-md bg-white border border-brand-border text-[10px] text-brand-midnight font-mono font-medium shadow-2xs"
+                      className="px-2 py-0.5 rounded-md bg-card border border-border text-[10px] text-foreground font-mono font-medium shadow-2xs"
                     >
                       {tag}
                     </span>
@@ -338,23 +338,23 @@ export const MobileOpportunityCard: React.FC = () => {
 
               {/* Identified Contact */}
               <div className="space-y-1 pt-0.5">
-                <span className="text-[10px] font-mono font-bold uppercase text-brand-text-muted tracking-wider">
+                <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground tracking-wider">
                   Identified Decision Maker
                 </span>
-                <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-brand-border shadow-2xs">
+                <div className="flex items-center gap-2 p-2 rounded-xl bg-card border border-border shadow-2xs">
                   <div
                     className={`h-7 w-7 rounded-lg ${currentOpp.contact.avatarColor} text-white flex items-center justify-center font-bold text-[10px] shrink-0`}
                   >
                     {currentOpp.contact.avatarInitials}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-brand-midnight truncate">
+                    <div className="text-xs font-bold text-foreground truncate">
                       {currentOpp.contact.name}{' '}
-                      <span className="text-[10px] text-brand-text-muted font-normal">
+                      <span className="text-[10px] text-muted-foreground font-normal">
                         • {currentOpp.contact.role}
                       </span>
                     </div>
-                    <div className="text-[10px] text-brand-text-muted truncate">
+                    <div className="text-[10px] text-muted-foreground truncate">
                       {currentOpp.contact.pastCompany}
                     </div>
                   </div>
@@ -365,10 +365,10 @@ export const MobileOpportunityCard: React.FC = () => {
             <div className="space-y-2.5 animate-fadeIn">
               {/* Tone Switcher */}
               <div className="space-y-1.5 pb-1">
-                <span className="text-[10px] font-mono text-brand-text-muted uppercase tracking-wider font-bold">
+                <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider font-bold">
                   Select Outreach Tone
                 </span>
-                <div className="grid grid-cols-3 rounded-xl bg-[#F8F7F3] p-1 border border-brand-border text-[11px] gap-1">
+                <div className="grid grid-cols-3 rounded-xl bg-[#141414] p-1 border border-border text-[11px] gap-1">
                   {(['technical', 'growth', 'product'] as OutreachTone[]).map((t) => (
                     <button
                       key={t}
@@ -379,8 +379,8 @@ export const MobileOpportunityCard: React.FC = () => {
                       }}
                       className={`py-1 px-2 rounded-lg font-semibold capitalize transition-all cursor-pointer text-center ${
                         activeTone === t
-                          ? 'bg-white text-brand-midnight shadow-2xs font-bold'
-                          : 'text-brand-text-muted hover:text-brand-midnight'
+                          ? 'bg-card text-foreground shadow-2xs font-bold'
+                          : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       {t}
@@ -390,19 +390,19 @@ export const MobileOpportunityCard: React.FC = () => {
               </div>
 
               {/* Subject */}
-              <div className="text-[11px] font-medium text-brand-midnight bg-[#F8F7F3] px-2.5 py-1.5 rounded-lg border border-brand-border">
-                <strong className="text-brand-text-muted text-[10px] block">Subject:</strong>
+              <div className="text-[11px] font-medium text-foreground bg-[#141414] px-2.5 py-1.5 rounded-lg border border-border">
+                <strong className="text-muted-foreground text-[10px] block">Subject:</strong>
                 <span className="leading-tight">{activeVariation.subject}</span>
               </div>
 
               {/* Email Body Draft */}
-              <div className="p-2.5 rounded-xl bg-white border border-brand-border text-[11px] leading-relaxed text-brand-midnight shadow-inner">
+              <div className="p-2.5 rounded-xl bg-card border border-border text-[11px] leading-relaxed text-foreground shadow-inner">
                 {activeVariation.body}
               </div>
 
               {/* Context Hook */}
-              <div className="rounded-xl bg-[#FDF2EC] p-2 border border-[#F47A38]/30 text-[10px] text-brand-midnight flex items-start gap-1.5">
-                <Compass className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
+              <div className="rounded-xl bg-site-blue-950/40 p-2 border border-site-blue-500/30 text-[10px] text-foreground flex items-start gap-1.5">
+                <Compass className="h-3.5 w-3.5 text-site-blue-400 shrink-0 mt-0.5" />
                 <span>
                   <strong>Context hook:</strong> Anchored on{' '}
                   <span className="font-semibold text-[#EA5A18]">
@@ -435,11 +435,11 @@ export const MobileOpportunityCard: React.FC = () => {
         </div>
 
         {/* Bottom Navigation Carousel Footer */}
-        <div className="px-3.5 py-2.5 bg-[#FAF9F5] border-t border-brand-border-light flex items-center justify-between">
+        <div className="px-3.5 py-2.5 bg-[#FAF9F5] border-t border-border-light flex items-center justify-between">
           <button
             type="button"
             onClick={handlePrev}
-            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-xl bg-white border border-brand-border text-xs font-bold text-brand-midnight hover:bg-gray-50 active:scale-95 transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1 py-1.5 px-3 rounded-xl bg-card border border-border text-xs font-bold text-foreground hover:bg-[#161616] active:scale-95 transition-all shadow-2xs cursor-pointer"
             aria-label="Previous step"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
@@ -453,7 +453,7 @@ export const MobileOpportunityCard: React.FC = () => {
                 key={i}
                 className={`h-1.5 rounded-full transition-all ${
                   i === currentStepIdx
-                    ? 'w-4 bg-brand-tangerine'
+                    ? 'w-4 bg-site-blue-500'
                     : 'w-1.5 bg-gray-300'
                 }`}
               />

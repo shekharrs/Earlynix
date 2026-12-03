@@ -1,102 +1,158 @@
-import React from 'react';
-import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Accordion, AccordionItemData } from '@/components/ui/Accordion';
-import { Mail } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, Minus } from 'lucide-react';
+import { siteConfig } from '@/config/site.config';
+
+interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+const EARLYNIX_FAQS: FAQItem[] = [
+  {
+    id: 'different',
+    question: 'How is Earlynix different from traditional job portals?',
+    answer:
+      'Traditional job boards only list roles after companies publish them publicly. Earlynix combines confirmed job openings with evidence-backed hiring signals, company research, relevant decision-makers, and personalized outreach preparation in one workflow.',
+  },
+  {
+    id: 'signals',
+    question: 'What is a hiring signal, and does it confirm an open vacancy?',
+    answer:
+      'A hiring signal is publicly observable company activity—such as an engineering leadership hire, funding update, or product expansion—paired with its original source and observation date. Signals highlight momentum worth investigating, but they never guarantee an open vacancy.',
+  },
+  {
+    id: 'experience',
+    question: 'Which experience levels is Earlynix built for?',
+    answer:
+      'Earlynix is open to developers at all experience levels—from fresh graduates and junior engineers to mid-level, senior, and staff developers across frontend, backend, full-stack, mobile, and platform roles.',
+  },
+  {
+    id: 'outreach',
+    question: 'Does Earlynix send automated cold emails for me?',
+    answer:
+      'No. Earlynix prepares personalized outreach drafts referencing observable company context and relevant contacts. You always review, edit, and remain in control of what you send.',
+  },
+  {
+    id: 'first-50',
+    question: 'What do the first 50 members receive?',
+    answer:
+      'The first 50 members receive complimentary early access to explore Earlynix and help shape the product with direct feedback.',
+  },
+  {
+    id: 'guarantees',
+    question: 'Does Earlynix guarantee interviews, replies, or offers?',
+    answer:
+      'No. Earlynix improves how you discover companies, evaluate timing, and prepare thoughtful outreach, while hiring decisions and responses always remain with each company.',
+  },
+];
 
 export const FAQSection: React.FC = () => {
-  const faqItems: AccordionItemData[] = [
-    {
-      id: 'what-is-earlynix',
-      question: 'What is Earlynix?',
-      answer: (
-        <p>
-          Earlynix is a job-search copilot and opportunity discovery platform built for early-career software developers (0–3 years experience). It helps developers discover high-potential startups, explore verified job listings, detect early hiring signals, identify relevant professional contacts, and craft personalized outreach.
-        </p>
-      ),
-    },
-    {
-      id: 'who-can-join',
-      question: 'Who can join the Earlynix waitlist?',
-      answer: (
-        <p>
-          The waitlist is primarily designed for developers with 0–3 years of professional experience, recent computer science graduates, and students looking for entry-level engineering roles. Initial supported roles include Frontend Developer, Backend Developer, Full Stack Developer, React Developer, Node.js Developer, Angular Developer, and Python Developer.
-        </p>
-      ),
-    },
-    {
-      id: 'is-earlynix-free',
-      question: 'Is Earlynix free?',
-      answer: (
-        <p>
-          Yes, early access is completely free for our first 50 founding members throughout the entire beta period. Founding members help test the platform and provide early feedback. Transparent details regarding future premium features or public launch pricing will be communicated well in advance.
-        </p>
-      ),
-    },
-    {
-      id: 'hiring-signal-vs-job',
-      question: 'What is the difference between a published job and a hiring signal?',
-      answer: (
-        <div className="space-y-2 text-left">
-          <p>
-            <strong>A published job</strong> is a confirmed, publicly advertised vacancy opened by a company.
-          </p>
-          <p>
-            <strong>A hiring signal</strong> is verifiable evidence of organizational momentum that often precedes or accompanies hiring — such as recent venture funding, engineering leadership appointments, rapid team expansion, or public code repository activity. Hiring signals are not guaranteed job openings, but actionable indicators that allow candidates to research and connect before positions become crowded.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'available-in-india',
-      question: 'Is Earlynix available in India?',
-      answer: (
-        <p>
-          Yes! India is Earlynix&apos;s initial target market. The company discovery engine and signal detection are focused specifically on Indian tech ecosystems including Bengaluru, NCR (Delhi/Gurgaon/Noida), Hyderabad, Pune, Mumbai, and remote-first Indian teams.
-        </p>
-      ),
-    },
-    {
-      id: 'when-launch',
-      question: 'When will Earlynix launch?',
-      answer: (
-        <p>
-          We are currently in private active development. We are onboarding the first 50 founding members in small rolling cohorts to gather direct feedback and refine our signal detection engine. Waitlist members will receive invitations and updates directly via email as cohorts open.
-        </p>
-      ),
-    },
-  ];
+  const [openId, setOpenId] = useState<string | null>(EARLYNIX_FAQS[0].id);
+
+  const toggleItem = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
-    <section id="faq" className="py-14 sm:py-20 lg:py-28 bg-brand-ivory relative overflow-hidden">
-      <Container size="md">
-        <SectionHeading
-          badge="Got Questions?"
-          title="Frequently asked questions"
-          description="Clear and honest answers about Earlynix, the founding waitlist, and what to expect."
-        />
+    <section
+      id="faq"
+      className="relative border-t border-white/[0.08] bg-black text-white py-20 sm:py-24 lg:py-28 scroll-mt-14 min-[510px]:scroll-mt-16"
+    >
+      <div className="mx-auto w-full max-w-6xl xl:max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-left">
+          {/* Left Sticky Header */}
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:sticky lg:top-28">
+            <div className="space-y-3">
+              <p className="text-[11px] font-mono tracking-[0.16em] uppercase text-zinc-400">
+                FAQ
+              </p>
+              <h2 className="text-[24px] min-[400px]:text-[28px] sm:text-4xl font-[540] font-sans tracking-[-0.028em] text-white leading-[1.12]">
+                Common questions.
+              </h2>
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-sans max-w-md">
+                Everything you should know about how Earlynix handles signals, confirmed openings, outreach, and early access.
+              </p>
+            </div>
 
-        <Accordion items={faqItems} />
-
-        {/* Still have questions banner */}
-        <div className="mt-12 text-center p-6 sm:p-7 bg-white rounded-2xl border border-brand-border shadow-card flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="text-left space-y-1">
-            <h4 className="font-bold text-base text-brand-midnight font-heading">
-              Still have questions?
-            </h4>
-            <p className="text-xs text-brand-text-muted leading-relaxed">
-              We are happy to answer any questions about our signal detection, cohorts, or roadmap.
-            </p>
+            <div className="pt-1 sm:pt-2">
+              <a
+                href={`mailto:${siteConfig.links.contactEmail}`}
+                className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors break-all"
+              >
+                <span className="size-1.5 rounded-full bg-site-blue-400" />
+                <span>Still curious? Reach out at {siteConfig.links.contactEmail}</span>
+              </a>
+            </div>
           </div>
-          <a
-            href="mailto:hello@shekharthakur.in"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#EA5A18] via-[#F47A38] to-[#FF8E43] shadow-md shadow-[#F47A38]/20 hover:shadow-lg hover:shadow-[#F47A38]/30 hover:brightness-105 transition-all w-full sm:w-auto shrink-0"
-          >
-            <Mail className="h-4 w-4" />
-            <span>Email the Founders</span>
-          </a>
+
+          {/* Right Smooth Animated Accordion */}
+          <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            {EARLYNIX_FAQS.map((item, idx) => {
+              const isOpen = openId === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={`py-4 sm:py-5 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl transition-colors duration-200 ${
+                    isOpen ? 'bg-white/[0.02]' : 'hover:bg-white/[0.01]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleItem(item.id)}
+                    className="w-full flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg py-1"
+                  >
+                    <div className="flex items-baseline gap-2.5 sm:gap-3.5 min-w-0">
+                      <span
+                        className={`text-[11px] font-mono shrink-0 w-4 transition-colors ${
+                          isOpen ? 'text-site-blue-400' : 'text-zinc-500'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`text-[13.5px] min-[420px]:text-sm sm:text-[15px] font-[520] transition-colors font-sans ${
+                          isOpen ? 'text-white' : 'text-zinc-200 group-hover:text-white'
+                        }`}
+                      >
+                        {item.question}
+                      </span>
+                    </div>
+                    <span
+                      className={`size-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        isOpen
+                          ? 'border-white/25 bg-white/[0.08] text-white'
+                          : 'border-white/[0.08] text-zinc-400 group-hover:border-white/20 group-hover:text-zinc-200'
+                      }`}
+                    >
+                      {isOpen ? (
+                        <Minus className="size-3" aria-hidden="true" />
+                      ) : (
+                        <Plus className="size-3" aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
+
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen
+                        ? 'grid-rows-[1fr] opacity-100 mt-2.5'
+                        : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pl-[26px] sm:pl-[30px] pr-1 sm:pr-8 text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 };

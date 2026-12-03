@@ -57,21 +57,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const triggerRef = useRef<HTMLButtonElement>(null);
     const nativeSelectRef = useRef<HTMLSelectElement | null>(null);
 
-    // Synchronize when controlledValue changes from outside (e.g. form reset or watch)
     useEffect(() => {
       if (controlledValue !== undefined) {
         setInternalValue(controlledValue);
       }
     }, [controlledValue]);
 
-    const currentValue = controlledValue !== undefined ? controlledValue : internalValue;
-
-    // Find the currently selected option object
-    const selectedOption = options.find((opt) => opt.value === currentValue);
-
-    // Close on click outside
     useEffect(() => {
-      const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      const handleClickOutside = (event: MouseEvent) => {
         if (
           containerRef.current &&
           !containerRef.current.contains(event.target as Node)
@@ -79,69 +72,64 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           setIsOpen(false);
         }
       };
-
       if (isOpen) {
         document.addEventListener('mousedown', handleClickOutside);
-        document.addEventListener('touchstart', handleClickOutside);
       }
-
       return () => {
         document.removeEventListener('mousedown', handleClickOutside);
-        document.removeEventListener('touchstart', handleClickOutside);
       };
     }, [isOpen]);
 
-    // Handle selecting an option
+    const currentValue = controlledValue !== undefined ? controlledValue : internalValue;
+    const selectedOption = options.find((opt) => opt.value === currentValue);
+
     const handleSelect = (val: string) => {
-      if (disabled) return;
       setInternalValue(val);
       setIsOpen(false);
-
-      // Trigger synthetic change on hidden native select for React Hook Form / native form listeners
-      if (nativeSelectRef.current) {
-        const nativeSetter = Object.getOwnPropertyDescriptor(
-          window.HTMLSelectElement.prototype,
-          'value'
-        )?.set;
-        nativeSetter?.call(nativeSelectRef.current, val);
-        nativeSelectRef.current.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-
-      onChange?.({ target: { value: val, name } });
       onValueChange?.(val);
+      onChange?.({ target: { value: val, name } });
+      if (nativeSelectRef.current) {
+        nativeSelectRef.current.value = val;
+        const event = new Event('change', { bubbles: true });
+        nativeSelectRef.current.dispatchEvent(event);
+      }
       triggerRef.current?.focus();
     };
 
-    // Keyboard navigation
-    const handleKeyDown = (e: React.KeyboardEvent) => {
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
       if (disabled) return;
-
-      if (!isOpen) {
-        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
-          e.preventDefault();
-          setIsOpen(true);
-          const currentIndex = options.findIndex((opt) => opt.value === currentValue);
-          setHighlightedIndex(currentIndex >= 0 ? currentIndex : 0);
-        }
-        return;
-      }
-
       switch (e.key) {
+        case 'Enter':
+        case ' ': {
+          e.preventDefault();
+          if (isOpen && highlightedIndex >= 0 && highlightedIndex < options.length) {
+            handleSelect(options[highlightedIndex].value);
+          } else {
+            setIsOpen((prev) => !prev);
+          }
+          break;
+        }
         case 'ArrowDown': {
           e.preventDefault();
-          setHighlightedIndex((prev) => (prev < options.length - 1 ? prev + 1 : 0));
+          if (!isOpen) {
+            setIsOpen(true);
+            setHighlightedIndex(0);
+          } else {
+            setHighlightedIndex((prev) =>
+              prev < options.length - 1 ? prev + 1 : 0
+            );
+          }
           break;
         }
         case 'ArrowUp': {
           e.preventDefault();
-          setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : options.length - 1));
-          break;
-        }
-        case 'Enter':
-        case ' ': {
-          e.preventDefault();
-          if (highlightedIndex >= 0 && highlightedIndex < options.length) {
-            handleSelect(options[highlightedIndex].value);
+          if (!isOpen) {
+            setIsOpen(true);
+            setHighlightedIndex(options.length - 1);
+          } else {
+            setHighlightedIndex((prev) =>
+              prev > 0 ? prev - 1 : options.length - 1
+            );
           }
           break;
         }
@@ -158,7 +146,6 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       }
     };
 
-    // Merge forwarded ref with nativeSelectRef
     const setRefs = (element: HTMLSelectElement | null) => {
       nativeSelectRef.current = element;
       if (typeof ref === 'function') {
@@ -173,15 +160,15 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-semibold text-brand-midnight mb-1 sm:mb-1.5"
+            className="block text-xs font-[510] text-foreground mb-1 sm:mb-1.5"
             onClick={() => triggerRef.current?.focus()}
           >
             {label}
-            {required && <span className="text-brand-tangerine ml-1">*</span>}
+            {required && <span className="text-site-blue-400 ml-1">*</span>}
           </label>
         )}
 
-        {/* Hidden native select to preserve form submission, a11y, and react-hook-form refs */}
+        {/* Hidden native select */}
         <select
           id={selectId}
           ref={setRefs}
@@ -206,7 +193,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           ))}
         </select>
 
-        {/* Custom SaaS Trigger Button */}
+        {/* Custom Trigger */}
         <div className="relative">
           <button
             type="button"
@@ -220,12 +207,12 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-controls={listboxId}
             aria-label={label || placeholderOption}
             className={cn(
-              'w-full flex items-center justify-between px-3 sm:px-3.5 py-2 sm:py-2.5 text-sm rounded-lg bg-white border transition-all duration-150 text-left outline-none',
+              'w-full flex items-center justify-between px-3.5 py-2 sm:py-2.5 text-sm rounded-xl bg-[#141414] border transition-all duration-150 text-left outline-none',
               isOpen
-                ? 'border-brand-tangerine ring-2 ring-brand-tangerine/20'
-                : 'border-brand-border hover:border-gray-300 focus:border-brand-tangerine focus:ring-2 focus:ring-brand-tangerine/20',
-              disabled && 'bg-gray-50 text-gray-400 cursor-not-allowed border-brand-border',
-              error && 'border-brand-error focus:ring-brand-error/20 focus:border-brand-error',
+                ? 'border-site-blue-500 ring-2 ring-site-blue-500/20'
+                : 'border-border hover:border-white/20 focus:border-site-blue-500 focus:ring-2 focus:ring-site-blue-500/20',
+              disabled && 'bg-secondary text-muted-foreground cursor-not-allowed border-border',
+              error && 'border-destructive focus:ring-destructive/20 focus:border-destructive',
               className
             )}
           >
@@ -233,28 +220,28 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               className={cn(
                 'truncate',
                 selectedOption
-                  ? 'text-brand-midnight font-medium'
-                  : 'text-brand-text-muted font-normal'
+                  ? 'text-foreground font-medium'
+                  : 'text-muted-foreground font-normal'
               )}
             >
               {selectedOption ? selectedOption.label : placeholderOption}
             </span>
             <ChevronDown
               className={cn(
-                'h-4 w-4 ml-2 shrink-0 text-brand-text-muted transition-transform duration-200',
-                isOpen && 'rotate-180 text-brand-tangerine'
+                'size-4 ml-2 shrink-0 text-muted-foreground transition-transform duration-200',
+                isOpen && 'rotate-180 text-site-blue-400'
               )}
               aria-hidden="true"
             />
           </button>
 
-          {/* Custom SaaS Floating Popover Menu */}
+          {/* Floating Dropdown Popover */}
           {isOpen && (
             <div
               id={listboxId}
               role="listbox"
               tabIndex={-1}
-              className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-white rounded-xl border border-brand-border shadow-popover p-1.5 max-h-60 overflow-y-auto outline-none animate-in fade-in zoom-in-95 duration-100"
+              className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-card rounded-xl border border-border shadow-popover p-1.5 max-h-60 overflow-y-auto outline-none animate-in fade-in zoom-in-95 duration-100"
             >
               {placeholderOption && (
                 <div
@@ -262,15 +249,15 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                   aria-selected={!currentValue}
                   onClick={() => handleSelect('')}
                   className={cn(
-                    'px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors flex items-center justify-between mb-1 border-b border-brand-border-light font-medium',
+                    'px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors flex items-center justify-between mb-1 border-b border-border/60 font-medium',
                     !currentValue
-                      ? 'bg-brand-ivory text-brand-midnight'
-                      : 'text-brand-text-muted hover:bg-brand-ivory hover:text-brand-midnight'
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
                   )}
                 >
                   <span>{placeholderOption}</span>
                   {!currentValue && (
-                    <Check className="h-3.5 w-3.5 text-brand-text-muted shrink-0" />
+                    <Check className="size-3.5 text-muted-foreground shrink-0" />
                   )}
                 </div>
               )}
@@ -289,15 +276,15 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                     className={cn(
                       'px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors flex items-center justify-between',
                       isSelected
-                        ? 'bg-[#FDF2EC] text-[#F47A38] font-semibold'
+                        ? 'bg-site-blue-950/60 text-site-blue-300 font-semibold'
                         : isHighlighted
-                        ? 'bg-brand-ivory text-brand-midnight font-medium'
-                        : 'text-brand-midnight hover:bg-[#FDF2EC] hover:text-[#F47A38]'
+                        ? 'bg-secondary text-foreground font-medium'
+                        : 'text-foreground/90 hover:bg-secondary hover:text-foreground'
                     )}
                   >
                     <span className="truncate">{opt.label}</span>
                     {isSelected && (
-                      <Check className="h-4 w-4 text-[#F47A38] shrink-0 ml-2" />
+                      <Check className="size-4 text-site-blue-400 shrink-0 ml-2" />
                     )}
                   </div>
                 );
@@ -309,14 +296,14 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         {error && (
           <p
             id={`${selectId}-error`}
-            className="mt-1.5 text-xs text-brand-error font-medium"
+            className="mt-1.5 text-xs text-destructive font-medium"
             role="alert"
           >
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="mt-1 text-xs text-brand-text-muted">{helperText}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{helperText}</p>
         )}
       </div>
     );

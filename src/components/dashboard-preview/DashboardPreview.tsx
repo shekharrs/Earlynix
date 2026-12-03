@@ -645,11 +645,11 @@ export const DashboardPreview: React.FC = () => {
   const currentStep = SIMULATION_STEPS[simStepIndex];
 
   return (
-    <div className="w-full rounded-2xl border border-brand-border bg-white shadow-2xl shadow-black/8 overflow-hidden text-left font-sans text-brand-text">
+    <div className="w-full rounded-2xl border border-border bg-card shadow-2xl shadow-2xl shadow-black/80 overflow-hidden text-left font-sans text-foreground">
       {/* =========================================================================
           1. HEADER & DISCOVERY NAVIGATION
       ========================================================================== */}
-      <div className="bg-[#171B35] text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
+      <div className="bg-[#111111] text-white px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between border-b border-white/10 select-none gap-2">
         {/* Left: Window Controls, Earlynix Brand & Label */}
         <div className="flex items-center space-x-2 sm:space-x-3">
           <div className="flex space-x-1.5 items-center">
@@ -658,7 +658,7 @@ export const DashboardPreview: React.FC = () => {
             <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/90 hover:opacity-100 cursor-pointer" />
           </div>
 
-          <div className="h-4 w-[1px] bg-white/20 hidden sm:block" />
+          <div className="h-4 w-[1px] bg-card/20 hidden sm:block" />
 
           {/* Brand & Preview Label */}
           <div className="flex items-center space-x-1.5 sm:space-x-2">
@@ -666,8 +666,8 @@ export const DashboardPreview: React.FC = () => {
               <span>Earlynix</span>
             </span>
             <span className="text-gray-400 text-xs hidden sm:inline">•</span>
-            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-brand-tangerine bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-tangerine animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-site-blue-400 bg-card/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10">
+              <span className="h-1.5 w-1.5 rounded-full bg-site-blue-500 animate-pulse" />
               <span className="hidden sm:inline">Interactive Product Preview</span>
               <span className="sm:hidden">Preview</span>
             </span>
@@ -677,7 +677,7 @@ export const DashboardPreview: React.FC = () => {
         {/* Right: Walkthrough Status & Saved Filter Button */}
         <div className="flex items-center space-x-2 text-xs ml-auto sm:ml-0">
           {/* Status Bar */}
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-white/5 hover:bg-white/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/10 transition-colors">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-card/5 hover:bg-card/10 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/10 transition-colors">
             <span className="relative flex h-2 w-2 shrink-0">
               {isLiveSimulating ? (
                 <>
@@ -701,7 +701,7 @@ export const DashboardPreview: React.FC = () => {
             <button
               type="button"
               onClick={toggleSimulation}
-              className="ml-0.5 sm:ml-1 p-0.5 sm:p-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className="ml-0.5 sm:ml-1 p-0.5 sm:p-1 rounded-md bg-card/10 hover:bg-card/20 text-white transition-colors cursor-pointer"
               title={isLiveSimulating ? 'Pause automated walkthrough' : 'Resume live walkthrough'}
               aria-label={isLiveSimulating ? 'Pause automated walkthrough' : 'Resume live walkthrough'}
             >
@@ -722,8 +722,8 @@ export const DashboardPreview: React.FC = () => {
             }}
             className={`flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border transition-all text-[10.5px] sm:text-[11px] font-medium cursor-pointer ${
               activeFilterTag === 'saved'
-                ? 'bg-[#F47A38] text-white border-[#F47A38]'
-                : 'bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border-white/10'
+                ? 'bg-site-blue-500 text-white border-site-blue-500'
+                : 'bg-card/5 hover:bg-card/10 text-gray-300 hover:text-white border-white/10'
             }`}
           >
             <Bookmark className={`h-3 w-3 ${savedIds.length > 0 ? 'text-amber-300 fill-amber-300' : ''}`} />
@@ -735,11 +735,11 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           2. COMMAND BAR, TABS & FILTERS
       ========================================================================== */}
-      <div className="p-3 sm:p-4 border-b border-brand-border bg-[#F8F7F3] space-y-3">
+      <div className="p-3 sm:p-4 border-b border-border bg-[#141414] space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search Input with Exact Prompt Placeholder */}
           <div className="relative flex-1 max-w-lg">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-brand-text-muted" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <input
               type="text"
               value={searchQuery}
@@ -748,7 +748,7 @@ export const DashboardPreview: React.FC = () => {
                 setSearchQuery(e.target.value);
               }}
               placeholder="Search companies, roles, technologies or locations..."
-              className="w-full pl-9 pr-14 py-1.5 text-xs bg-white border border-brand-border rounded-lg text-brand-midnight placeholder:text-brand-text-muted focus:outline-none focus:border-[#F47A38] focus:ring-1 focus:ring-[#F47A38] shadow-subtle font-sans"
+              className="w-full pl-9 pr-14 py-1.5 text-xs bg-card border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-site-blue-500 focus:ring-1 focus:ring-[#F47A38] shadow-subtle font-sans"
             />
             {/* Quick ⌘K indicator */}
             <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none">
@@ -769,7 +769,7 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {/* Discovery Navigation Tabs: All Opportunities, Confirmed Jobs, Hiring Signals */}
-          <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-brand-border text-xs self-start md:self-auto shadow-subtle overflow-x-auto max-w-full">
+          <div className="flex items-center space-x-1 bg-card p-1 rounded-xl border border-border text-xs self-start md:self-auto shadow-subtle overflow-x-auto max-w-full">
             <button
               type="button"
               onClick={() => {
@@ -779,7 +779,7 @@ export const DashboardPreview: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
                 activeTab === 'all'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
-                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-[#141414]'
               }`}
             >
               All Opportunities
@@ -793,7 +793,7 @@ export const DashboardPreview: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
                 activeTab === 'jobs'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
-                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-[#141414]'
               }`}
             >
               Confirmed Jobs
@@ -807,7 +807,7 @@ export const DashboardPreview: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
                 activeTab === 'signals'
                   ? 'bg-gradient-to-r from-[#171B35] to-[#282E55] text-white shadow-sm'
-                  : 'text-brand-text-muted hover:text-brand-midnight hover:bg-brand-ivory'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-[#141414]'
               }`}
             >
               Hiring Signals
@@ -816,8 +816,8 @@ export const DashboardPreview: React.FC = () => {
         </div>
 
         {/* Quick Filter Tag Pills */}
-        <div className="flex items-center gap-1.5 text-xs text-brand-text-muted overflow-x-auto no-scrollbar max-w-full py-0.5 sm:flex-wrap">
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-brand-midnight mr-1 shrink-0">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground overflow-x-auto no-scrollbar max-w-full py-0.5 sm:flex-wrap">
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-foreground mr-1 shrink-0">
             <SlidersHorizontal className="h-3 w-3" />
             Filters:
           </span>
@@ -833,8 +833,8 @@ export const DashboardPreview: React.FC = () => {
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all whitespace-nowrap cursor-pointer shrink-0 ${
                   isSelected
-                    ? 'bg-[#171B35] text-white border-[#171B35] shadow-xs ring-1 ring-[#F47A38]/50'
-                    : 'bg-white text-brand-text-muted border-brand-border hover:border-gray-400 hover:text-brand-midnight'
+                    ? 'bg-[#111111] text-white border-[#171B35] shadow-xs ring-1 ring-[#F47A38]/50'
+                    : 'bg-card text-muted-foreground border-border hover:border-gray-400 hover:text-foreground'
                 }`}
               >
                 <span>{opt.label}</span>
@@ -850,13 +850,13 @@ export const DashboardPreview: React.FC = () => {
                 handleUserInteraction();
                 setActiveFilterTag(null);
               }}
-              className="text-[11px] text-[#F47A38] font-semibold hover:underline ml-1 whitespace-nowrap cursor-pointer shrink-0"
+              className="text-[11px] text-site-blue-400 font-semibold hover:underline ml-1 whitespace-nowrap cursor-pointer shrink-0"
             >
               Clear filters
             </button>
           )}
 
-          <div className="ml-auto text-[11px] font-mono text-brand-text-muted hidden md:flex items-center gap-1.5">
+          <div className="ml-auto text-[11px] font-mono text-muted-foreground hidden md:flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <span>Target profile: SDE I / Frontend (0–2 YOE)</span>
           </div>
@@ -864,15 +864,15 @@ export const DashboardPreview: React.FC = () => {
       </div>
 
       {/* Mobile Screen View Switcher: Feed vs Inspector */}
-      <div className="lg:hidden p-2 sm:p-2.5 bg-[#F8F7F3] border-b border-brand-border sticky top-0 z-20 shadow-xs">
-        <div className="grid grid-cols-2 p-1 rounded-xl bg-white border border-brand-border text-xs gap-1 shadow-2xs">
+      <div className="lg:hidden p-2 sm:p-2.5 bg-[#141414] border-b border-border sticky top-0 z-20 shadow-xs">
+        <div className="grid grid-cols-2 p-1 rounded-xl bg-card border border-border text-xs gap-1 shadow-2xs">
           <button
             type="button"
             onClick={() => setMobileView('feed')}
             className={`py-2 px-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
               mobileView === 'feed'
-                ? 'bg-[#171B35] text-white shadow-xs'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+                ? 'bg-[#111111] text-white shadow-xs'
+                : 'text-muted-foreground hover:text-foreground hover:bg-gray-50'
             }`}
           >
             <Briefcase className="h-3.5 w-3.5" />
@@ -884,7 +884,7 @@ export const DashboardPreview: React.FC = () => {
             className={`py-2 px-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer truncate ${
               mobileView === 'inspector'
                 ? 'bg-gradient-to-r from-[#EA5A18] to-[#F47A38] text-white shadow-xs'
-                : 'text-brand-text-muted hover:text-brand-midnight hover:bg-gray-50'
+                : 'text-muted-foreground hover:text-foreground hover:bg-gray-50'
             }`}
           >
             <Send className="h-3.5 w-3.5 shrink-0" />
@@ -900,12 +900,12 @@ export const DashboardPreview: React.FC = () => {
         {/* LEFT COLUMN: Opportunity Feed Cards (7 cols) */}
         <div className={`lg:col-span-7 space-y-3 ${mobileView === 'inspector' ? 'hidden lg:block' : 'block'}`}>
           {/* Feed Header with Exact Prompt Heading */}
-          <div className="flex items-center justify-between text-xs text-brand-text-muted pb-0.5 px-1">
+          <div className="flex items-center justify-between text-xs text-muted-foreground pb-0.5 px-1">
             <div className="flex items-center gap-2">
-              <h3 className="font-heading font-bold text-sm text-brand-midnight">
+              <h3 className="font-heading font-bold text-sm text-foreground">
                 Opportunities worth exploring
               </h3>
-              <span className="text-[11px] font-mono text-brand-text-muted bg-[#F8F7F3] px-2 py-0.5 rounded-full border border-brand-border">
+              <span className="text-[11px] font-mono text-muted-foreground bg-[#141414] px-2 py-0.5 rounded-full border border-border">
                 {filteredList.length} discovered
               </span>
             </div>
@@ -915,11 +915,11 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {filteredList.length === 0 ? (
-            <div className="p-8 text-center rounded-xl border border-dashed border-brand-border bg-[#F8F7F3] space-y-2">
-              <p className="text-xs font-semibold text-brand-midnight">
+            <div className="p-8 text-center rounded-xl border border-dashed border-border bg-[#141414] space-y-2">
+              <p className="text-xs font-semibold text-foreground">
                 No matching opportunities found
               </p>
-              <p className="text-[11px] text-brand-text-muted">
+              <p className="text-[11px] text-muted-foreground">
                 Try clearing your search query or selecting &quot;All Opportunities&quot;.
               </p>
               <button
@@ -930,7 +930,7 @@ export const DashboardPreview: React.FC = () => {
                   setActiveFilterTag(null);
                   setActiveTab('all');
                 }}
-                className="text-xs font-bold text-[#F47A38] hover:underline pt-1 cursor-pointer"
+                className="text-xs font-bold text-site-blue-400 hover:underline pt-1 cursor-pointer"
               >
                 Reset All Filters
               </button>
@@ -952,13 +952,13 @@ export const DashboardPreview: React.FC = () => {
                   }}
                   className={`group relative rounded-xl border p-4 text-left transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'border-l-4 border-l-[#F47A38] bg-white ring-1 ring-[#F47A38]/30 shadow-md'
-                      : 'border-brand-border bg-white hover:border-gray-300 hover:shadow-subtle'
+                      ? 'border-l-4 border-l-[#F47A38] bg-card ring-1 ring-[#F47A38]/30 shadow-md'
+                      : 'border-border bg-card hover:border-gray-300 hover:shadow-subtle'
                   }`}
                 >
                   {/* Walkthrough Focus Tag */}
                   {isLiveSimulating && isSelected && (
-                    <div className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-[#171B35] text-white text-[10px] font-mono font-bold shadow-md border border-white/20 flex items-center gap-1.5 animate-bounce z-10 select-none">
+                    <div className="absolute -top-2.5 right-4 px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[10px] font-mono font-bold shadow-md border border-white/20 flex items-center gap-1.5 animate-bounce z-10 select-none">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>{currentStep.focusBadge}</span>
                     </div>
@@ -971,7 +971,7 @@ export const DashboardPreview: React.FC = () => {
 
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <h4 className="text-sm font-bold text-brand-midnight group-hover:text-[#EA5A18] transition-colors font-heading truncate">
+                          <h4 className="text-sm font-bold text-foreground group-hover:text-[#EA5A18] transition-colors font-heading truncate">
                             {opp.title}
                           </h4>
 
@@ -990,8 +990,8 @@ export const DashboardPreview: React.FC = () => {
                         </div>
 
                         {/* Company, Stage, Industry, Location */}
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-brand-text-muted mt-1">
-                          <span className="font-semibold text-brand-midnight">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground mt-1">
+                          <span className="font-semibold text-foreground">
                             {opp.company}
                           </span>
                           <span>•</span>
@@ -1014,8 +1014,8 @@ export const DashboardPreview: React.FC = () => {
                       onClick={(e) => toggleSave(opp.id, e)}
                       className={`p-1.5 rounded-lg border transition-colors shrink-0 cursor-pointer ${
                         isSaved
-                          ? 'bg-[#FDF2EC] border-[#F47A38]/40 text-[#F47A38]'
-                          : 'border-brand-border text-gray-400 hover:text-brand-midnight hover:bg-[#F8F7F3]'
+                          ? 'bg-site-blue-950/40 border-site-blue-500/40 text-site-blue-400'
+                          : 'border-border text-gray-400 hover:text-foreground hover:bg-[#141414]'
                       }`}
                       title={isSaved ? 'Remove from saved pipeline' : 'Save opportunity'}
                       aria-label={isSaved ? 'Remove from saved pipeline' : 'Save opportunity'}
@@ -1055,12 +1055,12 @@ export const DashboardPreview: React.FC = () => {
                   </div>
 
                   {/* Card Footer: Tech Stack Tags & Estimated Profile Fit */}
-                  <div className="mt-3 pt-2.5 border-t border-brand-border/70 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-3 pt-2.5 border-t border-border/70 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1">
                       {opp.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 rounded bg-[#F8F7F3] text-gray-700 text-[10px] font-mono border border-brand-border/80"
+                          className="px-2 py-0.5 rounded bg-[#141414] text-gray-700 text-[10px] font-mono border border-border/80"
                         >
                           {tag}
                         </span>
@@ -1068,7 +1068,7 @@ export const DashboardPreview: React.FC = () => {
                     </div>
 
                     <div className="flex items-center space-x-2.5 shrink-0">
-                      <span className="text-xs font-semibold text-brand-midnight font-mono">
+                      <span className="text-xs font-semibold text-foreground font-mono">
                         {opp.compensation}
                       </span>
                       <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 text-[11px] font-mono font-bold whitespace-nowrap">
@@ -1079,12 +1079,12 @@ export const DashboardPreview: React.FC = () => {
                   </div>
 
                   {/* Mobile Tap Cue */}
-                  <div className="lg:hidden mt-2.5 pt-2 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-bold text-[#EA5A18]">
+                  <div className="lg:hidden mt-2.5 pt-2 border-t border-border/60 flex items-center justify-between text-[11px] font-bold text-[#EA5A18]">
                     <span className="flex items-center gap-1">
                       <Send className="h-3 w-3" />
                       Tap to view tailored outreach &amp; fit
                     </span>
-                    <span className="flex items-center gap-0.5 text-brand-midnight">
+                    <span className="flex items-center gap-0.5 text-foreground">
                       View →
                     </span>
                   </div>
@@ -1101,22 +1101,22 @@ export const DashboardPreview: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileView('feed')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-midnight hover:text-[#EA5A18] bg-[#F8F7F3] px-3.5 py-2.5 rounded-xl border border-brand-border transition-colors cursor-pointer w-full justify-center shadow-xs"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground hover:text-[#EA5A18] bg-[#141414] px-3.5 py-2.5 rounded-xl border border-border transition-colors cursor-pointer w-full justify-center shadow-xs"
             >
               <span>← Back to all {filteredList.length} opportunities</span>
             </button>
           </div>
           {/* Main Inspection Card */}
-          <div className="rounded-xl border border-brand-border bg-white p-4 sm:p-5 shadow-card text-left space-y-4">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-5 shadow-card text-left space-y-4">
             {/* Header: Company & Opportunity Title with Estimated Fit Score */}
-            <div className="flex items-start justify-between gap-3 pb-3 border-b border-brand-border">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-border">
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-brand-text-muted truncate">
-                  <span className="font-bold text-brand-midnight truncate">{selectedItem.company}</span>
+                <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground truncate">
+                  <span className="font-bold text-foreground truncate">{selectedItem.company}</span>
                   <span>•</span>
                   <span className="truncate">{selectedItem.stage}</span>
                 </div>
-                <h3 className="text-sm font-bold text-brand-midnight font-heading mt-0.5 leading-snug">
+                <h3 className="text-sm font-bold text-foreground font-heading mt-0.5 leading-snug">
                   {selectedItem.title}
                 </h3>
               </div>
@@ -1163,7 +1163,7 @@ export const DashboardPreview: React.FC = () => {
             </div>
 
             {/* Segmented Control: Personalized Outreach vs Why this opportunity matches you */}
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs gap-1">
+            <div className="grid grid-cols-2 p-1 rounded-xl bg-[#141414] border border-border text-xs gap-1">
               <button
                 type="button"
                 onClick={() => {
@@ -1172,11 +1172,11 @@ export const DashboardPreview: React.FC = () => {
                 }}
                 className={`py-2 px-2 sm:px-2.5 rounded-lg font-semibold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer min-w-0 ${
                   sidebarTab === 'outreach'
-                    ? 'bg-[#171B35] text-white shadow-xs'
-                    : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
+                    ? 'bg-[#111111] text-white shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card/50'
                 }`}
               >
-                <Send className="h-3.5 w-3.5 text-[#F47A38] shrink-0" />
+                <Send className="h-3.5 w-3.5 text-site-blue-400 shrink-0" />
                 <span className="font-heading font-bold truncate">Personalized Outreach</span>
               </button>
               <button
@@ -1187,8 +1187,8 @@ export const DashboardPreview: React.FC = () => {
                 }}
                 className={`py-2 px-2 sm:px-2.5 rounded-lg font-semibold text-[11px] sm:text-xs inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer min-w-0 ${
                   sidebarTab === 'match'
-                    ? 'bg-[#171B35] text-white shadow-xs'
-                    : 'text-brand-text-muted hover:text-brand-midnight hover:bg-white/50'
+                    ? 'bg-[#111111] text-white shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-card/50'
                 }`}
               >
                 <Info className="h-3.5 w-3.5 shrink-0" />
@@ -1205,32 +1205,32 @@ export const DashboardPreview: React.FC = () => {
               <div className="space-y-3.5 animate-fadeIn">
                 {/* Heading */}
                 <div className="flex items-center justify-between pb-0.5">
-                  <h4 className="text-xs font-bold font-heading text-brand-midnight flex items-center gap-1.5">
-                    <Send className="h-3.5 w-3.5 text-[#F47A38]" />
+                  <h4 className="text-xs font-bold font-heading text-foreground flex items-center gap-1.5">
+                    <Send className="h-3.5 w-3.5 text-site-blue-400" />
                     <span>Personalized Outreach</span>
                   </h4>
-                  <span className="text-[10px] font-mono text-brand-text-muted">
+                  <span className="text-[10px] font-mono text-muted-foreground">
                     Tailored for {selectedItem.contact.name}
                   </span>
                 </div>
 
                 {/* Suggested Contact Card with Clear Role & Relevance */}
-                <div className="rounded-xl bg-[#F8F7F3] p-3 border border-brand-border space-y-1.5">
+                <div className="rounded-xl bg-[#141414] p-3 border border-border space-y-1.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2.5 min-w-0">
-                      <div className="h-8 w-8 rounded-full bg-[#171B35] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+                      <div className="h-8 w-8 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                         {selectedItem.contact.avatarInitials}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <h5 className="text-xs font-bold text-brand-midnight truncate">
+                          <h5 className="text-xs font-bold text-foreground truncate">
                             {selectedItem.contact.name}
                           </h5>
-                          <span className="text-[9.5px] text-gray-600 bg-white px-1.5 py-0.2 rounded border border-brand-border font-mono whitespace-nowrap">
+                          <span className="text-[9.5px] text-gray-600 bg-card px-1.5 py-0.2 rounded border border-border font-mono whitespace-nowrap">
                             Suggested Contact
                           </span>
                         </div>
-                        <p className="text-[11px] text-brand-text-muted truncate">
+                        <p className="text-[11px] text-muted-foreground truncate">
                           {selectedItem.contact.role} ({selectedItem.contact.pastCompany})
                         </p>
                       </div>
@@ -1238,7 +1238,7 @@ export const DashboardPreview: React.FC = () => {
 
                     <a
                       href="#founding-50"
-                      className="p-1.5 rounded-lg text-brand-text-muted hover:text-brand-midnight border border-brand-border bg-white hover:bg-[#FAF9F6] transition-colors shrink-0 text-xs font-medium flex items-center gap-1"
+                      className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground border border-border bg-card hover:bg-[#FAF9F6] transition-colors shrink-0 text-xs font-medium flex items-center gap-1"
                       title="View contact profile source"
                     >
                       <span className="text-[10px] hidden sm:inline">Profile</span>
@@ -1246,34 +1246,34 @@ export const DashboardPreview: React.FC = () => {
                     </a>
                   </div>
 
-                  <div className="text-[11px] text-gray-700 bg-white/70 p-2 rounded-lg border border-brand-border/60">
-                    <strong className="text-brand-midnight">Why this person:</strong> {selectedItem.contact.relevanceNote}
+                  <div className="text-[11px] text-gray-700 bg-card/70 p-2 rounded-lg border border-border/60">
+                    <strong className="text-foreground">Why this person:</strong> {selectedItem.contact.relevanceNote}
                   </div>
                 </div>
 
                 {/* Outreach Angle Tabs: Technical, Company Growth, Product Interest */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[10.5px] font-mono uppercase tracking-wider text-brand-text-muted font-bold">
+                    <label className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
                       Outreach Angle:
                     </label>
                     <button
                       type="button"
                       onClick={() => handleToneChange(outreachTone)}
-                      className="text-[10px] text-[#F47A38] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-[10px] text-site-blue-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <RefreshCw className={`h-2.5 w-2.5 ${isRegenerating ? 'animate-spin' : ''}`} />
                       <span>Refresh Angle</span>
                     </button>
                   </div>
-                  <div className="grid grid-cols-3 gap-1 bg-[#F8F7F3] p-1 rounded-xl border border-brand-border text-[11px] font-semibold">
+                  <div className="grid grid-cols-3 gap-1 bg-[#141414] p-1 rounded-xl border border-border text-[11px] font-semibold">
                     <button
                       type="button"
                       onClick={() => handleToneChange('technical')}
                       className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
                         outreachTone === 'technical'
-                          ? 'bg-white text-brand-midnight shadow-xs font-bold border border-brand-border'
-                          : 'text-brand-text-muted hover:text-brand-midnight'
+                          ? 'bg-card text-foreground shadow-xs font-bold border border-border'
+                          : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       <span>Technical</span>
@@ -1283,8 +1283,8 @@ export const DashboardPreview: React.FC = () => {
                       onClick={() => handleToneChange('growth')}
                       className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
                         outreachTone === 'growth'
-                          ? 'bg-white text-brand-midnight shadow-xs font-bold border border-brand-border'
-                          : 'text-brand-text-muted hover:text-brand-midnight'
+                          ? 'bg-card text-foreground shadow-xs font-bold border border-border'
+                          : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       <span>Company Growth</span>
@@ -1294,8 +1294,8 @@ export const DashboardPreview: React.FC = () => {
                       onClick={() => handleToneChange('product')}
                       className={`py-1.5 px-1.5 rounded-lg transition-all inline-flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer ${
                         outreachTone === 'product'
-                          ? 'bg-white text-brand-midnight shadow-xs font-bold border border-brand-border'
-                          : 'text-brand-text-muted hover:text-brand-midnight'
+                          ? 'bg-card text-foreground shadow-xs font-bold border border-border'
+                          : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
                       <span>Product Interest</span>
@@ -1306,13 +1306,13 @@ export const DashboardPreview: React.FC = () => {
                 {/* Suggested Email Subject Line with Copy Action */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
+                    <label className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                       Suggested Subject Line
                     </label>
                     <button
                       type="button"
                       onClick={handleCopySubject}
-                      className="text-[10.5px] text-brand-text-muted hover:text-brand-midnight font-mono flex items-center gap-1 transition-colors cursor-pointer"
+                      className="text-[10.5px] text-muted-foreground hover:text-foreground font-mono flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       {copiedSubject ? (
                         <span className="text-emerald-700 font-bold">✓ Copied</span>
@@ -1321,7 +1321,7 @@ export const DashboardPreview: React.FC = () => {
                       )}
                     </button>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#F8F7F3] border border-brand-border text-xs font-semibold text-brand-midnight select-all">
+                  <div className="p-2.5 rounded-lg bg-[#141414] border border-border text-xs font-semibold text-foreground select-all">
                     {activeVariation.subject}
                   </div>
                 </div>
@@ -1329,15 +1329,15 @@ export const DashboardPreview: React.FC = () => {
                 {/* Short Personalized Email Draft */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted font-semibold">
+                    <label className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-semibold">
                       Short Personalized Email Draft
                     </label>
-                    <span className="text-[10px] text-brand-text-muted font-mono">
+                    <span className="text-[10px] text-muted-foreground font-mono">
                       ~{activeVariation.wordCount} words • Direct &amp; Specific
                     </span>
                   </div>
                   <div
-                    className={`p-3.5 rounded-xl bg-white border border-brand-border text-xs text-brand-text leading-relaxed font-sans shadow-subtle transition-opacity duration-200 select-all ${
+                    className={`p-3.5 rounded-xl bg-card border border-border text-xs text-foreground leading-relaxed font-sans shadow-subtle transition-opacity duration-200 select-all ${
                       isRegenerating ? 'opacity-40' : 'opacity-100'
                     }`}
                   >
@@ -1346,8 +1346,8 @@ export const DashboardPreview: React.FC = () => {
                 </div>
 
                 {/* Signal Hook Explanation */}
-                <div className="rounded-xl bg-[#FDF2EC] p-2.5 border border-[#F47A38]/30 text-[11px] text-brand-midnight flex items-start gap-2">
-                  <Compass className="h-3.5 w-3.5 text-[#F47A38] shrink-0 mt-0.5" />
+                <div className="rounded-xl bg-site-blue-950/40 p-2.5 border border-site-blue-500/30 text-[11px] text-foreground flex items-start gap-2">
+                  <Compass className="h-3.5 w-3.5 text-site-blue-400 shrink-0 mt-0.5" />
                   <span>
                     <strong>Context hook:</strong> Anchored on{' '}
                     <span className="font-semibold text-[#EA5A18]">
@@ -1379,7 +1379,7 @@ export const DashboardPreview: React.FC = () => {
 
                   <a
                     href="#founding-50"
-                    className="py-2.5 px-3.5 rounded-xl bg-white border border-brand-border hover:bg-[#F8F7F3] text-brand-midnight text-xs font-semibold flex items-center gap-1 transition-colors"
+                    className="py-2.5 px-3.5 rounded-xl bg-card border border-border hover:bg-[#141414] text-foreground text-xs font-semibold flex items-center gap-1 transition-colors"
                   >
                     <span>View Contact</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-gray-500" />
@@ -1394,7 +1394,7 @@ export const DashboardPreview: React.FC = () => {
             {sidebarTab === 'match' && (
               <div className="space-y-3.5 animate-fadeIn">
                 <div className="flex items-center justify-between pb-0.5">
-                  <h4 className="text-xs font-bold font-heading text-brand-midnight flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold font-heading text-foreground flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                     <span>Why this opportunity matches you</span>
                   </h4>
@@ -1404,11 +1404,11 @@ export const DashboardPreview: React.FC = () => {
                 </div>
 
                 {/* Compatibility Breakdown Bars */}
-                <div className="space-y-2.5 p-3 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs">
+                <div className="space-y-2.5 p-3 rounded-xl bg-[#141414] border border-border text-xs">
                   <div>
-                    <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
-                      <span className="font-medium text-brand-midnight">Matching Tech Stack (React, TypeScript)</span>
-                      <span className="font-mono font-bold text-brand-midnight">
+                    <div className="flex justify-between text-muted-foreground text-[11px] mb-1">
+                      <span className="font-medium text-foreground">Matching Tech Stack (React, TypeScript)</span>
+                      <span className="font-mono font-bold text-foreground">
                         {selectedItem.matchBreakdown.stack}%
                       </span>
                     </div>
@@ -1421,9 +1421,9 @@ export const DashboardPreview: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
-                      <span className="font-medium text-brand-midnight">Experience Compatibility (0–2 YOE)</span>
-                      <span className="font-mono font-bold text-brand-midnight">
+                    <div className="flex justify-between text-muted-foreground text-[11px] mb-1">
+                      <span className="font-medium text-foreground">Experience Compatibility (0–2 YOE)</span>
+                      <span className="font-mono font-bold text-foreground">
                         {selectedItem.matchBreakdown.experience}%
                       </span>
                     </div>
@@ -1436,9 +1436,9 @@ export const DashboardPreview: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="flex justify-between text-brand-text-muted text-[11px] mb-1">
-                      <span className="font-medium text-brand-midnight">Location Compatibility ({selectedItem.location})</span>
-                      <span className="font-mono font-bold text-brand-midnight">
+                    <div className="flex justify-between text-muted-foreground text-[11px] mb-1">
+                      <span className="font-medium text-foreground">Location Compatibility ({selectedItem.location})</span>
+                      <span className="font-mono font-bold text-foreground">
                         {selectedItem.matchBreakdown.location}%
                       </span>
                     </div>
@@ -1453,7 +1453,7 @@ export const DashboardPreview: React.FC = () => {
 
                 {/* Company Intelligence & Verifiable Evidence */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-bold block">
                     Company Intelligence &amp; Verified Evidence
                   </span>
 
@@ -1461,14 +1461,14 @@ export const DashboardPreview: React.FC = () => {
                     {selectedItem.evidencePoints.map((pt, i) => (
                       <div
                         key={i}
-                        className="p-2.5 rounded-xl bg-white border border-brand-border text-xs space-y-1 shadow-2xs"
+                        className="p-2.5 rounded-xl bg-card border border-border text-xs space-y-1 shadow-2xs"
                       >
                         <div className="flex items-center justify-between text-[10.5px]">
-                          <span className="font-mono font-bold text-brand-midnight flex items-center gap-1">
+                          <span className="font-mono font-bold text-foreground flex items-center gap-1">
                             <Terminal className="h-3 w-3 text-[#EA5A18]" />
                             {pt.source}
                           </span>
-                          <span className="font-mono text-gray-500 bg-[#F8F7F3] px-1.5 py-0.2 rounded border border-brand-border/60">
+                          <span className="font-mono text-gray-500 bg-[#141414] px-1.5 py-0.2 rounded border border-border/60">
                             {pt.date}
                           </span>
                         </div>
@@ -1481,20 +1481,20 @@ export const DashboardPreview: React.FC = () => {
                 </div>
 
                 {/* Available Hiring Contact */}
-                <div className="p-3 rounded-xl bg-[#F8F7F3] border border-brand-border text-xs space-y-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-brand-text-muted font-bold flex items-center gap-1">
+                <div className="p-3 rounded-xl bg-[#141414] border border-border text-xs space-y-1">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground font-bold flex items-center gap-1">
                     <UserCheck className="h-3 w-3 text-emerald-600" />
                     Available Hiring Contact
                   </span>
                   <div className="flex items-center justify-between pt-1">
                     <div>
-                      <p className="font-bold text-brand-midnight">{selectedItem.contact.name}</p>
-                      <p className="text-[11px] text-brand-text-muted">{selectedItem.contact.role} • {selectedItem.contact.pastCompany}</p>
+                      <p className="font-bold text-foreground">{selectedItem.contact.name}</p>
+                      <p className="text-[11px] text-muted-foreground">{selectedItem.contact.role} • {selectedItem.contact.pastCompany}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSidebarTab('outreach')}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-brand-border text-[11px] font-bold text-[#EA5A18] hover:bg-[#FAF9F6] transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-card border border-border text-[11px] font-bold text-[#EA5A18] hover:bg-[#FAF9F6] transition-colors cursor-pointer"
                     >
                       Draft Message →
                     </button>
@@ -1505,12 +1505,12 @@ export const DashboardPreview: React.FC = () => {
           </div>
 
           {/* Quick Informational Assurance Pill */}
-          <div className="rounded-xl border border-brand-border bg-[#F8F7F3] p-3 text-left text-xs space-y-1">
-            <div className="flex items-center gap-1.5 font-bold text-brand-midnight text-[11px]">
-              <Info className="h-3.5 w-3.5 text-[#F47A38]" />
+          <div className="rounded-xl border border-border bg-[#141414] p-3 text-left text-xs space-y-1">
+            <div className="flex items-center gap-1.5 font-bold text-foreground text-[11px]">
+              <Info className="h-3.5 w-3.5 text-site-blue-400" />
               <span>Developer-Centric Discovery</span>
             </div>
-            <p className="text-[11px] text-brand-text-muted leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               Earlynix pairs verified public job vacancies with pre-vacancy momentum signals so you can reach hiring leaders with thoughtful, tailored context before applicant pools fill up.
             </p>
           </div>
@@ -1520,11 +1520,11 @@ export const DashboardPreview: React.FC = () => {
       {/* =========================================================================
           4. TRUST & DATA INTEGRITY FOOTER
       ========================================================================== */}
-      <div className="bg-[#F8F7F3] border-t border-brand-border px-4 py-2.5 flex flex-wrap items-center justify-between text-[11px] text-brand-text-muted gap-2">
+      <div className="bg-[#141414] border-t border-border px-4 py-2.5 flex flex-wrap items-center justify-between text-[11px] text-muted-foreground gap-2">
         <div className="flex items-center space-x-2">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
           <span>
-            <strong className="text-brand-midnight">Illustrative Product Preview:</strong> Fictional startup profiles demonstrate Earlynix workflows. Confirmed vacancies reflect public listings; hiring signals represent observable expansion activity.
+            <strong className="text-foreground">Illustrative Product Preview:</strong> Fictional startup profiles demonstrate Earlynix workflows. Confirmed vacancies reflect public listings; hiring signals represent observable expansion activity.
           </span>
         </div>
         <div className="flex items-center space-x-3 text-[10px] font-mono text-gray-500">

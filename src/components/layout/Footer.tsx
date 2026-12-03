@@ -1,127 +1,136 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Container } from '@/components/ui/Container';
+import { Logo } from '@/components/common/Logo';
 import { siteConfig } from '@/config/site.config';
-import { footerNavigation } from '@/config/navigation.config';
 import { useScrollTo } from '@/hooks/useScrollTo';
-import { Mail, ShieldCheck } from 'lucide-react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenWaitlist?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenWaitlist }) => {
   const currentYear = new Date().getFullYear();
   const { scrollTo } = useScrollTo();
 
-  const handleLinkClick = (href: string) => {
+  const handleAnchorClick = (href: string) => {
     if (href.startsWith('#')) {
       scrollTo(href);
     }
   };
 
+  const handleWaitlistClick = () => {
+    if (onOpenWaitlist) {
+      onOpenWaitlist();
+    } else {
+      scrollTo('#waitlist');
+    }
+  };
+
   return (
-    <footer className="bg-[#171B35] text-white pt-16 pb-12 border-t border-white/10 relative overflow-hidden">
-      {/* Top subtle gradient hairline */}
-      <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#F47A38]/40 to-transparent" />
-
-      <Container size="xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
-          {/* Brand Info */}
-          <div className="md:col-span-5 space-y-4 text-left">
-            <div className="flex items-center">
-              <span className="font-extrabold font-heading tracking-tight text-2xl text-white">
-                earlynix<span className="text-[#F47A38]">.</span>
-              </span>
-            </div>
-            <p className="text-sm text-gray-300 max-w-sm leading-relaxed font-sans">
-              Job-search copilot and opportunity discovery platform for early-career software developers in India. Discover growing startups and hiring signals before the crowd.
+    <footer className="bg-[#000000] py-14 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10 pb-10 sm:pb-12 border-b border-white/[0.08]">
+          {/* Brand Summary */}
+          <div className="col-span-2 md:col-span-6 space-y-3 sm:space-y-4">
+            <Logo size="md" />
+            <p className="text-[13px] sm:text-sm text-[#A1A1AA] leading-relaxed max-w-md">
+              Career opportunity intelligence for developers. Discover growing companies, distinguish confirmed openings from hiring signals, and connect with relevant teams.
             </p>
-            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <a
-                href={`mailto:${siteConfig.links.contactEmail}`}
-                className="inline-flex items-center text-xs text-gray-300 hover:text-[#F47A38] transition-colors group"
-              >
-                <Mail className="h-3.5 w-3.5 mr-1.5 text-[#F47A38]" />
-                <span>{siteConfig.links.contactEmail}</span>
-              </a>
-              <span className="hidden sm:inline text-gray-600">•</span>
-              <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-mono">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Beta Cohort 1 Active
-              </span>
-            </div>
           </div>
 
-          {/* Product links */}
-          <div className="md:col-span-2 space-y-3 text-left">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
-              Product
-            </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.product.map((item) => (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleLinkClick(item.href)}
-                    className="text-gray-300 hover:text-white transition-colors text-left"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
+          {/* Platform Anchors */}
+          <div className="col-span-1 md:col-span-3 space-y-3 sm:space-y-3.5">
+            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-white/50">
+              Platform
+            </h3>
+            <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleAnchorClick('#features')}
+                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                >
+                  Inside Earlynix
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleAnchorClick('#capabilities')}
+                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                >
+                  Capabilities
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleAnchorClick('#signals-vs-jobs')}
+                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                >
+                  Signals vs. Openings
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleAnchorClick('#faq')}
+                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                >
+                  FAQ
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleWaitlistClick}
+                  className="text-white font-medium hover:text-[#60A5FA] transition-colors cursor-pointer"
+                >
+                  Join the First 50
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Focus Roles */}
-          <div className="md:col-span-3 space-y-3 text-left">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
-              Focus Roles (0–3 YOE)
-            </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.roles.map((item) => (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={() => handleLinkClick(item.href)}
-                    className="text-gray-300 hover:text-white transition-colors text-left"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal / Compliance */}
-          <div className="md:col-span-2 space-y-3 text-left">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 font-heading">
-              Legal
-            </h4>
-            <ul className="space-y-2 text-sm">
-              {footerNavigation.legal.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.href}
-                    className="text-gray-300 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+          {/* Company & Legal */}
+          <div className="col-span-1 md:col-span-3 space-y-3 sm:space-y-3.5">
+            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-white/50">
+              Company & Legal
+            </h3>
+            <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm">
+              <li>
+                <Link
+                  to="/privacy"
+                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/terms"
+                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.links.contactEmail}`}
+                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                >
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 space-y-4 sm:space-y-0">
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
           <p>© {currentYear} Earlynix. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-xs text-gray-400">
-            <span>Built for developers in India</span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-emerald-400">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              100% Honest Provenance
-            </span>
-          </div>
+          <p className="text-zinc-400">Open to developers at all experience levels.</p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 };

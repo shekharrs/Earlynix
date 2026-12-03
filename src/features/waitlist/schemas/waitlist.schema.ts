@@ -2,20 +2,21 @@ import { z } from 'zod';
 
 export const experienceOptions = [
   'Student / Fresher',
-  '0–1 year',
-  '1–2 years',
-  '2–3 years',
+  '0–2 years (Junior)',
+  '2–5 years (Mid-level)',
+  '5–8 years (Senior)',
+  '8+ years (Staff / Lead)',
 ] as const;
 
 export const roleOptions = [
   'Frontend Developer',
   'Backend Developer',
   'Full Stack Developer',
-  'Software Development Engineer',
-  'React Developer',
-  'Node.js Developer',
-  'Angular Developer',
-  'Python Developer',
+  'Software Engineer (SDE)',
+  'Mobile Developer',
+  'DevOps / Platform Engineer',
+  'Data / AI / ML Engineer',
+  'Engineering Manager / Tech Lead',
   'Other',
 ] as const;
 
