@@ -29,21 +29,16 @@ export const waitlistSchema = z.object({
     .transform((val) => val.trim().toLowerCase()),
   fullName: z
     .string()
-    .max(100, 'Name must be under 100 characters')
-    .optional()
-    .or(z.literal('')),
-  experience: z
-    .enum(experienceOptions, {
-      errorMap: () => ({ message: 'Please select a valid experience range' }),
-    })
-    .optional()
-    .or(z.literal('')),
-  preferredRole: z
-    .enum(roleOptions, {
-      errorMap: () => ({ message: 'Please select a valid role' }),
-    })
-    .optional()
-    .or(z.literal('')),
+    .trim()
+    .min(1, 'Full name is required')
+    .min(2, 'Please enter your full name')
+    .max(100, 'Name must be under 100 characters'),
+  experience: z.enum(experienceOptions, {
+    errorMap: () => ({ message: 'Please select your experience level' }),
+  }),
+  preferredRole: z.enum(roleOptions, {
+    errorMap: () => ({ message: 'Please select your primary role' }),
+  }),
   // Honeypot field - must remain empty
   hp_field: z.string().max(0, 'Bot detected').optional().or(z.literal('')),
 });
