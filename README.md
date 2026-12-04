@@ -18,6 +18,13 @@ This repository uses **npm Workspaces** as a monorepo foundation:
 ```text
 Earlynix/
 ├── apps/
+│   ├── api/                  # Cloudflare Workers + TypeScript API (@earlynix/api)
+│   │   ├── src/              # Worker entry point, routes, config, types
+│   │   ├── test/             # Vitest Worker unit & integration tests
+│   │   ├── package.json      # API workspace manifest
+│   │   ├── tsconfig.json
+│   │   ├── vitest.config.mts
+│   │   └── wrangler.jsonc    # Cloudflare Workers configuration
 │   └── web/                  # React + Vite + TypeScript frontend (@earlynix/web)
 │       ├── public/           # Static assets (favicon, logos, hero media, OG image)
 │       ├── src/              # Application source code
@@ -76,13 +83,22 @@ Available `VITE_` variables in `apps/web/.env.example`:
 | `npm run build` | Type-check and build the production bundle in `apps/web/dist` |
 | `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) for `@earlynix/web` |
 | `npm run preview` | Preview the production build locally |
+| `npm run dev:api` | Start the local Cloudflare Worker dev server (`wrangler dev`) for `@earlynix/api` |
+| `npm run build:api` | Validate and dry-run bundle the `@earlynix/api` Worker |
+| `npm run typecheck:api` | Run TypeScript type checking (`tsc --noEmit`) for `@earlynix/api` |
+| `npm run test:api` | Run `@earlynix/api` Worker tests with Vitest |
+| `npm run deploy:api` | Deploy `@earlynix/api` to Cloudflare Workers (`wrangler deploy`) |
 
-You can also target the frontend workspace directly:
+You can also target workspaces directly:
 
 ```bash
 npm run dev --workspace=@earlynix/web
 npm run build --workspace=@earlynix/web
 npm run typecheck --workspace=@earlynix/web
+
+npm run dev --workspace=@earlynix/api
+npm run build --workspace=@earlynix/api
+npm run deploy --workspace=@earlynix/api
 ```
 
 ---

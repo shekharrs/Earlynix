@@ -3,12 +3,18 @@
   "private": true,
   "version": "0.1.0",
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "apps/api"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@earlynix/web",
     "build": "npm run build --workspace=@earlynix/web",
     "preview": "npm run preview --workspace=@earlynix/web",
-    "typecheck": "npm run typecheck --workspace=@earlynix/web"
+    "typecheck": "npm run typecheck --workspace=@earlynix/web",
+    "dev:api": "npm run dev --workspace=@earlynix/api",
+    "build:api": "npm run build --workspace=@earlynix/api",
+    "typecheck:api": "npm run typecheck --workspace=@earlynix/api",
+    "test:api": "npm run test --workspace=@earlynix/api",
+    "deploy:api": "npm run deploy --workspace=@earlynix/api"
   }
 }
