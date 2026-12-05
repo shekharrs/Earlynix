@@ -19,7 +19,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
   return (
     <section
       id="waitlist"
-      className="relative border-t border-white/[0.08] bg-black text-white pt-24 pb-32 sm:pt-28 sm:pb-40 lg:pt-32 lg:pb-44 overflow-hidden text-center scroll-mt-14 min-[510px]:scroll-mt-16"
+      className="relative border-t border-white/[0.08] bg-black text-white pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-32 lg:pb-44 overflow-hidden text-center scroll-mt-14 min-[510px]:scroll-mt-16"
     >
       {/* Subtle Top Architectural Micro-Dot Matrix fading softly into black */}
       <div
@@ -97,7 +97,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email address..."
             autoComplete="email"
-            className="flex-1 min-w-0 bg-transparent px-4 py-3 sm:py-2 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none font-sans [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_#0a0a0e_inset]"
+            className="flex-1 min-w-0 bg-transparent rounded-xl sm:rounded-full px-4 py-3 sm:py-2 text-base sm:text-sm text-white placeholder:text-zinc-500 outline-none focus:outline-none focus-visible:outline-none font-sans"
           />
           <button
             type="submit"
@@ -112,11 +112,11 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({
         </form>
 
         {/* Clean Restrained Metadata Strip */}
-        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-xs sm:text-[13px] text-zinc-400 font-sans tracking-[-0.005em]">
+        <p className="mt-6 flex flex-col min-[520px]:flex-row flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-zinc-400 font-sans tracking-[-0.005em]">
           <span>Complimentary for first 50 members</span>
-          <span className="hidden sm:inline text-zinc-600">·</span>
+          <span className="hidden min-[520px]:inline text-zinc-600">·</span>
           <span>Open to all experience levels</span>
-          <span className="hidden sm:inline text-zinc-600">·</span>
+          <span className="hidden min-[520px]:inline text-zinc-600">·</span>
           <span>Source-verified signals</span>
         </p>
       </div>

@@ -1,11 +1,16 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { Container } from '@/components/ui/Container';
 import { SEO } from '@/components/common/SEO';
 import { siteConfig } from '@/config/site.config';
-import { ShieldCheck, Mail } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Mail } from 'lucide-react';
 
 export const PrivacyPage: React.FC = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   return (
     <PageLayout>
       <SEO
@@ -13,15 +18,24 @@ export const PrivacyPage: React.FC = () => {
         description="Learn how Earlynix handles and protects your waitlist data."
       />
 
-      <div className="pt-24 pb-16 sm:pt-28 sm:pb-24 bg-background">
+      <div className="pt-20 pb-12 sm:pt-28 sm:pb-24 bg-background overflow-x-clip">
         <Container size="md">
-          <div className="bg-card rounded-2xl border border-border p-6 sm:p-10 lg:p-12 shadow-subtle space-y-8 text-left">
+          <div className="bg-card rounded-2xl border border-border p-5 sm:p-10 lg:p-12 shadow-subtle space-y-7 sm:space-y-8 text-left">
             <div className="border-b border-border/60 pb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-site-blue-400 border border-border text-xs font-semibold mb-3">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Privacy &amp; Data Protection</span>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 min-h-[36px] text-xs font-mono text-zinc-400 hover:text-white transition-colors mb-4"
+              >
+                <ArrowLeft className="size-3.5" aria-hidden="true" />
+                <span>Back to home</span>
+              </Link>
+              <div className="block">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-site-blue-400 border border-border text-xs font-semibold mb-3">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>Privacy &amp; Data Protection</span>
+                </div>
               </div>
-              <h1 className="text-3xl font-extrabold font-heading text-foreground tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-foreground tracking-tight">
                 Privacy Policy
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -76,10 +90,10 @@ export const PrivacyPage: React.FC = () => {
               <p>
                 You may request removal of your email and registration details from our waitlist at any time by contacting us directly.
               </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <a
                   href={`mailto:${siteConfig.links.contactEmail}`}
-                  className="inline-flex items-center text-sm font-semibold text-brand-tangerine hover:underline"
+                  className="inline-flex items-center min-h-[44px] py-1 text-sm font-semibold text-brand-tangerine hover:underline break-all"
                 >
                   <Mail className="h-4 w-4 mr-1.5" />
                   <span>{siteConfig.links.contactEmail}</span>

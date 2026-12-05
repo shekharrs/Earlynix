@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { SEO } from '@/components/common/SEO';
 import { HeroSection } from '@/sections/landing/HeroSection';
-import { HowItWorksSection } from '@/sections/landing/HowItWorksSection';
+import { ComparisonSection } from '@/sections/landing/ComparisonSection';
 import { CapabilitiesGridSection } from '@/sections/landing/CapabilitiesGridSection';
 import { SignalExplanationSection } from '@/sections/landing/SignalExplanationSection';
 import { FAQSection } from '@/sections/landing/FAQSection';
@@ -20,9 +20,20 @@ export const LandingPage: React.FC = () => {
       const targetId = location.hash.replace(/^#/, '');
       const element = document.getElementById(targetId);
       if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReducedMotion =
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const timer = window.setTimeout(() => {
+          element.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+          if (targetId === 'waitlist') {
+            const emailInput = element.querySelector<HTMLInputElement>('input[type="email"]');
+            emailInput?.focus({ preventScroll: true });
+          }
         }, 100);
+        return () => window.clearTimeout(timer);
       }
     }
   }, [location.hash]);
@@ -39,8 +50,8 @@ export const LandingPage: React.FC = () => {
       {/* 1. Hero Section with Interactive Workspace Preview */}
       <HeroSection onJoinClick={openWaitlistModal} />
 
-      {/* 2. Real-Time Asymmetric Bento Showcase */}
-      <HowItWorksSection />
+      {/* 2. Other Platforms vs Earlynix Comparison */}
+      <ComparisonSection />
 
       {/* 3. Isometric Wireframe Capabilities Architecture */}
       <CapabilitiesGridSection />

@@ -10,40 +10,88 @@ interface FAQItem {
 
 const EARLYNIX_FAQS: FAQItem[] = [
   {
-    id: 'different',
-    question: 'How is Earlynix different from traditional job portals?',
+    id: 'what-is-earlynix',
+    question: 'What exactly is Earlynix?',
     answer:
-      'Traditional job boards only list roles after companies publish them publicly. Earlynix combines confirmed job openings with evidence-backed hiring signals, company research, relevant decision-makers, and personalized outreach preparation in one workflow.',
+      'Earlynix is an India-first career opportunity intelligence platform for technology professionals. It connects your career profile to a personalised Opportunity Radar, company intelligence, relevant contact discovery, outreach draft preparation, and career tracking.',
   },
   {
-    id: 'signals',
-    question: 'What is a hiring signal, and does it confirm an open vacancy?',
+    id: 'job-portal',
+    question: 'Is Earlynix another job portal?',
     answer:
-      'A hiring signal is publicly observable company activity—such as an engineering leadership hire, funding update, or product expansion—paired with its original source and observation date. Signals highlight momentum worth investigating, but they never guarantee an open vacancy.',
+      'No. Conventional job portals focus on public listings after roles are broadly advertised. Earlynix brings together confirmed vacancies alongside evidence-backed hiring signals, company research, and outreach preparation so you can act with better context.',
   },
   {
-    id: 'experience',
-    question: 'Which experience levels is Earlynix built for?',
+    id: 'opportunity-radar',
+    question: 'How does the Opportunity Radar work?',
     answer:
-      'Earlynix is open to developers at all experience levels—from fresh graduates and junior engineers to mid-level, senior, and staff developers across frontend, backend, full-stack, mobile, and platform roles.',
+      'The Opportunity Radar evaluates companies and roles against your skills, preferred roles, locations, experience, and work preferences, then surfaces results with transparent explanations of why each item appeared and what evidence supports it.',
   },
   {
-    id: 'outreach',
-    question: 'Does Earlynix send automated cold emails for me?',
+    id: 'categories-difference',
+    question: 'What is the difference between Strong Evidence, Early Signal and Confirmed Jobs?',
     answer:
-      'No. Earlynix prepares personalized outreach drafts referencing observable company context and relevant contacts. You always review, edit, and remain in control of what you send.',
+      'Strong Evidence indicates multiple credible public indicators of possible hiring activity. Early Signal highlights emerging company activity worth monitoring, not a confirmed vacancy. Confirmed Jobs are publicly advertised openings with direct access to the original job source where available.',
   },
   {
-    id: 'first-50',
-    question: 'What do the first 50 members receive?',
+    id: 'early-signal-hiring',
+    question: 'Does an Early Signal mean a company is hiring?',
     answer:
-      'The first 50 members receive complimentary early access to explore Earlynix and help shape the product with direct feedback.',
+      'No. An Early Signal reflects observable company or technical activity that may point to future hiring interest, but it is never a confirmed vacancy or a guarantee that a company is currently hiring.',
   },
   {
-    id: 'guarantees',
-    question: 'Does Earlynix guarantee interviews, replies, or offers?',
+    id: 'personalisation',
+    question: 'How does Earlynix personalise opportunities?',
     answer:
-      'No. Earlynix improves how you discover companies, evaluate timing, and prepare thoughtful outreach, while hiring decisions and responses always remain with each company.',
+      'Personalisation comes directly from the profile inputs you choose—your technical skills, preferred roles, preferred locations, experience level, and career preferences. Every card explains which parts of your profile matched.',
+  },
+  {
+    id: 'data-sources',
+    question: 'Where does company and hiring information come from?',
+    answer:
+      'Company intelligence and hiring evidence are compiled from publicly available sources such as company updates, engineering blogs, public repositories, product release notes, and published career boards, each paired with a source reference and observation date. The hero dashboard preview on this page uses illustrative sample data to demonstrate the workflow.',
+  },
+  {
+    id: 'company-stacks',
+    question: 'Can I explore company information and technology stacks?',
+    answer:
+      'Yes. Company Intelligence brings together a company’s overview, industry and products, observed technology stack, recent activity timeline, hiring evidence, and related opportunities.',
+  },
+  {
+    id: 'discover-people',
+    question: 'Can I discover founders and engineering leaders?',
+    answer:
+      'Yes. Contact Discovery helps identify relevant founders, engineering leaders, and recruiters using available public professional information and source references. Private contact details are not guaranteed when they are not publicly shared.',
+  },
+  {
+    id: 'automated-emails',
+    question: 'Does Earlynix automatically send outreach emails?',
+    answer:
+      'No. Earlynix helps you prepare personalised outreach drafts with editable subject lines and message bodies that you can save or copy. You always review, edit, and send your own messages manually.',
+  },
+  {
+    id: 'tracking',
+    question: 'Can I track applications and outreach activity?',
+    answer:
+      'Yes. My Career Tracker helps you manage Saved Opportunities, Applications (with statuses from Saved and Applied through Offer or Withdrawn), separate Outreach Activity, follow-ups, and an Activity Log.',
+  },
+  {
+    id: 'supported-roles',
+    question: 'Which technology roles does Earlynix support?',
+    answer:
+      'While our initial founding-member community focuses on software developers, Earlynix is designed for technology roles across Software, Frontend, Backend, Full Stack, Forward Deployed, DevOps, Cloud, Platform, SRE, Data, AI/ML, and Cybersecurity engineering.',
+  },
+  {
+    id: 'early-access-pricing',
+    question: 'Is Earlynix free during early access?',
+    answer:
+      'Our first 50 founding members receive complimentary early access to explore Earlynix and help shape the product with direct feedback. Future pricing or subscription plans have not been announced.',
+  },
+  {
+    id: 'join-community',
+    question: 'How can I join the founding-member community?',
+    answer:
+      'Select any "Join the First 50" button or submit your details in the waitlist form below to request early access.',
   },
 ];
 
@@ -57,9 +105,9 @@ export const FAQSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="relative border-t border-white/[0.08] bg-black text-white py-20 sm:py-24 lg:py-28 scroll-mt-14 min-[510px]:scroll-mt-16"
+      className="relative border-t border-white/[0.08] bg-black text-white py-14 sm:py-20 lg:py-28 scroll-mt-14 min-[510px]:scroll-mt-16 overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-6xl xl:max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-left">
           {/* Left Sticky Header */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:sticky lg:top-28">
@@ -71,7 +119,7 @@ export const FAQSection: React.FC = () => {
                 Common questions.
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-sans max-w-md">
-                Everything you should know about how Earlynix handles signals, confirmed openings, outreach, and early access.
+                Direct answers about the Opportunity Radar, evidence transparency, outreach control, career tracking, and early access.
               </p>
             </div>
 
@@ -90,6 +138,7 @@ export const FAQSection: React.FC = () => {
           <div className="lg:col-span-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {EARLYNIX_FAQS.map((item, idx) => {
               const isOpen = openId === item.id;
+              const numberLabel = String(idx + 1).padStart(2, '0');
               return (
                 <div
                   key={item.id}
@@ -101,15 +150,15 @@ export const FAQSection: React.FC = () => {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleItem(item.id)}
-                    className="w-full flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg py-1"
+                    className="w-full min-h-[44px] flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-lg py-2"
                   >
                     <div className="flex items-baseline gap-2.5 sm:gap-3.5 min-w-0">
                       <span
-                        className={`text-[11px] font-mono shrink-0 w-4 transition-colors ${
+                        className={`text-[11px] font-mono shrink-0 w-5 transition-colors ${
                           isOpen ? 'text-site-blue-400' : 'text-zinc-500'
                         }`}
                       >
-                        0{idx + 1}
+                        {numberLabel}
                       </span>
                       <span
                         className={`text-[13.5px] min-[420px]:text-sm sm:text-[15px] font-[520] transition-colors font-sans ${
@@ -142,7 +191,7 @@ export const FAQSection: React.FC = () => {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="pl-[26px] sm:pl-[30px] pr-1 sm:pr-8 text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans">
+                      <p className="pl-[30px] sm:pl-[34px] pr-1 sm:pr-8 text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans">
                         {item.answer}
                       </p>
                     </div>

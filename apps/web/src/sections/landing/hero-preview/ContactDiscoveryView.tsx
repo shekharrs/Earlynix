@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import {
   Users,
   Mail,
-  ExternalLink,
   Send,
   Building2,
   CheckCircle2,
   Search,
+  X,
 } from 'lucide-react';
 import {
   ProfessionalContact,
@@ -15,16 +15,27 @@ import {
 
 interface ContactDiscoveryViewProps {
   onSelectContactForOutreach: (contact: ProfessionalContact) => void;
-  onExploreCompany: (companyName: string) => void;
-  companyFilter?: string;
+  onExploreCompany: (companyId: string) => void;
+  companyFilterId?: string | null;
+  onClearCompanyFilter?: () => void;
+  activeCategory?: string;
+  onCategoryChange?: (category: string) => void;
 }
 
 export const ContactDiscoveryView: React.FC<ContactDiscoveryViewProps> = ({
   onSelectContactForOutreach,
   onExploreCompany,
-  companyFilter,
+  companyFilterId,
+  onClearCompanyFilter,
+  activeCategory: controlledCategory,
+  onCategoryChange,
 }) => {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [internalCategory, setInternalCategory] = useState<string>('all');
+  const activeCategory = controlledCategory ?? internalCategory;
+  const setActiveCategory = (next: string) => {
+    setInternalCategory(next);
+    onCategoryChange?.(next);
+  };
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedContactId, setSelectedContactId] = useState<string>('contact-1');
 
@@ -35,8 +46,8 @@ export const ContactDiscoveryView: React.FC<ContactDiscoveryViewProps> = ({
   ];
 
   const filteredContacts = SAMPLE_PROFESSIONAL_CONTACTS.filter((c) => {
-    if (companyFilter && !c.company.toLowerCase().includes(companyFilter.toLowerCase())) {
-      // If parent passed specific companyFilter
+    if (companyFilterId && c.companyId !== companyFilterId) {
+      return false;
     }
     if (activeCategory === 'all') return true;
     if (activeCategory === 'Founders') {
@@ -53,6 +64,10 @@ export const ContactDiscoveryView: React.FC<ContactDiscoveryViewProps> = ({
     );
   });
 
+  const activeCompanyName = companyFilterId
+    ? SAMPLE_PROFESSIONAL_CONTACTS.find((c) => c.companyId === companyFilterId)?.company
+    : null;
+
   return (
     <div className="space-y-3 font-sans text-xs text-left">
       {/* Top Header & Search */}
@@ -61,11 +76,11 @@ export const ContactDiscoveryView: React.FC<ContactDiscoveryViewProps> = ({
           <div className="flex items-center gap-2">
             <Users className="size-4 text-site-blue-400" />
             <h3 className="text-sm font-semibold text-white">
-              Professional Contact Discovery
+              Contact Discovery
             </h3>
           </div>
           <p className="text-[10px] text-muted-foreground mt-0.5">
-            Identify relevant engineering leaders and founders associated with active hiring signals
+            Identify relevant engineering leaders and founders associated with surfaced opportunities
           </p>
         </div>
 
@@ -82,138 +97,158 @@ export const ContactDiscoveryView: React.FC<ContactDiscoveryViewProps> = ({
         </div>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-        {categories.map((cat) => (
+      {/* Category Filter Pills + Optional Company Filter Chip */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              data-walkthrough-target={`contacts-filter-${cat.id}`}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-2.5 py-1 rounded-md text-[10px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                activeCategory === cat.id
+                  ? 'bg-site-blue-600 text-white'
+                  : 'bg-[#161616] text-muted-foreground hover:text-white border border-white/5'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        {activeCompanyName && onClearCompanyFilter && (
           <button
-            key={cat.id}
             type="button"
-            onClick={() => setActiveCategory(cat.id)}
-            className={`px-2.5 py-1 rounded-md text-[10px] font-medium transition-all cursor-pointer whitespace-nowrap ${
-              activeCategory === cat.id
-                ? 'bg-site-blue-600 text-white shadow-xs'
-                : 'bg-[#161616] text-muted-foreground hover:text-white border border-white/5'
-            }`}
+            onClick={onClearCompanyFilter}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-site-blue-950/60 border border-site-blue-500/35 text-[10px] text-site-blue-200 cursor-pointer"
           >
-            {cat.label}
+            <span>Company: {activeCompanyName}</span>
+            <X className="size-2.5" />
           </button>
-        ))}
+        )}
       </div>
 
       {/* Contacts Cards List */}
       <div className="space-y-3">
-        {filteredContacts.map((contact) => {
-          const isSelected = selectedContactId === contact.id;
+        {filteredContacts.length > 0 ? (
+          filteredContacts.map((contact) => {
+            const isSelected = selectedContactId === contact.id;
 
-          return (
-            <div
-              key={contact.id}
-              onClick={() => setSelectedContactId(contact.id)}
-              className={`rounded-xl p-3.5 transition-all cursor-pointer border ${
-                isSelected
-                  ? 'bg-gradient-to-b from-[#181818] to-[#131313] border-site-blue-500/50 shadow-md ring-1 ring-site-blue-500/30'
-                  : 'bg-[#131313] hover:bg-[#171717] border-white/5'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`size-10 rounded-xl ${contact.avatarColor} text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm border border-white/10`}
-                  >
-                    {contact.avatarInitials}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-sm font-semibold text-white tracking-tight">
-                        {contact.name}
-                      </h4>
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">
-                        {contact.category}
-                      </span>
+            return (
+              <div
+                key={contact.id}
+                data-walkthrough-target={`contact-card-${contact.id}`}
+                onClick={() => setSelectedContactId(contact.id)}
+                className={`rounded-xl p-3.5 transition-colors cursor-pointer border ${
+                  isSelected
+                    ? 'bg-[#171717] border-site-blue-500/45'
+                    : 'bg-[#131313] hover:bg-[#171717] border-white/10'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`size-9 rounded-lg ${contact.avatarColor} text-white font-semibold text-xs flex items-center justify-center shrink-0 border border-white/10`}
+                    >
+                      {contact.avatarInitials}
                     </div>
-                    <p className="text-[11px] text-site-blue-300 font-medium mt-0.5">
-                      {contact.role}
-                    </p>
-                    <p className="text-[11px] text-gray-300 font-medium">
-                      {contact.company}
-                    </p>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h4 className="text-sm font-semibold text-white tracking-tight">
+                          {contact.name}
+                        </h4>
+                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-300 border border-white/5">
+                          {contact.category}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-site-blue-300 font-medium mt-0.5">
+                        {contact.role}
+                      </p>
+                      <p className="text-[11px] text-gray-300 font-medium">
+                        {contact.company}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      data-walkthrough-target={`contact-outreach-btn-${contact.id}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectContactForOutreach(contact);
+                      }}
+                      className="h-8 px-3 rounded-lg bg-site-blue-600 hover:bg-site-blue-500 text-white text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+                    >
+                      <Send className="size-3 shrink-0" />
+                      <span>Prepare Outreach</span>
+                    </button>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <a
-                    href={contact.publicProfileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="h-8 w-8 rounded-lg bg-[#202020] hover:bg-[#282828] border border-white/10 text-muted-foreground hover:text-white transition-colors cursor-pointer flex items-center justify-center shrink-0"
-                    title="View LinkedIn Profile"
-                  >
-                    <ExternalLink className="size-3.5 shrink-0" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectContactForOutreach(contact);
-                    }}
-                    className="h-8 px-3 rounded-lg bg-site-blue-600 hover:bg-site-blue-500 text-white text-[11px] font-medium transition-colors cursor-pointer shadow-xs inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap"
-                  >
-                    <Send className="size-3 shrink-0" />
-                    <span>Prepare Outreach</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Relevance & Decision-Maker Context Note */}
-              <div className="mt-2.5 p-2.5 rounded-lg bg-[#0e0e0e] border border-white/5 space-y-1">
-                <span className="text-[9px] font-mono text-site-blue-300 uppercase tracking-wide block">
-                  Decision-Maker Relevance Note:
-                </span>
-                <p className="text-[11px] text-gray-200 font-sans leading-relaxed">
-                  {contact.relevanceNote}
-                </p>
-              </div>
-
-              {/* Public Contact Details & Source Footer */}
-              <div className="mt-2.5 pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-muted-foreground">
-                <div className="flex items-center gap-1.5 text-gray-300">
-                  <Mail className="size-3 text-site-blue-400" />
-                  <span>Public Business Email:</span>
-                  <code className="text-white bg-[#1e1e1e] px-1.5 py-0.5 rounded border border-white/5">
-                    {contact.publicBusinessEmail}
-                  </code>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="truncate max-w-[200px]" title={contact.source}>
-                    Source: {contact.source}
+                {/* Relevance & Decision-Maker Context Note */}
+                <div className="mt-2.5 p-2.5 rounded-lg bg-[#0e0e0e] border border-white/5 space-y-1">
+                  <span className="text-[9px] font-mono text-site-blue-300 uppercase tracking-wide block">
+                    Relevance Note:
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onExploreCompany(contact.company);
-                    }}
-                    className="hover:text-white transition-colors flex items-center gap-1 text-site-blue-300"
-                  >
-                    <Building2 className="size-2.5" />
-                    <span>Company Info</span>
-                  </button>
+                  <p className="text-[11px] text-gray-200 leading-relaxed">
+                    {contact.relevanceNote}
+                  </p>
+                </div>
+
+                {/* Public Contact Details & Source Footer */}
+                <div className="mt-2.5 pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-gray-300">
+                    <Mail className="size-3 text-site-blue-400" />
+                    <code className="text-white bg-[#1e1e1e] px-1.5 py-0.5 rounded border border-white/5">
+                      {contact.publicBusinessEmail}
+                    </code>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="truncate max-w-[180px]" title={contact.source}>
+                      {contact.source}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onExploreCompany(contact.companyId);
+                      }}
+                      className="hover:text-white transition-colors inline-flex items-center gap-1 text-site-blue-300 cursor-pointer"
+                    >
+                      <Building2 className="size-2.5" />
+                      <span>Company Info</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        ) : (
+          <div className="rounded-xl p-5 bg-[#121212] border border-white/10 text-center space-y-2">
+            <p className="text-xs text-white font-medium">No matching contacts in current filter</p>
+            {onClearCompanyFilter && (
+              <button
+                type="button"
+                onClick={onClearCompanyFilter}
+                className="px-3 py-1 rounded bg-[#202020] text-[10px] text-site-blue-300 border border-white/10 cursor-pointer"
+              >
+                Show all sample contacts
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Data Integrity Footnote */}
-      <div className="p-2 rounded-lg bg-[#111111] border border-white/5 text-[9px] text-muted-foreground leading-normal flex items-center justify-between">
+      <div className="p-2 rounded-lg bg-[#111111] border border-white/5 text-[9px] text-muted-foreground leading-normal flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1.5">
-          <CheckCircle2 className="size-3 text-emerald-400" />
-          Public professional contact details are displayed only when publicly shared by the company or individual.
+          <CheckCircle2 className="size-3 text-emerald-400 shrink-0" />
+          Illustrative sample contacts shown for workflow demonstration.
         </span>
-        <span className="text-site-blue-400 font-mono">No automated spamming</span>
+        <span className="text-site-blue-400 font-mono">User-controlled outreach</span>
       </div>
     </div>
   );
