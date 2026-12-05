@@ -46,6 +46,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
     const listboxId = `${selectId}-listbox`;
 
     const [isOpen, setIsOpen] = useState(false);
+    const [openUpward, setOpenUpward] = useState(false);
+    const [menuMaxHeight, setMenuMaxHeight] = useState<number>(240);
     const [internalValue, setInternalValue] = useState<string>(
       controlledValue !== undefined
         ? controlledValue
@@ -62,6 +64,49 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         setInternalValue(controlledValue);
       }
     }, [controlledValue]);
+
+    useEffect(() => {
+      if (!isOpen || !containerRef.current) return;
+
+      const updatePlacement = () => {
+        const containerEl = containerRef.current;
+        if (!containerEl) return;
+
+        // Find nearest clipping/scroll container (such as WaitlistModal card)
+        let scrollParent: HTMLElement | null = containerEl.parentElement;
+        while (scrollParent) {
+          const style = window.getComputedStyle(scrollParent);
+          if (
+            style.overflowY === 'auto' ||
+            style.overflowY === 'scroll' ||
+            style.overflowY === 'hidden'
+          ) {
+            break;
+          }
+          scrollParent = scrollParent.parentElement;
+        }
+
+        const triggerRect = (triggerRef.current ?? containerEl).getBoundingClientRect();
+        const boundsTop = scrollParent
+          ? Math.max(8, scrollParent.getBoundingClientRect().top + 8)
+          : 8;
+        const boundsBottom = scrollParent
+          ? Math.min(window.innerHeight - 8, scrollParent.getBoundingClientRect().bottom - 8)
+          : window.innerHeight - 8;
+
+        const spaceBelow = boundsBottom - triggerRect.bottom;
+        const spaceAbove = triggerRect.top - boundsTop;
+        const shouldOpenUpward = spaceBelow < 220 && spaceAbove > spaceBelow;
+        const available = (shouldOpenUpward ? spaceAbove : spaceBelow) - 10;
+
+        setOpenUpward(shouldOpenUpward);
+        setMenuMaxHeight(Math.max(120, Math.min(240, Math.floor(available))));
+      };
+
+      updatePlacement();
+      window.addEventListener('resize', updatePlacement);
+      return () => window.removeEventListener('resize', updatePlacement);
+    }, [isOpen]);
 
     useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
@@ -207,7 +252,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-controls={listboxId}
             aria-label={label || placeholderOption}
             className={cn(
-              'w-full flex items-center justify-between px-3.5 py-2 sm:py-2.5 text-sm rounded-xl bg-[#141414] border transition-all duration-150 text-left outline-none',
+              'w-full min-h-[44px] sm:min-h-[40px] flex items-center justify-between px-3.5 py-2.5 sm:py-2 text-base sm:text-sm rounded-xl bg-[#141414] border transition-all duration-150 text-left outline-none',
               isOpen
                 ? 'border-site-blue-500 ring-2 ring-site-blue-500/20'
                 : 'border-border hover:border-white/20 focus:border-site-blue-500 focus:ring-2 focus:ring-site-blue-500/20',
@@ -241,7 +286,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
               id={listboxId}
               role="listbox"
               tabIndex={-1}
-              className="absolute left-0 right-0 top-full mt-1.5 z-50 bg-card rounded-xl border border-border shadow-popover p-1.5 max-h-60 overflow-y-auto outline-none animate-in fade-in zoom-in-95 duration-100"
+              style={{ maxHeight: `${menuMaxHeight}px` }}
+              className={cn(
+                'absolute left-0 right-0 z-50 bg-card rounded-xl border border-border shadow-popover p-1.5 overflow-y-auto outline-none animate-fadeIn',
+                openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
+              )}
             >
               {placeholderOption && (
                 <div
@@ -249,7 +298,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                   aria-selected={!currentValue}
                   onClick={() => handleSelect('')}
                   className={cn(
-                    'px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors flex items-center justify-between mb-1 border-b border-border/60 font-medium',
+                    'min-h-[38px] px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors flex items-center justify-between mb-1 border-b border-border/60 font-medium',
                     !currentValue
                       ? 'bg-secondary text-foreground'
                       : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
@@ -274,7 +323,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                     onMouseEnter={() => setHighlightedIndex(index)}
                     onClick={() => handleSelect(opt.value)}
                     className={cn(
-                      'px-3 py-2 text-sm rounded-lg cursor-pointer transition-colors flex items-center justify-between',
+                      'min-h-[38px] px-3 py-2 text-[13px] sm:text-sm rounded-lg cursor-pointer transition-colors flex items-center justify-between',
                       isSelected
                         ? 'bg-site-blue-950/60 text-site-blue-300 font-semibold'
                         : isHighlighted

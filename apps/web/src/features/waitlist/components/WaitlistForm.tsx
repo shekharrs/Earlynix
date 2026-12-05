@@ -199,7 +199,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
             {isEmailValid && !errors.email && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-[31px] sm:top-[34px] size-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center"
+                className="pointer-events-none absolute right-3 top-[34px] size-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center"
               >
                 <Check className="size-2.5 stroke-[3]" />
               </span>
@@ -247,7 +247,7 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
                     })
                   }
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[11.5px] sm:text-xs font-medium transition-all duration-150 border cursor-pointer',
+                    'inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium transition-all duration-150 border cursor-pointer',
                     isSelected
                       ? 'bg-white text-black border-white shadow-xs font-[560]'
                       : 'bg-[#17171a] text-zinc-300 border-white/[0.1] hover:border-white/[0.24] hover:text-white hover:bg-[#1e1e22]'
@@ -306,8 +306,8 @@ export const WaitlistForm: React.FC<WaitlistFormProps> = ({
 
         {/* Privacy Note */}
         <div className="pt-0.5 text-center">
-          <p className="text-[11.5px] text-zinc-500 inline-flex items-center justify-center gap-1.5">
-            <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <p className="text-[11.5px] text-zinc-400 inline-flex items-start min-[400px]:items-center justify-center gap-1.5 text-left min-[400px]:text-center">
+            <Lock className="h-3 w-3 shrink-0 mt-0.5 min-[400px]:mt-0" aria-hidden="true" />
             <span>Early access updates only. We never share or sell your data.</span>
           </p>
         </div>

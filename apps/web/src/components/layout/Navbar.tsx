@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenWaitlist }) => {
             <button
               type="button"
               onClick={handleWaitlistClick}
-              className="inline-flex shrink-0 transform-gpu items-center justify-center gap-1.5 text-xs sm:text-[13px] font-[540] tracking-[-0.011em] whitespace-nowrap rounded-full bg-white text-black hover:bg-zinc-100 active:scale-97 h-8 sm:h-9 px-3.5 sm:px-4 transition-all duration-150 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black group"
+              className="inline-flex shrink-0 transform-gpu items-center justify-center gap-1.5 text-xs sm:text-[13px] font-[540] tracking-[-0.011em] whitespace-nowrap rounded-full bg-white text-black hover:bg-zinc-100 active:scale-97 h-9 px-3.5 sm:px-4 transition-all duration-150 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black group"
             >
               <span>Join the First 50</span>
               <ArrowRight

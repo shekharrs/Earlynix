@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '@/components/common/Logo';
 import { siteConfig } from '@/config/site.config';
-import { useScrollTo } from '@/hooks/useScrollTo';
 
 interface FooterProps {
   onOpenWaitlist?: () => void;
@@ -10,98 +9,42 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenWaitlist }) => {
   const currentYear = new Date().getFullYear();
-  const { scrollTo } = useScrollTo();
+  void onOpenWaitlist;
 
-  const handleAnchorClick = (href: string) => {
-    if (href.startsWith('#')) {
-      scrollTo(href);
-    }
-  };
-
-  const handleWaitlistClick = () => {
-    if (onOpenWaitlist) {
-      onOpenWaitlist();
-    } else {
-      scrollTo('#waitlist');
-    }
-  };
+  const socialLinks = [
+    siteConfig.links.github
+      ? { label: 'GitHub', href: siteConfig.links.github }
+      : null,
+    siteConfig.links.twitter
+      ? { label: 'X / Twitter', href: siteConfig.links.twitter }
+      : null,
+    siteConfig.links.linkedin
+      ? { label: 'LinkedIn', href: siteConfig.links.linkedin }
+      : null,
+  ].filter((item): item is { label: string; href: string } => item !== null);
 
   return (
-    <footer className="bg-[#000000] py-14 sm:py-16">
+    <footer className="border-t border-white/[0.08] bg-[#000000] py-12 sm:py-16 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10 pb-10 sm:pb-12 border-b border-white/[0.08]">
-          {/* Brand Summary */}
-          <div className="col-span-2 md:col-span-6 space-y-3 sm:space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-8 sm:pb-12 border-b border-white/[0.08] items-start">
+          {/* Brand & Calm Summary */}
+          <div className="md:col-span-8 space-y-3">
             <Logo size="md" />
-            <p className="text-[13px] sm:text-sm text-[#A1A1AA] leading-relaxed max-w-md">
-              Career opportunity intelligence for developers. Discover growing companies, distinguish confirmed openings from hiring signals, and connect with relevant teams.
+            <p className="text-[13px] sm:text-sm font-normal text-[#A1A1AA] leading-relaxed max-w-md">
+              Discover opportunities beyond job boards. Understand the signals, explore companies, and take your next career step with confidence.
             </p>
           </div>
 
-          {/* Platform Anchors */}
-          <div className="col-span-1 md:col-span-3 space-y-3 sm:space-y-3.5">
+          {/* Legal, Contact & Configured Social Links */}
+          <div className="md:col-span-4 md:justify-self-end space-y-2.5 sm:space-y-3">
             <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-white/50">
-              Platform
+              Company &amp; Legal
             </h3>
-            <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleAnchorClick('#features')}
-                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
-                >
-                  Inside Earlynix
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleAnchorClick('#capabilities')}
-                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
-                >
-                  Capabilities
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleAnchorClick('#signals-vs-jobs')}
-                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
-                >
-                  Signals vs. Openings
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleAnchorClick('#faq')}
-                  className="text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
-                >
-                  FAQ
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={handleWaitlistClick}
-                  className="text-white font-medium hover:text-[#60A5FA] transition-colors cursor-pointer"
-                >
-                  Join the First 50
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company & Legal */}
-          <div className="col-span-1 md:col-span-3 space-y-3 sm:space-y-3.5">
-            <h3 className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-white/50">
-              Company & Legal
-            </h3>
-            <ul className="space-y-2 sm:space-y-2.5 text-[13px] sm:text-sm">
+            <ul className="flex flex-col space-y-1 sm:space-y-1.5 text-[13px] sm:text-sm">
               <li>
                 <Link
                   to="/privacy"
-                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-0 py-1 sm:py-0.5 text-[#A1A1AA] hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -109,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenWaitlist }) => {
               <li>
                 <Link
                   to="/terms"
-                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-0 py-1 sm:py-0.5 text-[#A1A1AA] hover:text-white transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -117,18 +60,32 @@ export const Footer: React.FC<FooterProps> = ({ onOpenWaitlist }) => {
               <li>
                 <a
                   href={`mailto:${siteConfig.links.contactEmail}`}
-                  className="text-[#A1A1AA] hover:text-white transition-colors"
+                  className="inline-flex items-center min-h-[36px] sm:min-h-0 py-1 sm:py-0.5 text-[#A1A1AA] hover:text-white transition-colors"
                 >
                   Contact
                 </a>
               </li>
+              {socialLinks.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center min-h-[36px] sm:min-h-0 py-1 sm:py-0.5 text-[#A1A1AA] hover:text-white transition-colors"
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© {currentYear} Earlynix. All rights reserved.</p>
-          <p className="text-zinc-400">Open to developers at all experience levels.</p>
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500">
+          <p>&copy; {currentYear} Earlynix. All rights reserved.</p>
+          <p className="text-zinc-400">
+            India-first career opportunity intelligence for technology professionals.
+          </p>
         </div>
       </div>
     </footer>

@@ -51,7 +51,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
       />
 
       {/* Single Cohesive Modal Card */}
-      <div className="relative w-full max-w-lg bg-[#111111] text-foreground rounded-2xl border border-white/[0.12] ring-1 ring-inset ring-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-4 min-[420px]:p-5 sm:p-7 z-10 my-auto">
+      <div className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-[#111111] text-foreground rounded-2xl border border-white/[0.12] ring-1 ring-inset ring-white/[0.05] shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-4 min-[420px]:p-5 sm:p-7 z-10 my-auto">
         {/* Subtle top edge specular highlight */}
         <div
           aria-hidden="true"
@@ -62,7 +62,7 @@ export const WaitlistModal: React.FC<WaitlistModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-colors cursor-pointer"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 size-10 flex items-center justify-center text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="size-4" />

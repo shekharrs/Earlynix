@@ -6,76 +6,100 @@ import {
   Bookmark,
   Users,
   Sparkles,
-  ExternalLink,
   RotateCcw,
   Info,
 } from 'lucide-react';
-import { ProfessionalContact, SAMPLE_PROFESSIONAL_CONTACTS } from './heroPreviewData';
+import {
+  ProfessionalContact,
+  SAMPLE_PROFESSIONAL_CONTACTS,
+  UserCareerProfile,
+  DEFAULT_USER_PROFILE,
+} from './heroPreviewData';
 
 interface OutreachEditorViewProps {
   initialContact?: ProfessionalContact;
+  profile?: UserCareerProfile;
+  externalSaveTick?: number;
+  externalEditTick?: number;
+  externalCopyTick?: number;
   onNavigateToTracker?: () => void;
   onViewContacts?: () => void;
 }
 
 type OutreachTone = 'technical' | 'growth' | 'product';
 
-const OUTREACH_TEMPLATES: Record<
-  OutreachTone,
-  { subject: string; body: string; hook: string }
-> = {
-  technical: {
-    subject: 'Interested in the engineering work at KubeScale',
-    hook: 'Telemetry monorepo & optimistic WebSocket state',
-    body: `Hi Tanya,
+function buildDraftForContact(
+  contact: ProfessionalContact,
+  profile: UserCareerProfile,
+  tone: OutreachTone
+): { subject: string; body: string; hook: string } {
+  const firstName = contact.name.split(' ')[0];
+  const topSkills = profile.skills.primary.slice(0, 3).join(', ');
+  const primaryLocation = profile.preferredLocations[0] ?? 'Bengaluru';
 
-I came across KubeScale while researching teams working on cloud telemetry infrastructure, and noticed your recent appointment as Head of Engineering as well as the active development on your new telemetry frontend package (+31 commits this week).
+  if (tone === 'technical') {
+    return {
+      subject: `Following ${contact.company}'s engineering work`,
+      hook: `Evidence-backed alignment (${topSkills})`,
+      body: `Hi ${firstName},
 
-Having built production web interfaces with React 18, TypeScript, and real-time state synchronization, I would love to explore if my technical background aligns with your upcoming console squad.
+I came across ${contact.company} while researching engineering teams and noticed the recent technical updates around your platform.
 
-Would you be open to a brief 5-minute conversation sometime this week?
+Having built production web interfaces with ${topSkills} and real-time state handling, I wanted to reach out directly and see if my background aligns with what your engineering team is building next.
 
-Best regards,
-Shekhar Thakur
-Bengaluru, India`,
-  },
-  growth: {
-    subject: 'Founding console engineering squad at KubeScale',
-    hook: 'Seed funding momentum & developer tooling',
-    body: `Hi Tanya,
-
-Congratulations on KubeScale's $2.8M Seed round led by Surge. As you assemble the founding engineering team for your developer console, maintaining sub-second UI responsiveness is critical.
-
-I recently engineered an interactive developer console with Next.js 14, Tailwind, and WebSockets. I'd welcome the chance to share my work and see if there is potential alignment with your team's expansion.
-
-Open to a brief conversation this Thursday or Friday?
+Would you be open to a brief 10-minute conversation sometime this week?
 
 Best regards,
-Shekhar Thakur`,
-  },
-  product: {
-    subject: 'Telemetry console UI polish & developer experience',
-    hook: 'Console DX & design-to-code precision',
-    body: `Hi Tanya,
+${profile.name}
+${primaryLocation}`,
+    };
+  }
 
-Observability and developer tools require interfaces with exceptional polish. Having built production TypeScript interfaces with Tailwind and component libraries, I would love to explore how I could contribute to KubeScale's console UI.
+  if (tone === 'growth') {
+    return {
+      subject: `Engineering team growth at ${contact.company}`,
+      hook: `Team roadmap & ${profile.preferredRoles[0]} alignment`,
+      body: `Hi ${firstName},
 
-Would you be open to a 10-minute chat regarding your engineering roadmap?
+I have been following ${contact.company}'s recent product and engineering momentum. As your team scales its core architecture, keeping frontend and platform workflows reliable is critical.
+
+With ${profile.experience.years} years of experience in ${topSkills}, I'd welcome the opportunity to share relevant projects and learn where your team is focusing next.
+
+Open to a quick introductory chat later this week?
 
 Best regards,
-Shekhar Thakur`,
-  },
-};
+${profile.name}`,
+    };
+  }
+
+  return {
+    subject: `Developer experience & frontend craft at ${contact.company}`,
+    hook: `Product polish & ${topSkills} execution`,
+    body: `Hi ${firstName},
+
+Developer-facing products demand interfaces with clarity and low-latency responsiveness. Having shipped production ${topSkills} workflows, I would love to explore how I could contribute to ${contact.company}'s product engineering efforts.
+
+Would you be open to a short chat regarding your upcoming roadmap?
+
+Best regards,
+${profile.name}`,
+  };
+}
 
 export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
   initialContact = SAMPLE_PROFESSIONAL_CONTACTS[0],
+  profile = DEFAULT_USER_PROFILE,
+  externalSaveTick = 0,
+  externalEditTick = 0,
+  externalCopyTick = 0,
   onNavigateToTracker,
   onViewContacts,
 }) => {
   const [selectedContact, setSelectedContact] = useState<ProfessionalContact>(initialContact);
   const [tone, setTone] = useState<OutreachTone>('technical');
-  const [subject, setSubject] = useState<string>(OUTREACH_TEMPLATES.technical.subject);
-  const [body, setBody] = useState<string>(OUTREACH_TEMPLATES.technical.body);
+  const initialDraft = buildDraftForContact(initialContact, profile, 'technical');
+  const [subject, setSubject] = useState<string>(initialDraft.subject);
+  const [body, setBody] = useState<string>(initialDraft.body);
   const [copiedSubject, setCopiedSubject] = useState<boolean>(false);
   const [copiedBody, setCopiedBody] = useState<boolean>(false);
   const [copiedFullPitch, setCopiedFullPitch] = useState<boolean>(false);
@@ -86,18 +110,56 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
   useEffect(() => {
     if (initialContact) {
       setSelectedContact(initialContact);
+      const nextDraft = buildDraftForContact(initialContact, profile, tone);
+      setSubject(nextDraft.subject);
+      setBody(nextDraft.body);
+      setStatus('Ready to Send');
     }
-  }, [initialContact]);
+  }, [initialContact, profile]);
+
+  useEffect(() => {
+    if (externalSaveTick > 0) {
+      setStatus('Draft');
+      setSavedToast(true);
+      const id = setTimeout(() => setSavedToast(false), 2000);
+      return () => clearTimeout(id);
+    }
+  }, [externalSaveTick]);
+
+  useEffect(() => {
+    if (externalEditTick > 0) {
+      setBody((prev) =>
+        prev.includes('Happy to share a short walkthrough')
+          ? prev
+          : prev.replace(
+              'Best regards,',
+              'Happy to share a short walkthrough of my recent React and TypeScript work.\n\nBest regards,'
+            )
+      );
+    }
+  }, [externalEditTick]);
+
+  useEffect(() => {
+    if (externalCopyTick > 0) {
+      setCopiedFullPitch(true);
+      const id = setTimeout(() => setCopiedFullPitch(false), 1800);
+      return () => clearTimeout(id);
+    }
+  }, [externalCopyTick]);
+
+  const currentHook = buildDraftForContact(selectedContact, profile, tone).hook;
 
   const handleToneChange = (newTone: OutreachTone) => {
     setTone(newTone);
-    setSubject(OUTREACH_TEMPLATES[newTone].subject);
-    setBody(OUTREACH_TEMPLATES[newTone].body);
+    const nextDraft = buildDraftForContact(selectedContact, profile, newTone);
+    setSubject(nextDraft.subject);
+    setBody(nextDraft.body);
   };
 
   const handleRegenerateDraft = () => {
-    setSubject(OUTREACH_TEMPLATES[tone].subject);
-    setBody(OUTREACH_TEMPLATES[tone].body);
+    const nextDraft = buildDraftForContact(selectedContact, profile, tone);
+    setSubject(nextDraft.subject);
+    setBody(nextDraft.body);
     setRegeneratedToast(true);
     setTimeout(() => setRegeneratedToast(false), 2000);
   };
@@ -136,17 +198,16 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
     }
   };
 
-  // Live word and char count
   const wordCount = body.trim().split(/\s+/).filter(Boolean).length;
   const charCount = body.length;
 
   return (
     <div className="space-y-3 font-sans text-xs text-left">
       {/* 1. COMPACT CONTACT HEADER */}
-      <div className="rounded-xl p-3 bg-gradient-to-b from-[#181818] to-[#121212] border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="rounded-xl p-3 bg-[#141414] border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className={`size-8 rounded-lg ${selectedContact.avatarColor} text-white font-bold text-xs flex items-center justify-center shrink-0 border border-white/10 shadow-xs`}
+            className={`size-8 rounded-lg ${selectedContact.avatarColor} text-white font-bold text-xs flex items-center justify-center shrink-0 border border-white/10`}
           >
             {selectedContact.avatarInitials}
           </div>
@@ -162,18 +223,10 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
                 • {selectedContact.company}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-mono mt-0.5">
+            <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-mono mt-0.5 flex-wrap">
               <span>{selectedContact.publicBusinessEmail}</span>
-              <a
-                href={selectedContact.publicProfileUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-site-blue-400 hover:text-white flex items-center gap-0.5 transition-colors"
-                title="View Public Profile"
-              >
-                <span>Profile</span>
-                <ExternalLink className="size-2.5" />
-              </a>
+              <span className="text-white/20">•</span>
+              <span className="truncate">{selectedContact.publicProfileLabel}</span>
             </div>
           </div>
         </div>
@@ -197,7 +250,7 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
                 status === 'Sent'
                   ? 'bg-emerald-400'
                   : status === 'Ready to Send'
-                  ? 'bg-site-blue-400 animate-pulse'
+                  ? 'bg-site-blue-400'
                   : 'bg-amber-400'
               }`}
             />
@@ -208,16 +261,16 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
 
       {/* 2. OUTREACH TONE SWITCHER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#121212] p-2 rounded-lg border border-white/5">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <span className="text-[10px] font-mono text-muted-foreground mr-1">Approach Tone:</span>
           {(['technical', 'growth', 'product'] as OutreachTone[]).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => handleToneChange(t)}
-              className={`px-3 py-1 rounded-md text-[10px] font-medium capitalize transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-md text-[10px] font-medium capitalize transition-colors cursor-pointer ${
                 tone === t
-                  ? 'bg-site-blue-600 text-white font-semibold ring-1 ring-site-blue-400/50 shadow-xs'
+                  ? 'bg-site-blue-600 text-white font-semibold'
                   : 'bg-[#181818] text-muted-foreground hover:text-white border border-white/5'
               }`}
             >
@@ -228,7 +281,7 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
 
         <div className="text-[10px] text-site-blue-300 font-mono flex items-center gap-1 truncate">
           <Sparkles className="size-2.5 text-site-blue-400 shrink-0" />
-          <span className="truncate">Hook: {OUTREACH_TEMPLATES[tone].hook}</span>
+          <span className="truncate">Hook: {currentHook}</span>
         </div>
       </div>
 
@@ -265,7 +318,7 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
         />
       </div>
 
-      {/* 4. EMAIL EDITOR (Spacious, editable, without nested scroll issues) */}
+      {/* 4. EMAIL EDITOR */}
       <div className="space-y-1">
         <div className="flex items-center justify-between">
           <label className="text-[10px] font-mono font-medium text-gray-300">
@@ -295,9 +348,10 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
           </div>
         </div>
         <textarea
+          data-walkthrough-target="outreach-body-input"
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          rows={8}
+          rows={7}
           placeholder="Write your personalized outreach..."
           className="w-full bg-[#141414] border border-white/10 focus:border-site-blue-500 rounded-lg p-3 text-gray-200 text-xs outline-none leading-relaxed font-sans transition-colors resize-none"
         />
@@ -313,7 +367,6 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
 
       {/* 6. CLEAR ACTION HIERARCHY */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/5">
-        {/* Left actions: Regenerate & Save Draft */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -326,6 +379,7 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
           </button>
           <button
             type="button"
+            data-walkthrough-target="outreach-save-btn"
             onClick={handleSaveDraft}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1c1c1c] hover:bg-[#252525] text-muted-foreground hover:text-white text-[11px] font-medium border border-white/10 transition-colors cursor-pointer"
           >
@@ -334,10 +388,10 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
           </button>
         </div>
 
-        {/* Right actions: Copy Full Pitch & Mark as Sent */}
         <div className="flex items-center gap-2">
           <button
             type="button"
+            data-walkthrough-target="outreach-copy-btn"
             onClick={handleCopyFullPitch}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#222222] hover:bg-[#2c2c2c] text-white text-[11px] font-medium border border-white/10 transition-colors cursor-pointer"
           >
@@ -357,7 +411,7 @@ export const OutreachEditorView: React.FC<OutreachEditorViewProps> = ({
           <button
             type="button"
             onClick={handleMarkAsSent}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-white text-[11px] font-medium transition-all cursor-pointer shadow-md ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-white text-[11px] font-medium transition-colors cursor-pointer ${
               status === 'Sent'
                 ? 'bg-emerald-600 hover:bg-emerald-500'
                 : 'bg-site-blue-600 hover:bg-site-blue-500'
